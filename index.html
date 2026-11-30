@@ -1029,6 +1029,18 @@ h1,h1.page-h,b,strong{font-weight:900}
   #botPanel .cobub{max-width:min(78%,860px)}
   #botPanel .cobub.ai{max-width:min(82%,900px)}
 }
+#overlay.overlay{z-index:130}
+#toast{z-index:320}
+.ncd-top{display:flex;gap:14px;align-items:center;margin-bottom:6px}.ncd-ic{width:48px;height:48px;border-radius:14px;font-size:22px}
+.ncd-t{margin:0;font-size:19px}.ncd-when{font-size:12.5px;color:var(--text3);margin-top:3px}
+.ncd-body{font-size:15px;line-height:1.6;color:var(--text);white-space:pre-wrap;word-wrap:break-word;margin:14px 0 4px}
+.ncd-list{display:flex;flex-direction:column;gap:6px;margin-top:12px;max-height:40vh;overflow:auto}
+.ncd-li{display:flex;gap:10px;align-items:center;font-size:14px;padding:8px 10px;border-radius:10px;background:var(--ctl)}
+.ncd-li span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900}
+.ncd-li.ok span{background:color-mix(in srgb,var(--ok) 25%,transparent);color:var(--ok)}.ncd-li.miss span{background:color-mix(in srgb,var(--danger) 25%,transparent);color:var(--danger)}
+.ncd .modal-actions{flex-wrap:wrap}
+.modal .btn.danger,[data-theme="dark"] .modal .btn.danger{background:color-mix(in srgb,var(--danger) 16%,transparent);border:1px solid color-mix(in srgb,var(--danger) 50%,transparent);color:var(--danger);font-weight:700}
+.modal .btn.danger:hover{background:color-mix(in srgb,var(--danger) 26%,transparent)}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -1914,7 +1926,16 @@ var APP=(function(){
     $('notifList').innerHTML=html;
   }
   function ncFilter(f){ _ncF=f; renderNotifs(); }
-  function ncTap(id,e){ if(e&&e.target&&e.target.closest&&e.target.closest('button')) return; STORE.markRead(id); }
+  function ncWhere(n){ var ty=ncType(n.type), b=(n.title+' '+n.body).toLowerCase();
+    if(ty==='money') return ['wallet','','Open Wallet']; if(/goal/.test(b)&&!/task/.test(b)) return ['goals','monthly','Open Goals']; if(/milestone/.test(b)) return ['roadmap','','Open Roadmap'];
+    if(n.action&&n.action.scope==='daily') return ['goals','daily','Open Daily']; if(/task|routine|punishment|pending|alarm/.test(b)) return ['goals','today','Open Today']; return ['home','','Open Home']; }
+  function ncTap(id,e){ if(e&&e.target&&e.target.closest&&e.target.closest('button')) return; var db=STORE.read(), n=null, i; for(i=0;i<db.notifications.length;i++) if(db.notifications[i].id===id) n=db.notifications[i]; if(!n) return; STORE.markRead(id);
+    var ty=ncType(n.type), w=ncWhere(n), d=new Date(n.date), when=d.toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'})+' · '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' · '+timeAgo(n.date), x='';
+    if(n.action&&n.action.kind==='summary'&&n.action.items&&n.action.items.length) x+='<div class="ncd-list">'+n.action.items.map(function(it){ return '<div class="ncd-li'+(it.done?' ok':' miss')+'"><span>'+(it.done?'✓':'✕')+'</span>'+esc(it.title)+'</div>'; }).join('')+'</div>';
+    if(n.action&&n.action.kind==='approval'){ x+=n.action.status==='pending'?'<div class="row" style="gap:8px;margin-top:14px"><button class="btn primary" onclick="STORE.respondApproval(\''+n.id+'\',true);APP.closeModal()">Approve</button><button class="btn danger" onclick="STORE.respondApproval(\''+n.id+'\',false);APP.closeModal()">Reject</button></div>':'<div style="margin-top:12px"><span class="pill '+(n.action.status==='approved'?'ok':'out')+'">'+n.action.status+'</span></div>'; }
+    openOverlay('<div class="ncd"><div class="ncd-top"><div class="nc-ic ncd-ic t-'+ty+'">'+notifIcon(n.type)+'</div><div><h3 class="ncd-t">'+esc(n.title)+'</h3><div class="ncd-when">'+esc(when)+'</div></div></div><p class="ncd-body">'+esc(n.body)+'</p>'+x
+      +'<div class="modal-actions"><button class="btn danger" onclick="APP.closeModal();APP.ncDel(\''+n.id+'\')">Delete</button>'+(n.action&&n.action.kind==='summary'?'<button class="btn" onclick="APP.downloadSummary(\''+n.id+'\')">&#8595; Download</button>':'')+'<button class="btn" onclick="APP.ncGo(\''+w[0]+'\',\''+w[1]+'\')">'+w[2]+'</button><button class="btn primary" onclick="APP.closeModal()">OK</button></div></div>'); }
+  function ncGo(app,sec){ closeModal(); closeNotifs(); if(sec) go(app,sec); else showApp(app); }
   function ncDel(id){ var el=document.querySelector('.nc-item[data-id="'+id+'"]'); if(el){ el.classList.add('gone'); setTimeout(function(){ STORE.deleteNotif(id); },180); } else STORE.deleteNotif(id); }
   function clearNotifs(){ var db=STORE.read(), keep=[], gone=[], i; for(i=0;i<db.notifications.length;i++){ var n=db.notifications[i]; if(n.action&&n.action.kind==='approval'&&n.action.status==='pending') keep.push(n); else if(_showArchived?n.archived:!n.archived) gone.push(n); else keep.push(n); }
     if(!gone.length) return; confirmBox('Clear '+gone.length+' notification'+(gone.length>1?'s':'')+'?'+(keep.some(function(n){ return n.action&&n.action.status==='pending'; })?'\nPending approvals stay.':''),function(){ try{ localStorage.setItem('SAMM_NC_UNDO',JSON.stringify({items:gone,ts:Date.now()})); }catch(e){} var all=STORE.read(); all.notifications=keep; STORE.replaceAll(all); renderNotifs(); toast('Cleared '+gone.length); },'Clear all'); }
@@ -1938,7 +1959,7 @@ var APP=(function(){
   return {coachSet:coachSet,coachPaint:coachPaint,remindCheck:remindCheck,memAdd:memAdd,memSet:memSet,memDel:memDel,memRender:memRender,installApp:installApp,siriNew:siriNew,siriCopy:siriCopy,urlEntry:urlEntry,standalone:standalone,register:register,showApp:showApp,go:go,markTabs:markTabs,toast:toast,esc:esc,fmtDate:fmtDate,
     openOverlay:openOverlay,closeModal:closeModal,confirmBox:confirmBox,openDrawer:openDrawer,closeDrawer:closeDrawer,
     toggleTheme:toggleTheme,applyTheme:applyTheme,exportBackup:exportBackup,importBackup:importBackup,saveSettings:saveSettings,saveAIKey:saveAIKey,
-    ncFilter:ncFilter,ncTap:ncTap,ncDel:ncDel,clearNotifs:clearNotifs,undoClear:undoClear,renderCurrent:renderCurrent,setNavH:setNavH,toggleNotifs:toggleNotifs,closeNotifs:closeNotifs,renderNotifs:renderNotifs,markAllRead:markAllRead,toggleArchived:toggleArchived,downloadSummary:downloadSummary,init:init};
+    ncFilter:ncFilter,ncTap:ncTap,ncGo:ncGo,ncDel:ncDel,clearNotifs:clearNotifs,undoClear:undoClear,renderCurrent:renderCurrent,setNavH:setNavH,toggleNotifs:toggleNotifs,closeNotifs:closeNotifs,renderNotifs:renderNotifs,markAllRead:markAllRead,toggleArchived:toggleArchived,downloadSummary:downloadSummary,init:init};
 })();
 
 /* ============================================================
