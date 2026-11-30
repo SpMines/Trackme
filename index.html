@@ -1021,6 +1021,14 @@ h1,h1.page-h,b,strong{font-weight:900}
 .btn.primary,[data-theme="dark"] .btn.primary,.plink.active,[data-theme="dark"] .plink.active{box-shadow:0 6px 18px rgba(201,169,110,.25)}
 #botPanel{--accent:#CDB27A;--accent-ink:#141210;--accent-soft:rgba(205,178,122,.14);--blue:#B5AFA5;--text:#EEEAE2;--text2:#A8A398;--text3:#77736B;--bg:#0A0A0A;--border:rgba(232,220,195,.08);--border2:rgba(232,220,195,.15)}
 #botPanel .botmic.on{color:#141210}
+
+/* ===== width: 90vw on tablets & computers ===== */
+@media(min-width:601px){
+  .wrap,.topbar-inner,nav.tabs{max-width:90vw;width:90vw;padding-left:0;padding-right:0}
+  .botpanel,#botPanel{width:90vw;max-width:90vw;left:50%;right:auto;margin-left:-45vw;height:min(760px,calc(100vh - 180px))}
+  #botPanel .cobub{max-width:min(78%,860px)}
+  #botPanel .cobub.ai{max-width:min(82%,900px)}
+}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
