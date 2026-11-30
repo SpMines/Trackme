@@ -1383,7 +1383,7 @@ h1,h1.page-h,b,strong{font-weight:900}
  <div class="botinput"><button id="vxMic" class="botmic" aria-label="Talk (hold for push-to-talk)" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><textarea id="coIn" rows="1" placeholder="Type or talk…" title="Enter = new line · ➤ or Ctrl+Enter = send"></textarea><button class="botsend" onclick="CO.send()" aria-label="Send">➤</button></div>
 </div>
 <div id="clkChip" class="clkchip" role="button" aria-label="Timers and alarms" onclick="CLK.openList()"></div>
-<div id="clkRing" class="clkring" role="alertdialog" aria-live="assertive"><div class="clkbox rp"><div class="rp-orb"><div class="rp-ring"></div><div class="rp-glow"></div><div class="rp-emoji" id="clkIc">⏰</div></div><div class="rp-kind" id="clkKind">Reminder</div><div class="clklbl" id="clkLbl">Alarm</div><div class="clktime" id="clkTime"></div><div class="rp-btns"><button class="btn" onclick="CLK.snooze(5)">Snooze 5m</button><button class="btn" onclick="CLK.snooze(10)">10m</button><button class="btn primary" onclick="CLK.stop()">Done ✓</button></div></div></div><div id="clkSched" class="clksched" role="status" aria-live="polite"><div class="rp-orb sm"><div class="rp-glow"></div><div class="rp-emoji" id="csIc">✅</div></div><div class="cs-main"><div class="rp-kind" id="csKind">Scheduled</div><div class="cs-lbl" id="csLbl"></div><div class="cs-time" id="csTime"></div></div><div class="cs-btns"><button class="btn" id="csUndo" onclick="CLK.undoSched()">Undo</button><button class="btn primary" onclick="CLK.hideSched()">OK</button></div></div>
+<div id="clkRing" class="clkring" role="alertdialog" aria-live="assertive"><div class="clkbox rp"><div class="rp-orb"><div class="rp-ring"></div><div class="rp-glow"></div><div class="rp-emoji" id="clkIc">⏰</div></div><div class="rp-kind" id="clkKind">Reminder</div><div class="clklbl" id="clkLbl">Alarm</div><div class="clktime" id="clkTime"></div><div class="rp-btns"><button class="btn" onclick="CLK.snooze(5)">Snooze 5m</button><button class="btn" onclick="CLK.snooze(10)">10m</button><button class="btn primary" onclick="CLK.stop()">Done ✓</button></div></div></div><div id="clkSched" class="clksched" role="status" aria-live="polite"><div class="rp-orb sm"><div class="rp-glow"></div><div class="rp-emoji" id="csIc">✅</div></div><div class="cs-main"><div class="rp-kind" id="csKind">Scheduled</div><div class="cs-lbl" id="csLbl"></div><div class="cs-time" id="csTime"></div></div><div class="cs-btns"><button class="btn primary" id="csPhone" onclick="CLK.phoneAlarm()" style="display:none">📲 Phone alarm</button><button class="btn" id="csUndo" onclick="CLK.undoSched()">Undo</button><button class="btn primary" onclick="CLK.hideSched()">OK</button></div></div>
 <div id="siri" class="siril" hidden aria-live="polite"><div class="siri-dim" onclick="SIRI.close()"></div><div class="siri-edge" aria-hidden="true"></div><div class="siri-stack"><div class="siri-you" id="siriYou"></div><div class="siri-card" id="siriCard" hidden><button class="siri-x" onclick="SIRI.close()" aria-label="Close">✕</button><div class="siri-ans" id="siriAns"></div><div class="siri-rc" id="siriRc"></div><div class="siri-act" id="siriAct"></div></div></div></div>
 <button id="botFab" class="botfab siri" data-vs="idle" aria-label="Talk to SAMM (hold to type)" title="Tap: talk · Hold: type"><span class="sr-glow"></span><span class="sr-ring"></span><span class="sr-core"><span class="sr-blob b1"></span><span class="sr-blob b2"></span><span class="sr-blob b3"></span></span></button>
 
@@ -3432,7 +3432,8 @@ var CLK=(function(){
   function istDay(ms){ try{ var f=function(x){ return new Date(x).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}); }, d=f(ms), t=f(Date.now()), tm=f(Date.now()+864e5); return d===t?'Today':(d===tm?'Tomorrow':new Date(ms).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short'})); }catch(e){ return ''; } }
   function inTxt(ms){ var m=Math.round((ms-Date.now())/60000); if(m<1) return 'in under a minute'; if(m<60) return 'in '+m+' min'; var h=Math.floor(m/60), r=m%60; return 'in '+h+'h'+(r?(' '+r+'m'):''); }
   var schedT=null, schedId=null;
-  function showSched(kind,ic,label,time,undoId){ var b=$('clkSched'); if(!b) return; $('csKind').textContent=kind; $('csIc').textContent=ic; $('csLbl').textContent=label; $('csTime').textContent=time; schedId=undoId||null; var u=$('csUndo'); if(u) u.style.display=undoId?'':'none'; b.className='clksched on'; clearTimeout(schedT); schedT=setTimeout(hideSched,6000); }
+  function showSched(kind,ic,label,time,undoId){ var b=$('clkSched'); if(!b) return; $('csKind').textContent=kind; $('csIc').textContent=ic; $('csLbl').textContent=label; $('csTime').textContent=time; schedId=undoId||null; var u=$('csUndo'); if(u) u.style.display=undoId?'':'none'; var ph=$('csPhone'), mob=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||/Android|iPhone|iPad/i.test(navigator.userAgent); if(ph) ph.style.display=(undoId&&mob)?'':'none'; b.className='clksched on'; clearTimeout(schedT); schedT=setTimeout(hideSched,(undoId&&mob)?12000:6000); try{ if(navigator.vibrate) navigator.vibrate(120); }catch(e){} }
+  function phoneAlarm(){ var it=null, i; for(i=0;i<list.length;i++) if(list[i].id===schedId) it=list[i]; if(!it){ hideSched(); return; } ics({title:it.label,start:it.at,dur:10,alarm:0,daily:!!it.repeat,notes:it.repeat?'Daily reminder from SAMM':'Reminder from SAMM'}); hideSched(); APP.toast('Open the file \u2192 Add to Calendar. It rings even when the phone is locked.'); }
   function hideSched(){ clearTimeout(schedT); var b=$('clkSched'); if(b) b.className='clksched'; }
   function undoSched(){ if(schedId){ cancel(schedId); APP.toast('Cancelled'); } hideSched(); }
 
@@ -3444,7 +3445,16 @@ var CLK=(function(){
   function all(){ return list.slice(); }
 
   /* ---- sound ---- */
-  function unlock(){ try{ if(!actx){ var C=window.AudioContext||window.webkitAudioContext; if(C) actx=new C(); } if(actx&&actx.state==='suspended') actx.resume(); }catch(e){} }
+  var bell=null, bellOk=false;
+  function bellSrc(){ var sr=22050, dur=1.2, n=Math.floor(sr*dur), b=new ArrayBuffer(44+n*2), v=new DataView(b), i, w=function(o,t){ for(var k=0;k<t.length;k++) v.setUint8(o+k,t.charCodeAt(k)); };
+    w(0,'RIFF'); v.setUint32(4,36+n*2,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,sr,true); v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*2,true);
+    for(i=0;i<n;i++){ var t=i/sr, seg=Math.floor(t/0.3), lt=t-seg*0.3, on=seg<3&&lt<0.22, f=seg===2?1175:880, env=on?Math.min(1,lt*60)*Math.max(0,1-lt/0.22):0; v.setInt16(44+i*2,Math.round(Math.sin(2*Math.PI*f*t)*env*0.9*32767),true); }
+    var u=new Uint8Array(b), s2='', j; for(j=0;j<u.length;j+=8192) s2+=String.fromCharCode.apply(null,u.subarray(j,j+8192)); return 'data:audio/wav;base64,'+btoa(s2); }
+  function unlock(){ try{ if(!actx){ var C=window.AudioContext||window.webkitAudioContext; if(C) actx=new C(); } if(actx&&actx.state==='suspended') actx.resume();
+      if(actx){ var sb=actx.createBuffer(1,1,22050), sn=actx.createBufferSource(); sn.buffer=sb; sn.connect(actx.destination); sn.start(0); } }catch(e){}
+    try{ if(!bell){ bell=new Audio(bellSrc()); bell.preload='auto'; } if(!bellOk){ bell.muted=true; var pr=bell.play(); if(pr&&pr.then) pr.then(function(){ bell.pause(); bell.currentTime=0; bell.muted=false; bellOk=true; },function(){ bell.muted=false; }); } }catch(e){} }
+  function bellOn(){ try{ if(!bell) bell=new Audio(bellSrc()); bell.muted=false; bell.loop=true; bell.currentTime=0; var pr=bell.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){} }
+  function bellOff(){ try{ if(bell){ bell.pause(); bell.currentTime=0; bell.loop=false; } }catch(e){} }
   function beep(){ if(!actx) return; try{ var t=actx.currentTime, o; for(o=0;o<3;o++){ var osc=actx.createOscillator(), g=actx.createGain(), st=t+o*0.25; osc.type='sine'; osc.frequency.value=o===2?1175:880; g.gain.setValueAtTime(0.0001,st); g.gain.exponentialRampToValueAtTime(0.4,st+0.02); g.gain.exponentialRampToValueAtTime(0.0001,st+0.2); osc.connect(g); g.connect(actx.destination); osc.start(st); osc.stop(st+0.22); } }catch(e){} }
 
   /* ---- screen notifications ---- */
@@ -3452,7 +3462,7 @@ var CLK=(function(){
   function pushOn(){ return lsGet(LP)==='on' && supported() && Notification.permission==='granted'; }
   function sysNotify(title,body,tag,sticky){
     if(!pushOn()) return false;
-    var opt={body:body||'',icon:'icon-192.png',badge:'icon-192.png',requireInteraction:!!sticky};
+    var opt={body:body||'',icon:'icon-192.png',badge:'icon-192.png',requireInteraction:!!sticky,vibrate:sticky?[600,250,600,250,900]:[200]};
     if(tag){ opt.tag=tag; opt.renotify=true; }
     try{ if(swReg&&swReg.showNotification){ swReg.showNotification(title,opt); return true; } new Notification(title,opt); return true; }catch(e){ return false; }
   }
@@ -3487,20 +3497,20 @@ var CLK=(function(){
   /* ---- ringing ---- */
   function ring(it){
     ringing=it; for(var i=0;i<list.length;i++){ if(list[i].id===it.id){ list.splice(i,1); break; } } if(it.repeat==='daily'){ var nx=it.at; while(nx<=Date.now()) nx+=864e5; var cp=add('alarm',nx,it.label,true,'daily'); cp.made=it.made; } save(); paint();
-    var ov=$('clkRing'); if(ov){ hideSched(); $('clkIc').textContent=emojiFor(it.label,it.kind); var kd=$('clkKind'); if(kd) kd.textContent=it.kind==='timer'?'Timer finished':'It\u2019s time'; $('clkLbl').textContent=it.label; $('clkTime').textContent=(it.kind==='timer'?'Timer finished':'Alarm')+' \u00b7 '+ist(it.at); ov.className='clkring on'; }
-    unlock(); beep(); clearInterval(sndT); sndT=setInterval(beep,1200);
-    try{ if(navigator.vibrate) navigator.vibrate([400,200,400,200,400]); }catch(e){}
+    var ov=$('clkRing'); if(ov){ hideSched(); $('clkIc').textContent=emojiFor(it.label,it.kind); var kd=$('clkKind'); if(kd) kd.textContent=it.kind==='timer'?'Timer finished':'It\u2019s time'; $('clkLbl').textContent=it.label; var late=Math.round((Date.now()-it.at)/60000); $('clkTime').textContent=(it.kind==='timer'?'Timer finished':'Alarm')+' \u00b7 '+ist(it.at)+(late>=2?(' \u00b7 late by '+late+' min'):''); ov.className='clkring on'; }
+    unlock(); beep(); bellOn(); clearInterval(sndT); sndT=setInterval(function(){ beep(); try{ if(navigator.vibrate) navigator.vibrate([500,250,500]); }catch(e){} },1800);
+    try{ if(navigator.vibrate) navigator.vibrate([600,250,600,250,600,250,900]); }catch(e){}
     sysNotify((it.kind==='timer'?'\u23F1 ':'\u23F0 ')+it.label,(it.kind==='timer'?'Timer finished':'Alarm')+' \u00b7 '+hm(it.at),it.id,true);
     STORE.notify('alarm',(it.kind==='timer'?'Timer done: ':'Alarm: ')+it.label,hm(it.at));
     clearTimeout(stopT); stopT=setTimeout(function(){ if(ringing===it) stop(); },60000);
   }
-  function stop(){ clearInterval(sndT); sndT=null; clearTimeout(stopT); ringing=null; var ov=$('clkRing'); if(ov) ov.className='clkring'; try{ if(navigator.vibrate) navigator.vibrate(0); }catch(e){} }
+  function stop(){ bellOff(); clearInterval(sndT); sndT=null; clearTimeout(stopT); ringing=null; var ov=$('clkRing'); if(ov) ov.className='clkring'; try{ if(navigator.vibrate) navigator.vibrate(0); }catch(e){} }
   function snooze(mins){ mins=mins>0?mins:5; var it=ringing; stop(); if(it){ var n=add(it.kind,Date.now()+mins*60000,it.label,true); n.pre=true; save(); showSched('Snoozed',emojiFor(it.label,it.kind),it.label,'Back at '+ist(n.at)+' \u00b7 '+inTxt(n.at),n.id); APP.toast('Snoozed '+mins+' min'); } }
   function check(){
     var now=Date.now();
     for(var i=0;i<list.length;i++){
       var it=list[i]; if(it.at>now) break;
-      if(now-it.at>10*60000){ list.splice(i,1); i--; if(it.repeat==='daily'){ var nx2=it.at; while(nx2<=now) nx2+=864e5; add('alarm',nx2,it.label,true,'daily'); i=-1; } save(); STORE.notify('alarm','Missed '+it.kind+': '+it.label,'Was due at '+ist(it.at)+' (Samm was closed)'); continue; }
+      if(now-it.at>120*60000){ list.splice(i,1); i--; if(it.repeat==='daily'){ var nx2=it.at; while(nx2<=now) nx2+=864e5; add('alarm',nx2,it.label,true,'daily'); i=-1; } save(); STORE.notify('alarm','Missed '+it.kind+': '+it.label,'Was due at '+ist(it.at)+' (Samm was closed)'); continue; }
       if(!ringing){ ring(it); break; }
     }
     for(var k=0;k<list.length;k++){ var p=list[k]; if(p.pre||p.kind!=='alarm'||!p.made) continue; var lead=p.at-now; if(lead<=10*60000&&lead>60000&&p.at-p.made>15*60000){ p.pre=true; save(); showSched('In '+Math.round(lead/60000)+' min',emojiFor(p.label,p.kind),p.label,'At '+ist(p.at),null); unlock(); beep(); sysNotify('\u23F3 '+p.label,'In '+Math.round(lead/60000)+' min \u00b7 '+ist(p.at),p.id+'pre',false); } }
@@ -3524,7 +3534,7 @@ var CLK=(function(){
     var dt=function(ms){ return new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''); };
     var e=function(s){ return (''+(s||'')).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1'); };
     var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Samm 2.0//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'@samm','DTSTAMP:'+dt(Date.now()),'DTSTART:'+dt(o.start),'DTEND:'+dt(o.start+(o.dur||15)*60000),'SUMMARY:'+e(o.title)];
-    if(o.loc) L.push('LOCATION:'+e(o.loc)); if(o.notes) L.push('DESCRIPTION:'+e(o.notes));
+    if(o.loc) L.push('LOCATION:'+e(o.loc)); if(o.notes) L.push('DESCRIPTION:'+e(o.notes)); if(o.daily) L.push('RRULE:FREQ=DAILY');
     L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(o.title),'TRIGGER:-PT'+(parseInt(o.alarm,10)||0)+'M','END:VALARM','END:VEVENT','END:VCALENDAR');
     return L.join('\r\n');
   }
@@ -3534,8 +3544,8 @@ var CLK=(function(){
     document.body.appendChild(a); a.click(); setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); URL.revokeObjectURL(url); },800);
   }
 
-  function boot(){ load(); sortL(); paint(); if(list.length) ensureTick(); watch(); if(lsGet(LP)==='on') regSW(); document.addEventListener('pointerdown',unlock,true); document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&ringing) stop(); }); check(); }
-  return {hideSched:hideSched,undoSched:undoSched,emojiFor:emojiFor,ist:ist,add:add,cancel:cancel,cancelMatch:cancelMatch,all:all,stop:stop,snooze:snooze,openList:openList,ics:ics,icsText:icsText,togglePush:togglePush,testPush:testPush,paintPush:paintPush,sysNotify:sysNotify,check:check,boot:boot};
+  function boot(){ load(); sortL(); paint(); if(list.length) ensureTick(); watch(); if(lsGet(LP)==='on') regSW(); ['pointerdown','touchstart','touchend','click','keydown'].forEach(function(ev){ document.addEventListener(ev,unlock,{capture:true,passive:true}); }); ['visibilitychange','pageshow','focus'].forEach(function(ev){ (ev==='focus'?window:document).addEventListener(ev,function(){ if(!document.hidden){ load(); sortL(); if(list.length) ensureTick(); check(); } }); }); document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&ringing) stop(); }); check(); }
+  return {phoneAlarm:phoneAlarm,hideSched:hideSched,undoSched:undoSched,emojiFor:emojiFor,ist:ist,add:add,cancel:cancel,cancelMatch:cancelMatch,all:all,stop:stop,snooze:snooze,openList:openList,ics:ics,icsText:icsText,togglePush:togglePush,testPush:testPush,paintPush:paintPush,sysNotify:sysNotify,check:check,boot:boot};
 })();
 var WIN=(function(){
   var el=null, isOpen=false, drag=null;
