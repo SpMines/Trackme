@@ -2654,7 +2654,7 @@ var CO=(function(){
   function nineOn(ds){ return ds?atOf(ds,[9,0]):0; }
   function applyAction(a){
     if(!a||typeof a!=='object') return {ok:false,msg:'bad action'};
-    var raw=norm(a.type||a.action).replace(/[\s-]+/g,'_'), t=AL[raw]||raw, db=STORE.read(), today=STORE.today(), i, it, title=STORE.sc((a.title||a.name||a.label||'').replace(/^\s+|\s+$/g,''));
+    var raw=norm(a.type||a.action).replace(/[\s-]+/g,'_'); if(/^(send_message|send_msg|send|msg|text|send_text|sms|chat_message|whatsapp_send|wa_send|reply|send_reply|dm)$/.test(raw)) raw=(/@/.test(String(a.to||a.email||''))||a.subject)?'email':'whatsapp'; var t=AL[raw]||raw, db=STORE.read(), today=STORE.today(), i, it, title=STORE.sc((a.title||a.name||a.label||'').replace(/^\s+|\s+$/g,''));
     if(raw==='weekly'&&!a.period) a.period='week'; if(raw==='yearly'&&!a.period) a.period='year';
     if((raw==='income'||raw==='credit')&&!a.kind) a.kind='income'; if((raw==='expense'||raw==='debit')&&!a.kind) a.kind='expense';
     if(/^(goal|milestone|task)_delete$/.test(t)&&(a.all===true||a.all==='true'||(a.category&&!title)||(a.status&&!title))) return bulkPrep(t,a,db,today);
@@ -2986,7 +2986,7 @@ var CO=(function(){
     return out; }
 
   /* ---- intent guard: a reply may only act on what Sam's latest message asked ---- */
-  var EXT={whatsapp:1,wa:1,message:1,send_whatsapp:1,whatsapp_message:1,msg:1,email:1,mail:1,send_email:1,share_location:1,location:1,send_location:1};
+  var EXT={send_message:1,send_msg:1,send:1,text:1,send_text:1,sms:1,dm:1,whatsapp_send:1,whatsapp:1,wa:1,message:1,send_whatsapp:1,whatsapp_message:1,msg:1,email:1,mail:1,send_email:1,share_location:1,location:1,send_location:1};
   var GREET=/^(hi+|hii+|hey+|hello+|helo|hlo|hy|yo+|sup|namaste|namaskar|ram ram|jai shree ram|good\s?(morning|afternoon|evening|night)|gm|gn|kaise\s?(ho|hai|h)|kya\s?(haal|chal\s?r[a]?ha)\s?(hai|h)?|ok+|okay|thik|theek|thik\s?h(ai)?|thanks?|thank\s?you|ty|thx|samm?|hi\s+samm?|hello\s+samm?|hey\s+samm?)[\s!.?,]*$/i;
   var SENDW=/(\+?\d[\d\s-]{8,}\d)|\bko\s+(hi+|hello|hey|good\s?\w+|happy|congrat\w*|sorry|thanks?|bye|gm|gn|wish)|\bbola\b|whats\s?app|\bwa\b|\bmsg\b|message|bhej|bhejo|bhejna|bhejde|send|sent|mail|email|wish|\bbol\s?(de|do|dena|diya)|\bko\b[^.?!]{0,30}\b(bol|bolo|bata|batao|likh|likho|bhej|keh|kehna|kah|kaho)\b|bata\s?(de|do)|location|lokeshan|forward|reply|jawab|text\s?(kar|kr)|retry|dobara|again|wapis|phir\s?se|\b(pe|par|pr|ko|to)\s+(hi+|hello|hey|hlo|msg|text|wish)\b|\bnumber\s+(pe|par|pr)\b|\b(vej|bhez|pathao|pathiye|pathie|pathan)\w*|\btext\s+(bhej|vej|send|kar|kr|karo|kro|krdo|kardo|de|do|bol)|\b(hi+|hello|hey)\s+(bol|bolo|bhej|vej|likh|text|krdo|kardo|kar\s?do|kr\s?do)\b/i;
   var AFFIRM=/^(haa+n?|ha+|han|ji|ji\s?haan|yes|yup|yeah|ok+|okay|theek|thik|sure|kar\s?(do|de)|bhej\s?(do|de)|done|chalo)\b/i;
@@ -3056,6 +3056,7 @@ var CO=(function(){
     busy=false; curDelta=null; liveTxt=''; if(window.FX) FX.load('.botsend',false); stat(''); if(window.VX) VX.finish(say,res,spk); spk='';
     var draft=false; for(var di=0;di<(res.links||[]).length;di++){ var dl=res.links[di]; if(dl.wa||dl.gm||dl.bulk||(dl.geo&&!dl.geo.auto)||(dl.url&&/^(https:\/\/wa\.me\/|https:\/\/mail\.google\.com\/|mailto:)/.test(dl.url))) draft=true; }
     var autoS=(res.links||[]).some(function(x){ return x.wa&&x.state==='auto'; });
+    if(!draft&&(res.fail||[]).length&&/(bhej\s?(diya|di|dia)|send\s?(kar|kr)\s?(diya|di|dia)|\bsent\b|chala\s?gaya)/i.test(say)) say+='\n\u26A0 Nothing was sent \u2014 the action failed (see below). Say it again.';
     if(draft&&!autoS&&/(bhej\s?(diya|di|dia|de\s?diya|dena)|send\s?(kar|kr)\s?(diya|di|dia)|\bsent\b|\bdelivered\b|chala\s?gaya|chala\s?diya)/i.test(say)) say+='\n\u26A0 Not sent yet \u2014 it goes only after you tap the button below.';
     if(!draft&&/draft\s+(is\s+)?(ready|taiyar|bana)|tap\s+(the\s+)?(send\s+)?button|button\s+(dabao|daba|tap)/i.test(say)) say+='\n\u26A0 No draft was made \u2014 there is no button. Say it again with the message, e.g. \u201cOffice number pe Hii bhejo\u201d.';
     STORE.addCoachMsg('ai',say,aiLinks); aiLinks=[];
