@@ -2833,15 +2833,22 @@ var CO=(function(){
     var what=e.op==='delete'?('Deleted '+sg+money(t.amount)+' '+t.note+' (balance back)'):(e.op==='update'?('Edited '+money(t.amount)+' '+t.note+(e.before&&e.before.amount!==t.amount?(' (was '+money(e.before.amount)+')'):'')+(e.before&&e.before.bucket!==t.bucket?(' \u2192 '+t.bucket):'')):(e.op==='restore'?('Restored '+sg+money(t.amount)+' '+t.note):(sg+money(t.amount)+' '+t.note+(t.date!==STORE.today()?(' (dated '+t.date+')'):''))));
     return ic+' '+(e.recon?'':(tm+' \u00b7 '))+what+' \u2192 '+money(e.bal); }
   var BALQ=/(?:\u20b9|rs\.?\s*)?(\d{2,7}(?:\.\d+)?)\s*(?:\u20b9|rs)?\s*(?:balance|bal|tha|the|thi|se|ke\s+baad|after|since)|(?:balance|bal)\s*(?:was|tha|the|of)?\s*(?:\u20b9|rs\.?\s*)?(\d{2,7})/i;
-  function ledgerCard(q,res){ q=String(q||''); if(res&&res.ok&&res.ok.length) return; var m=q.match(BALQ); if(!m||!/(kharch|expense|spent|spend|kya\s+kya|track|hisa+b|kaha|kahan|gaya|hua|baad|after|since|kaise|ka\s+kya|wallet|balance)/i.test(q)) return;
-    var amt=parseFloat(m[1]||m[2]); if(!(amt>0)) return; var db=STORE.read(), T=STORE.balanceTrail(db,amt), L=[];
-    if(!T.at){ return; }
-    if(T.found) L.push('\uD83D\uDCD2 Wallet trail since balance '+money(amt)+(T.at.recon?'':(' ('+new Date(T.at.ts).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})+')'))+':');
-    else L.push('\uD83D\uDCD2 Balance '+money(amt)+' is not in the wallet history'+(T.recon?' (detailed tracking started today \u2014 older deletes were not recorded)':'')+'. Closest point: '+money(T.at.bal)+'. Trail from there:');
+  var SHOULDQ=/hona\s+chahiye|hone\s+chahiye|should\s+be|kitna\s+(bacha|hona|rehna)|sahi\s+balance|expected/i, LEDQ=/(kharch|expense|spent|spend|kya\s+kya|track|hisa+b|kaha|kahan|gaya|hua|baad|after|since|kaise|wallet|balance)/i;
+  function ledgerAmt(q){ q=String(q||''); var m=q.match(BALQ); if(m&&LEDQ.test(q)){ var a=parseFloat(m[1]||m[2]); if(a>0) return a; }
+    if(SHOULDQ.test(q)||/^\s*\d{2,7}\s*(the|tha|thi)\s*[.!?]*\s*$/i.test(q)){ var ms=(STORE.read().coach.messages||[]).filter(function(x){ return x.role==='user'; }).slice(-6).reverse(); for(var k=0;k<ms.length;k++){ var mm=String(ms[k].content).match(BALQ)||String(ms[k].content).match(/^\s*(\d{3,7})\s*(?:the|tha|thi)\b/i); if(mm){ var b=parseFloat(mm[1]||mm[2]); if(b>0) return b; } } }
+    return 0; }
+  function ledgerInfo(q){ var amt=ledgerAmt(q); if(!amt) return null; var db=STORE.read(), T=STORE.balanceTrail(db,amt); if(!T.at) return null;
+    var net=0, exp=0, inc=0; T.after.forEach(function(e){ var t=e.t||{}, s=t.type==='income'?1:-1; if(e.op==='add'||e.op==='restore'){ net+=s*t.amount; if(t.type==='income') inc+=t.amount; else exp+=t.amount; } else if(e.op==='delete'){ net-=s*t.amount; } else if(e.op==='update'&&e.before){ net+=s*(t.amount-e.before.amount); } });
+    var should=Math.round((amt+net)*100)/100, diff=Math.round((T.now-should)*100)/100, L=[];
+    if(T.found) L.push('📒 Wallet trail since balance '+money(amt)+(T.at.recon?'':(' ('+new Date(T.at.ts).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})+')'))+':');
+    else L.push('📒 Balance '+money(amt)+' is not in the wallet history'+(T.recon?' (detailed tracking started today — older deletes were not recorded)':'')+'. Closest point: '+money(T.at.bal)+'. Entries after it:');
     if(!T.after.length) L.push('Nothing changed after that.'); else T.after.slice(-40).forEach(function(e){ L.push(opLine(e)); });
-    var exp=0, inc=0, del=0; T.after.forEach(function(e){ var t=e.t||{}; if(e.op==='add'||e.op==='restore'){ if(t.type==='income') inc+=t.amount; else exp+=t.amount; } else if(e.op==='delete'){ del+=(t.type==='income'?-1:1)*t.amount; } });
-    L.push('\nNow: '+money(T.now)+' \u00b7 change '+(T.now-T.at.bal>=0?'+':'\u2212')+money(Math.abs(T.now-T.at.bal))+(exp?(' \u00b7 spent '+money(exp)):'')+(inc?(' \u00b7 income '+money(inc)):'')+(del?(' \u00b7 deletes '+(del>0?'+':'\u2212')+money(Math.abs(del))):''));
-    STORE.addCoachMsg('sys',L.join('\n')); }
+    L.push(''); L.push('🧮 If '+money(amt)+' was right: '+money(amt)+(exp?(' − '+money(exp)+' spent'):'')+(inc?(' + '+money(inc)+' income'):'')+(net!==-exp+inc?' (incl. edits/deletes)':'')+' = should be '+money(should)+'.');
+    L.push(Math.abs(diff)<0.5?('✅ Balance now: '+money(T.now)+' — matches.'):('⚠ Balance now: '+money(T.now)+' — '+money(Math.abs(diff))+(diff>0?' more':' less')+' than it should be. '+(diff>0?'Something worth '+money(diff)+' was deleted or never added after that point (e.g. a removed expense), or the starting balance was different.':'Something worth '+money(-diff)+' was spent/added twice after that point, or the starting balance was different.')));
+    var hi=(T.found?'':('₹'+amt.toLocaleString('en-IN')+' wala point history me exact nahi mila (tracking aaj se detail me hai), sabse paas wale se hisaab lagaya. '))+'Agar ₹'+amt.toLocaleString('en-IN')+' sahi tha to abhi '+money(should)+' hona chahiye; abhi '+money(T.now)+' hai'+(Math.abs(diff)<0.5?' — match karta hai.':(' — '+money(Math.abs(diff))+(diff>0?' zyada':' kam')+'. Poora trail neeche hai.'));
+    return {amt:amt,card:L.join('\n'),hi:hi,ctx:'LEDGER CHECK (computed by the app for this question — answer from it, do NOT ask for a date or source): '+hi+'\n'+L.join('\n')}; }
+  var ledgerNow=null;
+  function ledgerCard(q,res){ if(res&&res.ok&&res.ok.length) return; var I=ledgerNow||ledgerInfo(q); if(I) STORE.addCoachMsg('sys',I.card); }
   var RWQ=/reward|inaam|\binam\b|treat|kya\s+milega|kuch\s+milega|deserve/i;
   function rewardCard(q,res){ q=String(q||''); if(!RWQ.test(q)||(res&&res.ok&&res.ok.length)) return; var rw=STORE.rewardState(STORE.read()), L=[], links=[], Lw=rw.last, C=rw.week, f=function(d){ var p=d.split('-'); return p[2]+'/'+p[1]; };
     L.push('🎁 Reward check — last week ('+f(rw.lastFrom)+' – '+f(rw.lastTo)+'):');
@@ -3491,7 +3498,7 @@ var CO=(function(){
     if(/reward|inaam|treat/i.test(t)) e='🎁'; else if(/whatsapp|bhej|sent|send/i.test(ok)) e='📤'; else if(/alarm|remind|timer|yaad/i.test(t)) e='⏰'; else if(/meeting/i.test(t)) e='🤝'; else if(/delet|remov|hata/i.test(ok)) e='🗑️'; else if(/₹|wallet|expense|income|kharch|salary|budget|paisa|paise/i.test(t)) e='💰'; else if(/goal|milestone/i.test(t)) e='🎯'; else if(/task|added|kaam/i.test(t)) e='✅'; else if(/news|market|gold|fed|yield|dollar/i.test(t)) e='📰'; else if(/trade|journal|xau/i.test(t)) e='📈'; else if(/^(hey|hi|hello|namaste|good\s(morning|evening|night))/i.test(say)) e='👋'; else if(/\?\s*$/.test(say)) e='🤔';
     return e+' '+say; }
   var DONEW=/(delete|hata|remove|cancel|clear)\w*\s*(kar|kr)?\s*(diye|diya|di|dia|ho\s?gaye|ho\s?gaya)|\b(deleted|removed|cancelled|canceled|cleared)\b/i;
-  function post(say,res,lied){ say=emo(truth(say,res),res);
+  function post(say,res,lied){ if(ledgerNow&&!(res.ok||[]).length&&(/\?\s*$/.test(String(say).replace(/\s+$/,''))||/kis\s+date|kab\s+ka|source|nahi\s+dikh/i.test(say))) say='\uD83D\uDCD2 '+ledgerNow.hi; say=emo(truth(say,res),res);
     if(DONEW.test(say)){ var pend=(res.links||[]).some(function(x){ return x.bulk&&!x.state; }); if(pend) say+='\n⚠ Nothing is deleted yet — tap the button below to confirm.'; else if(!(res.ok||[]).length&&(res.fail||[]).length) say+='\n⚠ Nothing was deleted — see the reason below.'; }
     busy=false; curDelta=null; liveTxt=''; if(window.FX) FX.load('.botsend',false); stat(''); if(window.VX) VX.finish(String(say).replace(/^(?:[\uD83C-\uD83E][\uDC00-\uDFFF]|[\u2300-\u23FF\u2600-\u27BF\u2B50])\uFE0F?\s*/,''),res,spk); spk='';
     var draft=false; for(var di=0;di<(res.links||[]).length;di++){ var dl=res.links[di]; if(dl.wa||dl.gm||dl.bulk||(dl.geo&&!dl.geo.auto)||(dl.url&&/^(https:\/\/wa\.me\/|https:\/\/mail\.google\.com\/|mailto:)/.test(dl.url))) draft=true; }
@@ -3504,7 +3511,7 @@ var CO=(function(){
     if(!res.links) res.links=[];
     if(res.fail.length) STORE.addCoachMsg('sys','\u26A0 Not applied: '+res.fail.join('; '));
     if(lied) STORE.addCoachMsg('sys','\u26A0 The bot said it was done but sent no action \u2014 nothing changed in the app. Please rephrase and send again.');
-    try{ agendaCard(curAsk,res); }catch(eA){} try{ rewardCard(curAsk,res); }catch(eR){} try{ ledgerCard(curAsk,res); }catch(eL){}
+    try{ agendaCard(curAsk,res); }catch(eA){} try{ rewardCard(curAsk,res); }catch(eR){} try{ ledgerCard(curAsk,res); }catch(eL){} ledgerNow=null;
     render();
   }
   var VOFF=/^(hey\s+|hi\s+|ok\s+)?(samm?\s*,?\s*)?((voice|awaa?z|aawaa?z|sound|speaker|bolna|reply\s+voice)\s*(ko\s*)?(band|bandh|bnd|off|mute|stop|bund)|mute|chup\s*(ho\s*ja|raho|rho|kar)|mat\s+bol|bolna\s+band|text\s+(me|mein)\s+(hi\s+)?(jawab|reply|baat))\s*(kar|kr|karo|kro|kardo|krdo|de|do|ho\s*ja|hoja|please|pls|na)?\s*(do|de|na|please|pls)?[\s.!]*$/i;
@@ -3565,7 +3572,8 @@ var CO=(function(){
     var ownT=Object.keys(RX).filter(function(k){ return RX[k].test(txt); }), newTopic=(ownT.length||/workout|gym|exercise|kaisa\s+din|din\s+kaisa|mood|neend|padhai|study|health|diet|alarm|remind|meeting|task|goal|news|market/i.test(txt))&&!RX.money.test(txt)&&ownT.indexOf('money')<0&&ownT.indexOf('reward')<0&&!/\b(usko|use|wo|woh|vo|isko|mention|galat|wahi|same|uska|uski|pehle\s?wala)\b/i.test(txt); if(newTopic) gq=txt;
     if(!newTopic&&(txt.split(/\s+/).length<=12||/\b(usko|use|wo|woh|vo|ye|yeh|isko|mention|galat|haan|wahi|same|uska|uski|pehle\s?wala)\b/i.test(txt))) gq+=' '+(db.coach.messages||[]).filter(function(m){ return m.role==='sys'&&Date.now()-(m.ts||0)<30*60000; }).slice(-2).map(function(m){ return String(m.content).slice(0,200); }).join(' ');
     var thr=threadNote(txt,pu); if(thr.orig) gq=thr.orig+' '+txt;
-    var base=(window.VX&&VX.wantsSpeak()?SPEAK_ADD:'')+thr.note+listHint(txt,db)+sysFor(gq,db).replace(/\{\{NOW\}\}/g,nowS).replace(/\{\{MONTH\}\}/g,STORE.thisMonth())+'\n\nLIVE APP SCAN:\n'+countsLine(STORE.read())+'\n'+buildContext(db,gq);
+    ledgerNow=null; try{ ledgerNow=ledgerInfo(txt); }catch(eLg){} if(ledgerNow) gq+=' wallet balance';
+    var base=(window.VX&&VX.wantsSpeak()?SPEAK_ADD:'')+thr.note+(ledgerNow?(ledgerNow.ctx+'\n\n'):'')+listHint(txt,db)+sysFor(gq,db).replace(/\{\{NOW\}\}/g,nowS).replace(/\{\{MONTH\}\}/g,STORE.thisMonth())+'\n\nLIVE APP SCAN:\n'+countsLine(STORE.read())+'\n'+buildContext(db,gq);
     var hist=((db.coach&&db.coach.messages)||[]).filter(function(m){ return (m.role==='user'||m.role==='ai')&&!/^Error:/.test(m.content); }).slice(-10).map(function(m){ var c=m.content||''; return {role:m.role==='ai'?'assistant':'user',content:c.length>500?c.slice(0,500)+'\u2026':c}; });
     curAsk=txt.slice(0,160); var wantPx=ASSET.test(txt)||MKT.test(txt); aiLinks=wantPx?tvLinks(ASSET.test(txt)?txt:'gold usdinr'):[]; lastWeb=false;
     (wantPx?getPrices().then(function(o){ return '\n\nLIVE PRICES (fetched just now):\n'+pxLine(o); },function(e){ return '\n\nLIVE PRICES UNAVAILABLE right now ('+((e&&e.message)||'network')+'). Tell Sam you could not fetch live prices this time. Never guess or quote a price from memory.'; }):Promise.resolve('')).then(function(pxs){ base+=pxs; if(!wantInbox(txt)) return ''; stat('Reading your Gmail\u2026'); return inboxBlock(); }).then(function(gx){ base+=gx||''; return ask(key,base,hist,txt,false); }).then(function(out){
