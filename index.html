@@ -1456,6 +1456,66 @@ h1.page-h{background:linear-gradient(110deg,var(--text) 30%,var(--acc-2) 95%)!im
 .tclock{background:color-mix(in srgb,var(--card) 80%,transparent)!important;border-color:color-mix(in srgb,var(--line) 70%,var(--acc) 30%)!important}
 @media(max-width:560px){.lg-t{display:none!important}}
 @media(prefers-reduced-motion:reduce){.lg-sq{transition:none}}
+
+/* ===================== dashboard hero stats ===================== */
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 18px;padding:14px;position:relative;isolation:isolate;
+  border-radius:28px 18px 30px 16px/18px 30px 16px 28px;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc-2) 80%,#0b1220));box-shadow:0 18px 40px color-mix(in srgb,var(--acc) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.35);overflow:hidden;animation:dsUp .5s cubic-bezier(.2,.9,.3,1.1) both}
+.hstats::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(40% 70% at 10% 0%,rgba(255,255,255,.28),transparent 70%),radial-gradient(35% 60% at 100% 100%,rgba(0,0,0,.22),transparent 70%)}
+.hstats::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.hs{position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:118px;padding:14px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hs-a{border-radius:20px 12px 18px 10px/12px 20px 10px 18px}.hs-b{border-radius:12px 20px 10px 18px/20px 12px 18px 10px}.hs-c{border-radius:18px 10px 20px 12px/10px 18px 12px 20px}.hs-d{border-radius:10px 18px 12px 20px/18px 10px 20px 12px}
+.hs-a,.hs-b{flex-direction:row;align-items:center;gap:12px}
+.hs-rw{position:relative;width:66px;height:66px;flex:none}
+.hs-ring{width:66px;height:66px;transform:rotate(-90deg)}
+.hr-bg{fill:none;stroke:rgba(255,255,255,.22);stroke-width:7}
+.hr-fg{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-dashoffset:var(--off);animation:hsRing 1.1s cubic-bezier(.2,.9,.3,1) both;filter:drop-shadow(0 0 4px rgba(255,255,255,.55))}
+@keyframes hsRing{from{stroke-dashoffset:var(--c)}to{stroke-dashoffset:var(--off)}}
+.hs-pct{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:17px;animation:dsPop .6s .2s cubic-bezier(.2,.9,.3,1.3) both}
+.hs-pct small{font-size:10px;font-weight:700;margin-left:1px;opacity:.85}
+.hs-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hs-l{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.9}
+.hs-s{font-size:13px;font-weight:600;opacity:.85}
+.hs-big{font-weight:800;font-size:26px;line-height:1.05;letter-spacing:-.01em;display:flex;align-items:baseline;gap:5px;animation:dsPop .6s .15s cubic-bezier(.2,.9,.3,1.3) both;white-space:nowrap}
+.hs-big small{font-size:12px;font-weight:700;opacity:.85}
+.hs-big.neg{color:#ffe0e0}
+.hs-io{display:flex;gap:10px;font-size:12px;font-weight:700;opacity:.92;flex-wrap:wrap}
+.hs-bar{display:block;height:5px;border-radius:5px;background:rgba(255,255,255,.22);overflow:hidden}.hs-bar b{display:block;height:100%;background:#fff;border-radius:5px;animation:hsBar 1s .2s ease both}
+@keyframes hsBar{from{width:0}}
+.hs-fire{font-size:22px;filter:grayscale(1) opacity(.6)}.hs-fire.lit{filter:none;animation:hsFire 1.6s ease-in-out infinite;display:inline-block;transform-origin:50% 90%}
+@keyframes hsFire{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.12) rotate(3deg)}}
+.hs-dots{display:flex;gap:5px}.hs-dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}.hs-dots i.on{background:#fff;box-shadow:0 0 6px rgba(255,255,255,.7)}.hs-dots i.today{outline:2px solid rgba(255,255,255,.7);outline-offset:1px}
+@media(max-width:820px){.hstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:11px}.hs{min-height:104px;padding:12px}.hs-big{font-size:22px}.hs-rw,.hs-ring{width:56px;height:56px}.hs-a,.hs-b{gap:9px}}
+@media(max-width:380px){.hs-a,.hs-b{flex-direction:column;align-items:flex-start}}
+/* ===================== page transitions ===================== */
+@keyframes vinF{from{opacity:0;transform:translateX(26px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes vinB{from{opacity:0;transform:translateX(-26px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.app-view.active.vin-f{animation:vinF .38s cubic-bezier(.2,.9,.3,1) both}
+.app-view.active.vin-b{animation:vinB .38s cubic-bezier(.2,.9,.3,1) both}
+.dock-item.active .di{animation:dockHop .45s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes dockHop{0%{transform:translateY(0)}40%{transform:translateY(-9px)}100%{transform:none}}
+/* ===================== bumpy / uneven cards (same box size → alignment stays equal) ===================== */
+.card{border-radius:24px 14px 26px 12px/14px 24px 12px 26px!important}
+.grid>.card:nth-child(2n),.app-view section>.card:nth-of-type(2n){border-radius:14px 26px 12px 24px/24px 12px 26px 14px!important}
+.grid>.card:nth-child(3n),.app-view section>.card:nth-of-type(3n){border-radius:20px 12px 22px 16px/12px 22px 16px 20px!important}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+html[data-theme="light"] .card::before{opacity:.12;mix-blend-mode:multiply}
+.card>*{position:relative}
+/* ===================== trade form: compact, never wider than the phone ===================== */
+#modal:has(#tj_e) .row{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px!important}
+#modal:has(#tj_e) .row>.field{min-width:0;margin-bottom:10px}
+#modal:has(#tj_e) .field label{font-size:12px;margin-bottom:4px}
+#modal:has(#tj_e) input,#modal:has(#tj_e) select{min-width:0;width:100%;height:42px;padding:8px 10px!important;font-size:16px!important}
+#modal:has(#tj_e) input[type=date],#modal:has(#tj_e) input[type=time]{-webkit-appearance:none;appearance:none;text-align:left}
+#modal:has(#tj_e) h3{margin-bottom:10px}
+#tj_calc{line-height:1.6}
+.tj-lev{font-weight:800;color:var(--acc-2)}
+@media(prefers-reduced-motion:reduce){.hstats,.hr-fg,.hs-pct,.hs-big,.hs-bar b,.hs-fire.lit,.app-view.active.vin-f,.app-view.active.vin-b,.dock-item.active .di{animation:none!important}}
+
+.hs-pct{display:flex!important;align-items:center;justify-content:center;gap:0}
+.gbar{background:color-mix(in srgb,var(--line-2) 80%,transparent)!important;border-radius:8px 8px 3px 3px!important}
+.gbar>i,.hbar>span.v,.bar>i{background:linear-gradient(0deg,var(--acc),var(--acc-2))!important}
+.pill .catdot{background:var(--acc-2)!important}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -2194,7 +2254,7 @@ var STORE=(function(){
   function setPlan(fn){ commit(function(db){ fn(plan(db),db); }); }
   /* ---------- TRADING JOURNAL ---------- */
   var TCK=[['h1','H1 bias clear'],['m30','M30 agrees with H1'],['sweep','M15 liquidity sweep'],['bos','BOS / CHoCH confirmed'],['slsw','SL beyond swing high/low'],['rr','R:R at least 1:2'],['news','No high-impact news in next 30 min']];
-  function tcfg(db){ if(!db.tradeCfg||typeof db.tradeCfg!=='object') db.tradeCfg={}; var c=db.tradeCfg; c.account=Math.max(0,parseFloat(c.account)||0); c.ccy=c.ccy==='INR'?'INR':'USD'; if(!(c.riskPct>0)) c.riskPct=1; if(!(c.maxDay>0)) c.maxDay=2; if(!(c.maxLossPct>0)) c.maxLossPct=2; if(!/^\d{4}-\d\d-\d\d$/.test(c.start||'')) c.start='2027-01-01'; if(!(c.contract>0)) c.contract=100; if(!(c.minRR>0)) c.minRR=2; if(!isArr(c.checks)) c.checks=TCK.map(function(x){ return [x[0],x[1]]; }); c.checks=c.checks.filter(function(x){ return isArr(x)&&x[0]&&x[1]; }); return c; }
+  function tcfg(db){ if(!db.tradeCfg||typeof db.tradeCfg!=='object') db.tradeCfg={}; var c=db.tradeCfg; c.account=Math.max(0,parseFloat(c.account)||0); c.ccy=c.ccy==='INR'?'INR':'USD'; if(!(c.riskPct>0)) c.riskPct=1; if(!(c.maxDay>0)) c.maxDay=2; if(!(c.maxLossPct>0)) c.maxLossPct=2; if(!/^\d{4}-\d\d-\d\d$/.test(c.start||'')) c.start='2027-01-01'; if(!(c.contract>0)) c.contract=100; if(!(c.minRR>0)) c.minRR=2; if(!(c.lev>0)) c.lev=500; if(!isArr(c.checks)) c.checks=TCK.map(function(x){ return [x[0],x[1]]; }); c.checks=c.checks.filter(function(x){ return isArr(x)&&x[0]&&x[1]; }); return c; }
   function checks(db){ return tcfg(db||read()).checks.slice(); }
   function addCheck(t){ t=String(t||'').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'').slice(0,80); if(!t) return false; var k='c'+Date.now().toString(36); commit(function(db){ var c=tcfg(db); if(!c.checks.some(function(x){ return x[1].toLowerCase()===t.toLowerCase(); })) c.checks.push([k,t]); }); return k; }
   function delCheck(k){ commit(function(db){ var c=tcfg(db); c.checks=c.checks.filter(function(x){ return x[0]!==k; }); }); }
@@ -2311,7 +2371,7 @@ var APP=(function(){
   function fmtDate(s){ if(!s) return ''; var p=(''+s).split('-'); if(p.length<3) return s; var mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return parseInt(p[2],10)+' '+mo[parseInt(p[1],10)-1]+' '+p[0]; }
 
   function applyTheme(t){ document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light'); }
-  function tbFix(){ var t=document.querySelector('.topbar'); if(!t) return; var set=function(){ document.documentElement.style.setProperty('--tbh',t.offsetHeight+'px'); }; set(); try{ new ResizeObserver(set).observe(t); }catch(e){ window.addEventListener('resize',set); } }
+  function tbFix(){ var dk=document.getElementById('pagelinks'); if(dk&&dk.parentNode!==document.body) document.body.appendChild(dk); var t=document.querySelector('.topbar'); if(!t) return; var set=function(){ document.documentElement.style.setProperty('--tbh',t.offsetHeight+'px'); }; set(); try{ new ResizeObserver(set).observe(t); }catch(e){ window.addEventListener('resize',set); } }
   function initAcc(){ tbFix();  var a='blue'; try{ a=localStorage.getItem('acc')||'blue'; }catch(e){} setAcc(a); }
   function initTheme(){ setTimeout(function(){ try{ initAcc(); clockBoot(); }catch(e){} },0);  try{ if(!localStorage.getItem('SAMM_UI3')){ localStorage.setItem('SAMM_UI3','1'); if(STORE.read().profile.theme!=='dark') STORE.setProfile({theme:'dark'}); } }catch(e){} applyTheme(STORE.read().profile.theme); }
   /* accent colour + Dark/Light (design system). Accent lives on <html data-acc>, base mirrors data-theme */
@@ -2379,10 +2439,12 @@ var APP=(function(){
     var i,t=document.querySelectorAll('#tabs .tab'); for(i=0;i<t.length;i++){ t[i].className='tab'+(t[i].getAttribute('data-sec')===sec?' active':''); }
     var d=document.querySelectorAll('#drawerSections .drawer-sec'); for(i=0;i<d.length;i++){ d[i].className='drawer-sec'+(d[i].getAttribute('data-sec')===sec?' active':''); }
   }
+  var VORD=['home','roadmap','goals','wallet','trade','settings'];
   function switchView(name){
+    var prev=cur, dir=(prev&&prev!==name)?(VORD.indexOf(name)>=VORD.indexOf(prev)?' vin-f':' vin-b'):'';
     cur=name;
     var v=document.querySelectorAll('.app-view'),i;
-    for(i=0;i<v.length;i++){ v[i].className='app-view'+(v[i].id==='app-'+name?' active':''); }
+    for(i=0;i<v.length;i++){ v[i].className='app-view'+(v[i].id==='app-'+name?' active'+dir:''); }
     markActiveLinks();
     buildTabs(name);
   }
@@ -2999,7 +3061,7 @@ var TJ=(function(){
     var h='<h3>'+(t?'Edit trade':'New trade')+'</h3><div class="row" style="gap:8px"><div class="field" style="flex:1"><label>Date</label><input type="date" id="tj_d" value="'+esc(t?t.date:STORE.today())+'"></div><div class="field" style="flex:1"><label>Time</label><input type="time" id="tj_t" value="'+esc(t?t.time:(('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2)))+'"></div></div>'
       +'<div class="row" style="gap:8px"><div class="field" style="flex:1"><label>Pair</label><input id="tj_p" value="'+esc(t?t.pair:'XAUUSD')+'"></div><div class="field" style="flex:1"><label>Direction</label><select id="tj_dir">'+opt('buy','🟢 Buy',t?t.dir:'buy')+opt('sell','🔴 Sell',t?t.dir:'buy')+'</select></div></div>'
       +'<div class="row" style="gap:8px"><div class="field" style="flex:1"><label>Entry *</label><input type="number" step="any" id="tj_e" value="'+(t?t.entry:'')+'" oninput="TJ.calc()"></div><div class="field" style="flex:1"><label>Stop loss *</label><input type="number" step="any" id="tj_sl" value="'+(t?t.sl:'')+'" oninput="TJ.calc()"></div><div class="field" style="flex:1"><label>Take profit</label><input type="number" step="any" id="tj_tp" value="'+(t&&t.tp?t.tp:'')+'" oninput="TJ.calc()"></div></div>'
-      +'<div class="field"><label>Lot size *</label><input type="number" step="0.01" id="tj_lot" value="'+(t?t.lot:'')+'" oninput="TJ.calc()"></div><div class="card" id="tj_calc" style="margin-bottom:12px;font-size:14px"></div>'
+      +'<div class="row" style="gap:8px"><div class="field" style="flex:1"><label>Lot size *</label><input type="number" step="0.01" inputmode="decimal" id="tj_lot" value="'+(t?t.lot:'')+'" oninput="TJ.calc()"></div><div class="field" style="flex:1"><label>Leverage</label><select id="tj_lev" onchange="TJ.levSet(this.value)">'+[30,50,100,200,300,400,500,1000,2000,3000].map(function(v){ return opt(String(v),'1:'+v,String(c.lev||500)); }).join('')+'</select></div></div><div class="card" id="tj_calc" style="margin-bottom:12px;font-size:14px"></div>'
       +'<div class="field tck-field"><div class="tck-head"><label>Setup checklist (your playbook)</label><span class="tck-n" id="tj_ckn"></span></div><div class="tck-list">'+STORE.checks().map(function(k){ return '<div class="tck-row"><label class="tck"><input type="checkbox" id="tj_ck_'+k[0]+'"'+(ck[k[0]]?' checked':'')+' onchange="TJ.calc()"><span class="tck-box" aria-hidden="true"></span><span class="tck-t">'+esc(k[1])+'</span></label><button type="button" class="tck-del" onclick="TJ.ckDel(\''+k[0]+'\')" aria-label="Remove '+esc(k[1])+'">&times;</button></div>'; }).join('')+'</div><div class="tck-add"><input type="text" id="tj_cknew" placeholder="Add your own rule, e.g. Asian high swept" maxlength="80" onkeydown="if(event.key===\'Enter\'){event.preventDefault();TJ.ckAdd();}"><button type="button" class="btn mini primary" onclick="TJ.ckAdd()">+ Add</button></div></div>'
       +'<div class="field"><label>Emotion before entry</label><select id="tj_em">'+opt('','— choose —',t?t.emotion:'')+EMO.map(function(e){ return opt(e[0],e[1],t?t.emotion:''); }).join('')+'</select></div>'
       +'<div class="field"><label>Why this trade? (setup reason)</label><input id="tj_r" value="'+esc(t?t.reason:'')+'" placeholder="e.g. H1 bullish, M15 sweep of Asia low + BOS"></div>'
@@ -3012,6 +3074,11 @@ var TJ=(function(){
     L.push('SL distance <b>'+n2(k.slD)+'</b>'+(k.tpD?(' · TP distance <b>'+n2(k.tpD)+'</b> · R:R <b>1:'+n2(k.rr)+'</b>'+(k.rr<c.minRR?' <span style="color:#e06c6c">(your rule: min 1:'+c.minRR+')</span>':' ✅')):' · no TP'));
     if(c.account){ var lotS=Math.floor(c.account*c.riskPct/100/(k.slD*c.contract)*100)/100; L.push('Suggested lot for '+c.riskPct+'% risk: <b>'+(lotS>0?lotS:'even 0.01 is too big')+'</b>'); }
     if(f.lot) L.push('Risk '+cur(c,k.risk)+(k.riskPct!=null?(' = <b'+(k.riskPct>c.riskPct?' style="color:#e06c6c"':'')+'>'+n2(k.riskPct)+'%</b> of account'+(k.riskPct>c.riskPct?' — above your '+c.riskPct+'% limit!':'')):''));
+    var lev=parseFloat(($('tj_lev')||{}).value)||c.lev||500, e0=parseFloat(f.entry)||0, lotU=parseFloat(f.lot)||0;
+    if(e0){ var per=e0*c.contract, maxLot=c.account?Math.floor(c.account*lev/per*100)/100:0;
+      if(lotU){ var pv=per*lotU, mg=pv/lev; L.push('<span class="tj-lev">\u2696\uFE0F Leverage</span> Position value <b>'+cur(c,pv)+'</b> \u00b7 margin at 1:'+lev+' <b>'+cur(c,mg)+'</b>'+(c.account?(' (<b'+(mg>c.account?' style="color:#e06c6c"':'')+'>'+n2(mg/c.account*100)+'%</b> of account) \u00b7 effective leverage <b'+(pv/c.account>20?' style="color:#e06c6c"':'')+'>'+n2(pv/c.account)+'x</b>'+(mg>c.account?' \u2014 not enough margin!':'')):'')); }
+      else if(c.account) L.push('<span class="tj-lev">\u2696\uFE0F Leverage</span> 1:'+lev+' \u2192 max lot your margin allows: <b>'+maxLot+'</b> (1 lot = '+cur(c,per)+')');
+      if(!c.account) L.push('<span style="opacity:.75">Add your account size in Trading \u2192 Rules for risk % and effective leverage.</span>'); }
     if(k.slWrong) L.push('<span style="color:#e06c6c">⚠ SL is on the wrong side of the entry.</span>');
     var nC=STORE.checks().length, cn=$('tj_ckn'); if(cn) cn.textContent=k.ckN+'/'+nC+' ticked'; L.push('Checklist '+k.ckN+'/'+nC+(k.ckN<nC?' — not all ticked, this setup is outside your playbook.':' ✅')); box.innerHTML=L.join('<br>'); }
   function saveTrade(id){ var f=form(); if(!(parseFloat(f.entry)>0)||!(parseFloat(f.sl)>0)||!(parseFloat(f.lot)>0)){ APP.toast('Entry, SL and lot are required',true); return; }
@@ -3056,7 +3123,8 @@ var TJ=(function(){
   function ckEdit(k,v){ STORE.editCheck(k,v); render(); }
   function ckMove(k,d){ STORE.moveCheck(k,d); render(); }
   function ckReset(){ STORE.resetChecks(); render(); APP.toast('Checklist reset to default'); }
-  return {ckAdd:ckAdd,ckDel:ckDel,ckEdit:ckEdit,ckMove:ckMove,ckReset:ckReset,show:show,render:render,openTrade:openTrade,saveTrade:saveTrade,calc:calc,closeTrade:closeTrade,closeGo:closeGo,delTrade:delTrade,togPr:togPr,saveRules:saveRules};
+  function levSet(v){ v=parseFloat(v); if(v>0) STORE.setTradeCfg({lev:v}); calc(); }
+  return {levSet:levSet,ckAdd:ckAdd,ckDel:ckDel,ckEdit:ckEdit,ckMove:ckMove,ckReset:ckReset,show:show,render:render,openTrade:openTrade,saveTrade:saveTrade,calc:calc,closeTrade:closeTrade,closeGo:closeGo,delTrade:delTrade,togPr:togPr,saveRules:saveRules};
 })();
 
 var HM=(function(){
@@ -3069,6 +3137,16 @@ var HM=(function(){
   function addDays(ds,n){ var p=ds.split('-'); var d=new Date(parseInt(p[0],10),parseInt(p[1],10)-1,parseInt(p[2],10)); d.setDate(d.getDate()+n); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
   function doneOn(db,ds){ var c=0,i; for(i=0;i<db.dailyGoals.length;i++){ if(db.dailyGoals[i].date===ds && db.dailyGoals[i].done) c++; } return c; }
   function dayStreak(db){ var t=STORE.today(),s=0,off=0,k; if(doneOn(db,t)===0) off=1; for(k=off;k<400;k++){ if(doneOn(db,addDays(t,-k))>0) s++; else break; } return s; }
+  /* dashboard hero: rings for today + month, money pulse, streak flame with last 7 days */
+  function ring(p,lbl){ var C=2*Math.PI*30, off=C*(1-Math.max(0,Math.min(100,p))/100); return '<svg class="hs-ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" class="hr-bg"/><circle cx="36" cy="36" r="30" class="hr-fg" style="stroke-dasharray:'+C.toFixed(1)+';--off:'+off.toFixed(1)+';--c:'+C.toFixed(1)+'"/></svg><div class="hs-pct">'+lbl+'</div>'; }
+  function heroStats(db,tpct,td,tt,mavg,mdone,mgn,wal,streak){ var t=STORE.today(), dots='', k, io=wal.income+wal.expense;
+    for(k=6;k>=0;k--){ var d=addDays(t,-k), n=doneOn(db,d); dots+='<i class="'+(n>0?'on':'')+(k===0?' today':'')+'" title="'+d+'"></i>'; }
+    return '<div class="hstats" role="group" aria-label="Today at a glance">'
+      +'<div class="hs hs-a"><div class="hs-rw">'+ring(tpct,tpct+'<small>%</small>')+'</div><div class="hs-tx"><span class="hs-l">Today done</span><span class="hs-s">'+td+' / '+tt+' tasks</span></div></div>'
+      +'<div class="hs hs-b"><div class="hs-rw">'+ring(mavg,mavg+'<small>%</small>')+'</div><div class="hs-tx"><span class="hs-l">Month goals</span><span class="hs-s">'+mdone+' / '+mgn+' done</span></div></div>'
+      +'<div class="hs hs-c"><span class="hs-l">Month balance</span><div class="hs-big'+(wal.balance<0?' neg':'')+'">'+money(wal.balance)+'</div><div class="hs-io"><span class="in">\u2191 '+money(wal.income)+'</span><span class="out">\u2193 '+money(wal.expense)+'</span></div><i class="hs-bar"><b style="width:'+(io?Math.round(wal.income/io*100):50)+'%"></b></i></div>'
+      +'<div class="hs hs-d"><span class="hs-l">Day streak</span><div class="hs-big"><span class="hs-fire'+(streak>0?' lit':'')+'">\uD83D\uDD25</span>'+streak+'<small>'+(streak===1?'day':'days')+'</small></div><div class="hs-dots" aria-label="last 7 days">'+dots+'</div></div>'
+      +'</div>'; }
   function statCard(big,lbl,sub){ return '<div class="card"><div class="stat-big sm">'+big+'</div><div class="stat-lbl">'+lbl+'</div>'+(sub?'<div class="stat-lbl" style="margin-top:2px">'+sub+'</div>':'')+'</div>'; }
   function show(sec){ var s=document.querySelectorAll('#app-home section'),i; for(i=0;i<s.length;i++) s[i].className=s[i].id==='hm-'+sec?'active':''; APP.markTabs(sec); render(); }
   function render(){
@@ -3087,7 +3165,7 @@ var HM=(function(){
     var dl=db.daylog[today]||{}, mm2='', mv=(_mood!=null?_mood:dl.mood); for(i=1;i<=5;i++) mm2+='<button class="moodb'+(mv===i?' on':'')+'" onclick="HM.mood('+i+')">'+i+'</button>';
     var nightH='<div class="card" style="margin-top:16px"><h2 class="sec-h" style="margin-top:0;font-size:16px">Tonight \u00b7 30 sec</h2><div class="row" style="justify-content:space-between;margin-bottom:11px"><span class="sub" style="margin:0">Sleep (hrs)</span><input id="hmSleep" type="number" step="0.5" min="0" max="14" class="nnum" value="'+(dl.sleep!=null?dl.sleep:'')+'" placeholder="7"></div><div class="row" style="justify-content:space-between;margin-bottom:11px;gap:10px"><span class="sub" style="margin:0">Mood</span><div class="moodrow" id="hmMood">'+mm2+'</div></div><textarea id="hmNote" class="nnote" placeholder="One line \u2014 what happened, not what you planned.">'+esc(dl.note||'')+'</textarea><button class="btn primary mini" style="margin-top:11px" onclick="HM.saveNight()">Save tonight</button></div>';
     var h='';
-    h+='<div class="grid cols4" style="margin-bottom:6px">'+statCard(tpct+'%','Today done',td+' / '+tt+' tasks')+statCard(mavg+'%','Month goals',mdone+' / '+mg.length+' done')+statCard(money(wal.balance),'Month balance','')+statCard(streak,'Day streak','')+'</div>';
+    h+=heroStats(db,tpct,td,tt,mavg,mdone,mg.length,wal,streak);
     var gdays=7,gseries=[],gmax=1,gj,gq;
     for(gj=gdays-1;gj>=0;gj--){ var gds=addDays(today,-gj),gtot=0,gdn=0; for(gq=0;gq<db.dailyGoals.length;gq++){ if(db.dailyGoals[gq].date===gds){ gtot++; if(db.dailyGoals[gq].done) gdn++; } } gseries.push({ds:gds,tot:gtot,dn:gdn}); if(gtot>gmax) gmax=gtot; }
     var gh='',gW=['S','M','T','W','T','F','S'];
@@ -4159,14 +4237,22 @@ var CO=(function(){
   function heads(md){ var H=[], re=/\*\*Headline:?\*\*:?\s*([^\n]+)/gi, x; while((x=re.exec(md))&&H.length<5) H.push(x[1].replace(/\*\*/g,'').slice(0,140)); if(!H.length){ String(md).split('\n').forEach(function(l){ var m=l.match(/^\s*(?:\d+\.|-)\s*\*\*([^*]{6,140})\*\*/); if(m&&H.length<5) H.push(m[1]); }); } return H; }
   function mktRun(mode,txt,force){ var key=keyGet(), nm=lsGet(LN); if(!key){ APP.toast('Add Groq key in Settings',true); return; }
     var c=briefGet(mode); if(!force&&mode!=='explain'&&c&&Date.now()-c.at<20*60000){ mktPost(mode,c,true); return; }
-    if(!nm){ check().then(function(){ if(!lsGet(LN)){ busy=false; if(window.FX) FX.load('.botsend',false); stat(''); STORE.addCoachMsg('sys','\u26A0 Live news search (groq/compound) is not available on this Groq key right now, so no briefing \u2014 SAMM never makes up news. Try again later.'); render(); } else mktRun(mode,txt,force); }); return; }
+    if(!nm&&!force&&!mktRun._chk){ mktRun._chk=1; check().then(function(){ mktRun(mode,txt,force); },function(){ mktRun(mode,txt,force); }); return; } mktRun._chk=0;
     busy=true; if(window.FX) FX.load('.botsend',true); stat('Searching live markets\u2026'); render();
     var now=new Date(), nowS=STORE.today()+' '+pad2(now.getHours())+':'+pad2(now.getMinutes());
     getPrices(true).then(function(o){ return 'VERIFIED PRICES (app feed xaus.com, fetched '+nowS+' IST, spot):\n'+pxLine(o); },function(e){ return 'VERIFIED PRICES: unavailable right now ('+((e&&e.message)||'network')+') \u2014 gold/silver/USDINR from search only, with source and time, else n/a.'; }).then(function(px){
       var sys=MKT_SYS.replace('{{NOW}}',nowS)+'\n\n'+px+'\n\n'+MKT_FMT[mode], msgs=[{role:'system',content:sys},{role:'user',content:mode==='explain'?('Explain this for me:\n'+txt):(MKT_NAME[mode]+' \u2014 '+txt)}];
-      var go=function(m){ return gfetch('/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:m,messages:msgs,temperature:0.2,max_tokens:3500})}).then(function(r){ return r.json(); }).then(function(j){ var t=txtOf(j); if(!t) throw new Error((j&&j.error&&j.error.message)||'empty reply'); return t; }); };
-      var alt=(nm==='groq/compound'&&lsGet('SAMM_AI_MODELS').indexOf('groq/compound-mini')>-1)?'groq/compound-mini':'';
-      return go(nm).catch(function(e){ if(alt) return go(alt); throw e; }); }).then(function(md){
+      /* try every live-search route this key has: compound, compound-mini, then gpt-oss + built-in browser_search */
+      var ids=[]; try{ ids=JSON.parse(lsGet('SAMM_AI_MODELS')||'[]'); }catch(e){} var errs=[];
+      var plan=[]; if(nm) plan.push({m:nm}); if(nm!=='groq/compound-mini'&&ids.indexOf('groq/compound-mini')>-1) plan.push({m:'groq/compound-mini'}); if(nm!=='groq/compound'&&ids.indexOf('groq/compound')>-1) plan.unshift({m:'groq/compound'});
+      ['openai/gpt-oss-120b','openai/gpt-oss-20b'].forEach(function(m){ if(!ids.length||ids.indexOf(m)>-1) plan.push({m:m,bs:true}); });
+      var srcOf=function(j){ var out=[], seen={}; (function walk(o,d){ if(!o||d>7) return; if(typeof o==='object'){ if(typeof o.url==='string'&&/^https?:\/\//.test(o.url)&&!seen[o.url]){ seen[o.url]=1; out.push({u:o.url,t:String(o.title||o.url).replace(/[\[\]]/g,'').slice(0,90)}); } for(var k in o) walk(o[k],d+1); } })(j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.executed_tools,0); return out; };
+      var go=function(p){ var body={model:p.m,messages:msgs,temperature:0.2,max_tokens:3500}; if(p.bs){ body.tools=[{type:'browser_search'}]; body.tool_choice='required'; body.reasoning_effort='medium'; delete body.temperature; body.max_completion_tokens=4000; delete body.max_tokens; }
+        return gfetch('/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }).then(function(j){ var t=txtOf(j); if(!t) throw new Error((j&&j.error&&j.error.message)||'empty reply');
+          if(!mdLinks(t).length){ var s=srcOf(j); if(s.length) t+='\n\n**Sources**\n'+s.slice(0,8).map(function(x){ return '- ['+x.t+']('+x.u+')'; }).join('\n'); } return t; }); };
+      var tryAt=function(i){ if(i>=plan.length) return Promise.reject(new Error(errs.length?errs.join(' | '):'no live-search model on this key')); stat('Searching live markets\u2026 ('+plan[i].m.replace(/^.*\//,'')+(plan[i].bs?' + web':'')+')');
+        return go(plan[i]).then(function(t){ if(!mdLinks(t).length){ errs.push(plan[i].m.replace(/^.*\//,'')+': no sources'); return tryAt(i+1); } return t; },function(e){ errs.push(plan[i].m.replace(/^.*\//,'')+': '+((e&&e.message)||'failed').slice(0,80)); return tryAt(i+1); }); };
+      return tryAt(0); }).then(function(md){
       md=String(md).replace(/^```(?:markdown)?\s*|```\s*$/g,'');
       var links=mdLinks(md); if(!links.length) throw new Error('no source links in the reply \u2014 not shown, to avoid unverified news');
       var o={md:md,at:Date.now(),mode:mode,links:links.slice(0,12)}; if(mode!=='explain') briefSet(mode,o); else briefSet('explain',o); busy=false; if(window.FX) FX.load('.botsend',false); stat(''); mktPost(mode,o,false); })
