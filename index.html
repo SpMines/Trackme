@@ -1574,13 +1574,65 @@ html[data-theme="light"] .card::before{opacity:.12;mix-blend-mode:multiply}
 
 .card>h2.sec-h:first-child,.card>h3:first-child{margin-top:0!important}
 .btn.primary,.btn.primary.mini{color:#fff!important}
+
+/* ===================== splash v2: starts only when idle, GPU-only motion (transform/opacity) ===================== */
+#macBoot{transition:opacity .7s cubic-bezier(.4,0,.2,1)!important;will-change:opacity}
+#macBoot.done{opacity:0!important;filter:none!important;transform:none!important}
+#macBoot .sp-stage,#macBoot .sp-word,#macBoot .sp-tag,#macBoot .mb-bar{transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .6s ease}
+#macBoot.done .sp-stage{transform:scale(1.18) translateZ(0);opacity:0}
+#macBoot.done .sp-word,#macBoot.done .sp-tag,#macBoot.done .mb-bar{transform:translateY(10px);opacity:0}
+/* before .go nothing moves and nothing half-drawn shows — only the calm background */
+#macBoot:not(.go) *{animation:none!important}
+#macBoot:not(.go) .sp-stage,#macBoot:not(.go) .sp-word,#macBoot:not(.go) .sp-tag,#macBoot:not(.go) .mb-bar,#macBoot:not(.go) .sp-glow{opacity:0}
+#macBoot .sp-glow{will-change:transform,opacity;animation:spGlowIn .9s ease both,spGlow2 3s ease-in-out .9s infinite!important}
+#macBoot .sp-orbit{will-change:transform;opacity:0}
+#macBoot.go .sp-orbit.o1{animation:spRingIn .8s cubic-bezier(.2,.8,.2,1) .05s forwards,spin 2.2s linear infinite!important}
+#macBoot.go .sp-orbit.o2{animation:spRingIn .8s cubic-bezier(.2,.8,.2,1) .15s forwards,spinR 3.2s linear infinite!important}
+#macBoot .sp-sat{opacity:0;will-change:transform}
+#macBoot.go .sp-sat.s1{animation:spFadeOnly .5s ease .5s forwards,spSat 2.6s linear infinite!important}
+#macBoot.go .sp-sat.s2{animation:spFadeOnly .5s ease .65s forwards,spSat 3.4s linear -1s infinite reverse!important}
+#macBoot.go .sp-sat.s3{animation:spFadeOnly .5s ease .8s forwards,spSat 4.2s linear -2s infinite!important}
+#macBoot .sp-mark{will-change:transform,opacity;filter:none!important}
+#macBoot.go .sp-mark{animation:spLogoIn 1s cubic-bezier(.16,1.1,.3,1) .1s both!important}
+#macBoot .sp-stage::after{content:"";position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px;border-radius:26px;background:var(--acc);opacity:0;z-index:-1;will-change:transform,opacity}
+#macBoot.go .sp-stage::after{animation:spHalo 1.6s ease-out .55s infinite}
+#macBoot.go .sp-box{animation:spDraw .7s cubic-bezier(.4,0,.2,1) .2s forwards!important}
+#macBoot.go .sp-fill{animation:spFadeOnly .55s ease .62s forwards!important}
+#macBoot.go .sp-s{animation:spDraw .85s cubic-bezier(.65,0,.35,1) .8s forwards!important}
+#macBoot.go .sp-arrow{animation:spDraw .35s cubic-bezier(.4,0,.2,1) 1.5s forwards!important}
+#macBoot.go .sp-dot{animation:spDot .5s cubic-bezier(.2,.9,.3,1.6) 1.6s forwards!important}
+#macBoot .sp-word span{will-change:transform,opacity}
+#macBoot.go .sp-word span{animation:spRise2 .7s cubic-bezier(.16,1,.3,1) forwards!important}
+#macBoot.go .sp-word span:nth-child(1){animation-delay:.95s!important}#macBoot.go .sp-word span:nth-child(2){animation-delay:1.05s!important}#macBoot.go .sp-word span:nth-child(3){animation-delay:1.15s!important}#macBoot.go .sp-word span:nth-child(4){animation-delay:1.25s!important}
+#macBoot.go .sp-tag{animation:spRise2 .6s cubic-bezier(.16,1,.3,1) 1.45s both!important}
+#macBoot .mb-bar i{width:100%!important;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+#macBoot.go .mb-bar i{animation:spBar 2.1s cubic-bezier(.45,0,.2,1) .1s forwards,spShine 1.2s linear infinite!important}
+@keyframes spGlowIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+@keyframes spGlow2{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.07);opacity:.8}}
+@keyframes spRingIn{from{opacity:0;transform:scale(.6) rotate(-40deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes spinR{to{transform:rotate(-360deg)}}
+@keyframes spFadeOnly{to{opacity:1}}
+@keyframes spLogoIn{0%{opacity:0;transform:scale(.45) rotate(-14deg)}60%{opacity:1;transform:scale(1.06) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes spHalo{0%{opacity:.35;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes spRise2{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes spBar{0%{transform:scaleX(0)}55%{transform:scaleX(.7)}100%{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#macBoot.go *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+
+/* while the splash plays, the app behind it is not painted (keeps the splash buttery); it fades in as the splash leaves */
+html.booting .topbar,html.booting .wrap,html.booting #pagelinks,html.booting #botFab,html.booting .clkchip{visibility:hidden}
+html.booting *{animation-play-state:paused}
+html.booting #macBoot,html.booting #macBoot *{animation-play-state:running}
+.topbar,.wrap,#pagelinks,#botFab{animation:appIn .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes appIn{from{opacity:0}to{opacity:1}}
+html.booting .topbar,html.booting .wrap,html.booting #pagelinks,html.booting #botFab{animation:none}
+.tc-bar b{width:100%!important;transform-origin:0 50%;transform:scaleX(0);transition:transform .25s linear!important;will-change:transform}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 </head>
 <body>
-<script>try{document.documentElement.setAttribute('data-acc',localStorage.getItem('acc')||'blue');var _t='dark';try{var _d=JSON.parse(localStorage.getItem('JOURNEY_DB_V1')||'{}');if(_d&&_d.profile&&_d.profile.theme==='light')_t='light';}catch(e){}document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
+<script>try{document.documentElement.setAttribute('data-acc',localStorage.getItem('acc')||'blue');var _t='dark';try{var _d=JSON.parse(localStorage.getItem('JOURNEY_DB_V1')||'{}');if(_d&&_d.profile&&_d.profile.theme==='light')_t='light';}catch(e){}document.documentElement.setAttribute('data-theme',_t);document.documentElement.classList.add('booting');}catch(e){}</script>
 <div id="macBoot" aria-hidden="true"><img alt="" id="macBootImg" style="display:none">
   <div class="sp-glow"></div>
   <div class="sp-stage">
@@ -1597,6 +1649,11 @@ html[data-theme="light"] .card::before{opacity:.12;mix-blend-mode:multiply}
   <div class="sp-tag">Life OS · 2.0</div>
   <div class="mb-bar"><i></i></div>
 </div>
+<script>(function(){ var b=document.getElementById('macBoot'); if(!b) return; var started=false;
+  function go(){ if(started) return; started=true; requestAnimationFrame(function(){ requestAnimationFrame(function(){ b.classList.add('go'); window.SAMM_SPLASH_T0=Date.now(); }); }); }
+  function ready(){ var f=document.fonts&&document.fonts.ready, t=setTimeout(go,700); if(f&&f.then) f.then(function(){ clearTimeout(t); go(); }); else { clearTimeout(t); go(); } }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(ready,30); }); else setTimeout(ready,30);
+})();</script>
 <div class="topbar">
   <div class="topbar-inner">
     <button class="iconbtn hamb" onclick="APP.openDrawer()" aria-label="Menu"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -2462,11 +2519,11 @@ var APP=(function(){
   var c24=(function(){ try{ return localStorage.getItem('SAMM_CLOCK24')==='1'; }catch(e){ return false; } })(), lastS=-1;
   function clock24(){ c24=!c24; try{ localStorage.setItem('SAMM_CLOCK24',c24?'1':'0'); }catch(e){} tick(true); }
   function p2(n){ return (n<10?'0':'')+n; }
-  function tick(force){ var d=new Date(), h=d.getHours(), m=d.getMinutes(), s=d.getSeconds(), hm=$('tcHM'), ss=$('tcS'), ap=$('tcAP'), dt=$('tcDate'), bar=$('tcBar'); if(!hm) return;
+  function tick(force){ if(!force&&document.documentElement.classList.contains('booting')) return; var d=new Date(), h=d.getHours(), m=d.getMinutes(), s=d.getSeconds(), hm=$('tcHM'), ss=$('tcS'), ap=$('tcAP'), dt=$('tcDate'), bar=$('tcBar'); if(!hm) return;
     hm.textContent=(c24?p2(h):((h%12)||12))+':'+p2(m); ap.textContent=c24?'':(h<12?'AM':'PM');
     if(s!==lastS||force){ ss.textContent=p2(s); ss.classList.remove('pop'); void ss.offsetWidth; ss.classList.add('pop'); lastS=s; }
-    if(dt) dt.textContent=d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'}); if(bar) bar.style.width=((s+d.getMilliseconds()/1000)/60*100).toFixed(2)+'%'; }
-  function clockBoot(){ tick(true); (function loop(){ var ms=1000-new Date().getMilliseconds(); setTimeout(function(){ tick(); loop(); },ms+5); })(); setInterval(function(){ var bar=$('tcBar'); if(bar){ var d=new Date(); bar.style.width=((d.getSeconds()+d.getMilliseconds()/1000)/60*100).toFixed(2)+'%'; } },250); }
+    if(dt) dt.textContent=d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'}); if(bar) bar.style.transform='scaleX('+((s+d.getMilliseconds()/1000)/60).toFixed(4)+')'; }
+  function clockBoot(){ tick(true); (function loop(){ var ms=1000-new Date().getMilliseconds(); setTimeout(function(){ tick(); loop(); },ms+5); })(); setInterval(function(){ if(document.documentElement.classList.contains('booting')||document.hidden) return; var bar=$('tcBar'); if(bar){ var d=new Date(); bar.style.transform='scaleX('+((d.getSeconds()+d.getMilliseconds()/1000)/60).toFixed(4)+')'; } },250); }
   function toggleTheme(){ var db=STORE.read(); var t=db.profile.theme==='dark'?'light':'dark'; STORE.setProfile({theme:t}); applyTheme(t); toast('Theme: '+t); }
 
   var _tt;
@@ -4527,7 +4584,7 @@ var CO=(function(){
   function remYes(txt){ var t=String(txt||'').replace(/^\s+|\s+$/g,''), yes=/^(haan|haa|ha|han|hn|hmm+|yes|yeah|yep|ok|okay|ji|ji\s*haan|bilkul|sure|dikhao|dikha\s*do|show(\s+me)?|haan\s+dikhao|ha\s+dikhao|haan\s+bhai)[\s!.]*$/i, no=/^(nahi|nahin|na|nhi|no|nope|rehne\s+do|mat|baad\s+me)[\s!.]*$/i; if(!yes.test(t)&&!no.test(t)) return false;
     var ms=STORE.read().coach.messages||[], m=null; for(var i=ms.length-1;i>=Math.max(0,ms.length-2);i--){ if(ms[i].role==='ai'&&(ms[i].links||[]).some(function(x){ return x.more&&x.state!=='done'; })){ m=ms[i]; break; } } if(!m) return false;
     STORE.addCoachMsg('user',txt); var inp=$('coIn'); if(inp){ inp.value=''; inp.style.height='auto'; } var j=-1; m.links.forEach(function(x,k){ if(x.more&&(no.test(t)?x.more.no:!x.more.no)) j=k; }); if(j>-1) remMore(m.ts,j); return true; }
-  try{ var dcGo=function(){ setTimeout(function(){ dayCheck(); },450); }; if(window.SAMM_READY||!document.getElementById('macBoot')) setTimeout(dcGo,1200); else document.addEventListener('samm:ready',dcGo,{once:true}); document.addEventListener('visibilitychange',function(){ if(document.hidden) dayShown=''; else setTimeout(function(){ dayCheck(); },1600); }); setInterval(function(){ dayCheck(); },60000); }catch(e){}
+  try{ var dcGo=function(){ setTimeout(function(){ dayCheck(); },250); }; if(window.SAMM_READY||!document.getElementById('macBoot')) setTimeout(dcGo,1200); else document.addEventListener('samm:ready',dcGo,{once:true}); document.addEventListener('visibilitychange',function(){ if(document.hidden) dayShown=''; else setTimeout(function(){ dayCheck(); },1600); }); setInterval(function(){ dayCheck(); },60000); }catch(e){}
   /* ---------- REPORTS: "transaction summary pdf" / "category wise summary" — app asks the time frame, then builds it from real data ---------- */
   var MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
   function ymd(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
@@ -5183,10 +5240,10 @@ var WIN=(function(){
   }
   function askWhy(id){ var db=STORE.read(), t=null, i; for(i=0;i<db.dailyGoals.length;i++){ if(db.dailyGoals[i].id===id){ t=db.dailyGoals[i]; break; } } if(!t) return; APP.closeModal(); if(window.CO) CO.quick('Why did you give me the task "'+t.title+'"? Show the evidence.'); }
   function boot(){ var b=$('macBoot'); if(!b) return; var li=document.querySelector('.logo-img'), bi=$('macBootImg'); if(li&&bi&&li.src) bi.src=li.src; else if(bi) bi.style.display='none';
-    var t0=Date.now(), gone=false, fin=function(){ if(gone) return; var wait=1800-(Date.now()-t0); if(wait>0){ setTimeout(fin,wait); return; } gone=true; b.className='done'; window.SAMM_READY=true; try{ document.dispatchEvent(new Event('samm:ready')); }catch(e){} setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); },650); };
+    var t0=Date.now(), gone=false, fin=function(){ if(gone) return; var s0=window.SAMM_SPLASH_T0; if(!s0&&Date.now()-t0<3500){ setTimeout(fin,120); return; } var wait=2350-(Date.now()-(s0||t0)); if(wait>0){ setTimeout(fin,wait); return; } gone=true; document.documentElement.classList.remove('booting'); /* let the app paint behind the still-opaque splash first, then fade */ requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(function(){ b.classList.add('done'); setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); window.SAMM_READY=true; try{ document.dispatchEvent(new Event('samm:ready')); }catch(e){} },780); },160); }); }); };
     try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) t0-=1200; }catch(e){}
     if(document.readyState==='complete') setTimeout(fin,200); else window.addEventListener('load',function(){ setTimeout(fin,150); });
-    setTimeout(fin,3200); }
+    setTimeout(fin,4600); }
   return {show:show,close:close,zoom:zoom,toggle:toggle,add:add,render:render,boot:boot,why:why,askWhy:askWhy,isOpen:function(){ return isOpen; }};
 })();
 /* boot */
