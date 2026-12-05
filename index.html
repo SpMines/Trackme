@@ -1626,6 +1626,62 @@ html.booting #macBoot,html.booting #macBoot *{animation-play-state:running}
 @keyframes appIn{from{opacity:0}to{opacity:1}}
 html.booting .topbar,html.booting .wrap,html.booting #pagelinks,html.booting #botFab{animation:none}
 .tc-bar b{width:100%!important;transform-origin:0 50%;transform:scaleX(0);transition:transform .25s linear!important;will-change:transform}
+
+/* ===== v-ui5: perf + bold gradient rows + 3D icons + Open pills ===== */
+/* perf: no live blur behind every card; nothing animates while hidden */
+.card,.hs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.card{background:linear-gradient(160deg,color-mix(in srgb,var(--card) 92%,var(--acc) 8%),var(--card))!important}
+.botpanel:not(.open),.botpanel:not(.open) *,.notif-pop:not(.show),#notifOv:not(.show),#toast:not(.show){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.botpanel:not(.open),.botpanel:not(.open) *,.botpanel:not(.open)::before,.botpanel:not(.open)::after,.botpanel:not(.open) *::before,.botpanel:not(.open) *::after,
+.clkring:not(.on) *,.clkring:not(.on) *::before,.clkring:not(.on) *::after{animation:none!important}
+#botFab.siri:not([data-vs]) .sr-glow,#botFab.siri[data-vs=""] .sr-glow,#botFab.siri[data-vs=idle] .sr-glow,
+#botFab.siri:not([data-vs]) .sr-blob,#botFab.siri[data-vs=""] .sr-blob,#botFab.siri[data-vs=idle] .sr-blob{animation:none!important}
+#botFab.siri .sr-glow{will-change:transform}
+.task,.step,.txn,.note-card,.accent-row,.mon-card,.mile-card{contain:layout style}
+/* bold gradient rows (follow accent) */
+.task,.step,.note-card,.mon-card,.mile-card,.txn,.accent-row{position:relative;overflow:hidden;
+  background:linear-gradient(115deg,color-mix(in srgb,var(--acc) 26%,var(--card)) 0%,color-mix(in srgb,var(--acc-2) 10%,var(--card)) 48%,var(--card) 100%)!important;
+  border:1px solid color-mix(in srgb,var(--acc) 38%,var(--border,rgba(255,255,255,.1)))!important;
+  box-shadow:0 8px 22px -14px color-mix(in srgb,var(--acc) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.07)!important}
+.task::before,.step::after,.note-card::before,.mon-card::before,.mile-card::before,.txn::before,.accent-row::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,var(--acc-2),var(--acc));pointer-events:none}
+.task.done{background:linear-gradient(115deg,color-mix(in srgb,var(--acc) 10%,var(--card)),var(--card))!important;opacity:.85}
+.task-title,.mon-title,.step-title,.note-text,.cat-name,.txn-top b,.txn-note,.mile-card .cat-name{font-weight:800!important;letter-spacing:-.01em}
+.task-title{font-size:15.5px!important}
+html[data-theme="light"] .task,html[data-theme="light"] .step,html[data-theme="light"] .note-card,html[data-theme="light"] .mon-card,html[data-theme="light"] .mile-card,html[data-theme="light"] .txn,html[data-theme="light"] .accent-row{
+  background:linear-gradient(115deg,color-mix(in srgb,var(--acc) 16%,#fff) 0%,color-mix(in srgb,var(--acc-2) 6%,#fff) 50%,#fff 100%)!important}
+/* action groups: always vertically centred */
+.task{align-items:center!important}
+.step-actions,.step-meta,.note-meta,.txn-act,.mon-card .row{align-items:center!important}
+.step-meta:has(.ib3d),.note-meta:has(.ib3d){display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.task>.catdot{align-self:center}
+/* 3D icon buttons */
+.ib3d{flex:none;width:36px;height:36px;padding:0;border:none;border-radius:11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;position:relative;
+  transform:translateY(0);transition:transform .12s ease,box-shadow .12s ease,filter .15s;-webkit-tap-highlight-color:transparent}
+.ib3d::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;filter:drop-shadow(0 1px 0 rgba(0,0,0,.25))}
+.ib3d::after{content:"";position:absolute;left:3px;right:3px;top:2px;height:45%;border-radius:9px 9px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0));pointer-events:none}
+.ib3d.ed{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.2 4.3a2.4 2.4 0 0 1 3.4 0l1.1 1.1a2.4 2.4 0 0 1 0 3.4L9.4 19.1 4 20l.9-5.4z'/%3E%3C/svg%3E");
+  background:linear-gradient(180deg,var(--acc-2),var(--acc));box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 55%,#000),0 8px 14px -4px color-mix(in srgb,var(--acc) 60%,transparent)}
+.ib3d.del{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 3h6l1 2h4v2H4V5h4zM6 8h12l-1 12.2A2 2 0 0 1 15 22H9a2 2 0 0 1-2-1.8zm4 3v8h1.6v-8zm2.4 0v8H14v-8z'/%3E%3C/svg%3E");
+  background:linear-gradient(180deg,#ff7a85,#e5394b);box-shadow:0 4px 0 #9e1f2d,0 8px 14px -4px rgba(229,57,75,.55)}
+.ib3d:hover{filter:brightness(1.08)}
+.ib3d:active{transform:translateY(3px)}
+.ib3d.ed:active{box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 55%,#000),0 3px 6px -2px color-mix(in srgb,var(--acc) 60%,transparent)}
+.ib3d.del:active{box-shadow:0 1px 0 #9e1f2d,0 3px 6px -2px rgba(229,57,75,.5)}
+.ib3d:focus-visible{outline:2px solid var(--acc-2);outline-offset:3px}
+.ib3d+.ib3d{margin-left:8px}
+.task .ib3d{margin-bottom:3px}
+.card::before{mix-blend-mode:normal!important;opacity:.035!important}
+.mon-card::before,.mile-card::before{opacity:1!important;mix-blend-mode:normal!important;inset:auto!important;left:0!important;top:10px!important;bottom:10px!important;width:4px!important;border-radius:0 4px 4px 0!important;background:linear-gradient(180deg,var(--acc-2),var(--acc))!important}
+.hrow{position:relative;padding:10px 12px 10px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--acc) 32%,transparent);
+  background:linear-gradient(115deg,color-mix(in srgb,var(--acc) 24%,var(--card)),color-mix(in srgb,var(--acc-2) 8%,var(--card)) 55%,var(--card))}
+.hrow::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--acc-2),var(--acc))}
+.hrow>span[style*="flex:1"],.hrow .row>span[style*="flex:1"]{font-weight:800}
+html[data-theme="light"] .hrow{background:linear-gradient(115deg,color-mix(in srgb,var(--acc) 14%,#fff),#fff)}
+/* Open buttons: gradient pills */
+.sec-h>.btn.mini.ghost{border:none!important;border-radius:999px!important;padding:7px 16px!important;min-height:0!important;font-weight:800!important;font-size:12.5px!important;letter-spacing:.02em;color:#fff!important;
+  background:linear-gradient(135deg,var(--acc-2),var(--acc))!important;box-shadow:0 6px 16px -6px color-mix(in srgb,var(--acc) 75%,transparent),inset 0 1px 0 rgba(255,255,255,.35)!important;transition:transform .12s,filter .15s}
+.sec-h>.btn.mini.ghost::after{content:" \203A";font-weight:900}
+.sec-h>.btn.mini.ghost:hover{filter:brightness(1.08)}.sec-h>.btn.mini.ghost:active{transform:scale(.95)}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -2779,7 +2835,7 @@ var RM=(function(){
     if(!steps.length){ h+=emptyBox('No steps yet','Break this goal into small steps. Add your first one above.'); }
     else{ h+='<div class="timeline">';
       for(var i=0;i<steps.length;i++){ var s=steps[i],cls=s.status==='completed'?'done':(s.status==='in-progress'?'inprogress':'');
-        h+='<div class="step '+cls+'"><div class="step-head"><span class="step-title">'+esc(s.title)+'</span><span class="step-actions"><button class="btn icon mini" title="Move up" onclick="RM.mv(\''+s.id+'\',-1)"'+(i===0?' disabled':'')+'>&#8593;</button><button class="btn icon mini" title="Move down" onclick="RM.mv(\''+s.id+'\',1)"'+(i===steps.length-1?' disabled':'')+'>&#8595;</button></span></div><div class="step-meta">'+statusPill(s.status)+priPill(s.priority)+(s.targetDate?'<span class="pill">'+fmtDate(s.targetDate)+'</span>':'')+'</div>'+(s.note?'<div class="step-note">'+esc(s.note)+'</div>':'')+'<div class="step-meta">'+(s.status!=='completed'?'<button class="btn mini" onclick="STORE.setStepStatus(\''+s.id+'\',\'completed\')">&#10003; Complete</button>':'<button class="btn mini" onclick="STORE.setStepStatus(\''+s.id+'\',\'not-started\')">Undo</button>')+(s.status==='not-started'?'<button class="btn mini ghost" onclick="STORE.setStepStatus(\''+s.id+'\',\'in-progress\')">Start</button>':'')+'<button class="btn mini ghost" onclick="RM.openStep(\''+c.id+'\',\''+s.id+'\')">Edit</button><button class="btn mini danger" onclick="RM.askDelStep(\''+s.id+'\')">Delete</button></div></div>'; }
+        h+='<div class="step '+cls+'"><div class="step-head"><span class="step-title">'+esc(s.title)+'</span><span class="step-actions"><button class="btn icon mini" title="Move up" onclick="RM.mv(\''+s.id+'\',-1)"'+(i===0?' disabled':'')+'>&#8593;</button><button class="btn icon mini" title="Move down" onclick="RM.mv(\''+s.id+'\',1)"'+(i===steps.length-1?' disabled':'')+'>&#8595;</button></span></div><div class="step-meta">'+statusPill(s.status)+priPill(s.priority)+(s.targetDate?'<span class="pill">'+fmtDate(s.targetDate)+'</span>':'')+'</div>'+(s.note?'<div class="step-note">'+esc(s.note)+'</div>':'')+'<div class="step-meta">'+(s.status!=='completed'?'<button class="btn mini" onclick="STORE.setStepStatus(\''+s.id+'\',\'completed\')">&#10003; Complete</button>':'<button class="btn mini" onclick="STORE.setStepStatus(\''+s.id+'\',\'not-started\')">Undo</button>')+(s.status==='not-started'?'<button class="btn mini ghost" onclick="STORE.setStepStatus(\''+s.id+'\',\'in-progress\')">Start</button>':'')+'<button class="ib3d ed" title="Edit" aria-label="Edit" onclick="RM.openStep(\''+c.id+'\',\''+s.id+'\')"></button><button class="ib3d del" title="Delete" aria-label="Delete" onclick="RM.askDelStep(\''+s.id+'\')"></button></div></div>'; }
       h+='</div>'; }
     h+='</div>'; $('rmDetail').innerHTML=h;
   }
@@ -2792,12 +2848,12 @@ var RM=(function(){
     $('rmMlDone').innerHTML = dn.length?dn.map(function(m){return mileCard(m,true);}).join(''):'<p class="sub">None completed yet.</p>';
   }
   function mileCard(m,done){
-    return '<div class="card" style="margin-bottom:12px"><div class="row"><div style="flex:1"><div class="cat-name" style="font-size:16px">'+esc(m.title)+'</div><div class="step-meta"><span class="pill">'+esc(CATL[m.categoryKey]||'General')+'</span>'+(m.targetDate?'<span class="pill">'+(done?'Done ':'Target ')+fmtDate(done?m.completedDate:m.targetDate)+'</span>':'')+'</div>'+(done&&m.completedNote?'<div class="step-note">'+esc(m.completedNote)+'</div>':'')+'</div></div><div class="step-meta">'+(done?'<button class="btn mini" onclick="STORE.toggleMilestone(\''+m.id+'\',false)">Reopen</button>':'<button class="btn mini primary" onclick="RM.askCompleteMile(\''+m.id+'\')">&#10003; Complete</button>')+'<button class="btn mini ghost" onclick="RM.openMilestone(\''+m.id+'\')">Edit</button><button class="btn mini danger" onclick="RM.askDelMile(\''+m.id+'\')">Delete</button></div></div>';
+    return '<div class="card mile-card" style="margin-bottom:12px"><div class="row"><div style="flex:1"><div class="cat-name" style="font-size:16px">'+esc(m.title)+'</div><div class="step-meta"><span class="pill">'+esc(CATL[m.categoryKey]||'General')+'</span>'+(m.targetDate?'<span class="pill">'+(done?'Done ':'Target ')+fmtDate(done?m.completedDate:m.targetDate)+'</span>':'')+'</div>'+(done&&m.completedNote?'<div class="step-note">'+esc(m.completedNote)+'</div>':'')+'</div></div><div class="step-meta">'+(done?'<button class="btn mini" onclick="STORE.toggleMilestone(\''+m.id+'\',false)">Reopen</button>':'<button class="btn mini primary" onclick="RM.askCompleteMile(\''+m.id+'\')">&#10003; Complete</button>')+'<button class="ib3d ed" title="Edit" aria-label="Edit" onclick="RM.openMilestone(\''+m.id+'\')"></button><button class="ib3d del" title="Delete" aria-label="Delete" onclick="RM.askDelMile(\''+m.id+'\')"></button></div></div>';
   }
 
   function renderNotes(db){
     var list=db.notes.slice().sort(function(a,b){return a.date<b.date?1:-1;});
-    $('rmNoteList').innerHTML = list.length?list.map(function(n){ return '<div class="note-card"><div class="note-text">'+esc(n.text)+'</div><div class="note-meta"><span class="pill">'+esc(CATL[n.categoryKey]||'General')+'</span> &nbsp;'+fmtDate(n.date)+'</div><div class="step-meta"><button class="btn mini ghost" onclick="RM.openNote(\''+n.id+'\')">Edit</button><button class="btn mini danger" onclick="RM.askDelNote(\''+n.id+'\')">Delete</button></div></div>'; }).join(''):emptyBox('No notes yet','Jot down a thought, a reminder, an idea.');
+    $('rmNoteList').innerHTML = list.length?list.map(function(n){ return '<div class="note-card"><div class="note-text">'+esc(n.text)+'</div><div class="note-meta"><span class="pill">'+esc(CATL[n.categoryKey]||'General')+'</span> &nbsp;'+fmtDate(n.date)+'</div><div class="step-meta"><button class="ib3d ed" title="Edit" aria-label="Edit" onclick="RM.openNote(\''+n.id+'\')"></button><button class="ib3d del" title="Delete" aria-label="Delete" onclick="RM.askDelNote(\''+n.id+'\')"></button></div></div>'; }).join(''):emptyBox('No notes yet','Jot down a thought, a reminder, an idea.');
   }
 
   function catOptions(db,sel){ var o='',i; for(i=0;i<db.categories.length;i++){ var c=db.categories[i]; o+='<option value="'+c.key+'"'+(c.key===sel?' selected':'')+'>'+esc(c.name)+'</option>'; } o+='<option value="general"'+('general'===sel?' selected':'')+'>General</option>'; return o; }
@@ -2846,7 +2902,7 @@ var RM=(function(){
     if(!list.length){ $('rmGoalsList').innerHTML=emptyBox('No monthly goals yet','Add one \u2014 progress fills from daily tasks you link to it.'); return; }
     var hh='';
     for(i=0;i<list.length;i++){ var m=list[i],p=STORE.monthlyPct(m),lk=0,ld=0,j; for(j=0;j<db.dailyGoals.length;j++){ if(db.dailyGoals[j].linkedMonthlyId===m.id){ lk++; if(db.dailyGoals[j].done) ld++; } }
-      hh+='<div class="card mon-card"><div class="mon-top"><span class="mon-title">'+esc(m.title)+'</span><span class="pill '+(m.status==='completed'?'ok':'')+'">'+(m.status==='completed'?'Done':'Pending')+'</span></div><div class="task-meta" style="margin-top:10px"><span class="catdot '+(m.categoryKey||'general')+'"></span><span class="pill">'+(CATL[m.categoryKey]||'General')+'</span>'+(lk?'<span class="pill link">&#128279; '+ld+'/'+lk+' tasks</span>':'')+'</div><div class="bar"><i style="width:'+p+'%"></i></div><div class="task-actions" style="margin-top:14px">'+(m.status!=='completed'?'<button class="btn mini primary" title="Mark done" onclick="STORE.completeMonthly(\''+m.id+'\')">&#10003; Done</button>':'<button class="btn mini" onclick="STORE.setMonthlyProgress(\''+m.id+'\',0)">Undo</button>')+'<button class="btn icon mini ghost" title="Edit" onclick="GL.openMonthly(\''+m.id+'\')">&#9998;</button><button class="btn icon mini danger" title="Delete" onclick="GL.askDelMonthly(\''+m.id+'\')">&times;</button></div></div>'; }
+      hh+='<div class="card mon-card"><div class="mon-top"><span class="mon-title">'+esc(m.title)+'</span><span class="pill '+(m.status==='completed'?'ok':'')+'">'+(m.status==='completed'?'Done':'Pending')+'</span></div><div class="task-meta" style="margin-top:10px"><span class="catdot '+(m.categoryKey||'general')+'"></span><span class="pill">'+(CATL[m.categoryKey]||'General')+'</span>'+(lk?'<span class="pill link">&#128279; '+ld+'/'+lk+' tasks</span>':'')+'</div><div class="bar"><i style="width:'+p+'%"></i></div><div class="task-actions" style="margin-top:14px">'+(m.status!=='completed'?'<button class="btn mini primary" title="Mark done" onclick="STORE.completeMonthly(\''+m.id+'\')">&#10003; Done</button>':'<button class="btn mini" onclick="STORE.setMonthlyProgress(\''+m.id+'\',0)">Undo</button>')+'<button class="ib3d ed" title="Edit" aria-label="Edit" onclick="GL.openMonthly(\''+m.id+'\')"></button><button class="ib3d del" title="Delete" aria-label="Delete" onclick="GL.askDelMonthly(\''+m.id+'\')"></button></div></div>'; }
     $('rmGoalsList').innerHTML=hh;
   }
   return {show:show,render:render,goCat:goCat,selCat:selCat,mv:mv,openCatEdit:openCatEdit,saveCat:saveCat,openStep:openStep,saveStep:saveStep,openMilestone:openMilestone,saveMile:saveMile,askCompleteMile:askCompleteMile,doCompleteMile:doCompleteMile,openNote:openNote,saveNote:saveNote,askDelStep:askDelStep,askDelMile:askDelMile,askDelNote:askDelNote};
@@ -2906,7 +2962,7 @@ var GL=(function(){
     return h; }
   function taskRow(db,t){
     var linked=t.linkedMonthlyId?STORE.find(db.monthlyGoals,t.linkedMonthlyId):null; var ck=t.categoryKey||'general';
-    return '<div class="task'+(t.done?' done':'')+'"><div class="chk'+(t.done?' on':'')+'" onclick="STORE.toggleDaily(\''+t.id+'\','+(t.done?'false':'true')+')">'+(t.done?'&#10003;':'')+'</div><div class="task-main"><div class="task-title">'+esc(t.title)+((t.why||t.prioWhy)?(' <button class="why-btn" title="Why this task?" onclick="event.stopPropagation();WIN.why(\''+t.id+'\')">\uD83D\uDCA1</button>'):'')+'</div><div class="task-meta">'+priPill(t.priority)+(linked?'<span class="pill link">&#128279; '+linked.current+'/'+linked.target+'</span>':'')+'</div></div><span class="catdot '+ck+'" title="'+(CATL[ck]||'General')+'"></span><button class="btn icon mini ghost" title="Edit" onclick="GL.openDaily(\''+t.id+'\',\''+t.date+'\')">&#9998;</button><button class="btn icon mini danger" title="Delete" onclick="GL.askDelDaily(\''+t.id+'\')">&times;</button></div>';
+    return '<div class="task'+(t.done?' done':'')+'"><div class="chk'+(t.done?' on':'')+'" onclick="STORE.toggleDaily(\''+t.id+'\','+(t.done?'false':'true')+')">'+(t.done?'&#10003;':'')+'</div><div class="task-main"><div class="task-title">'+esc(t.title)+((t.why||t.prioWhy)?(' <button class="why-btn" title="Why this task?" onclick="event.stopPropagation();WIN.why(\''+t.id+'\')">\uD83D\uDCA1</button>'):'')+'</div><div class="task-meta">'+priPill(t.priority)+(linked?'<span class="pill link">&#128279; '+linked.current+'/'+linked.target+'</span>':'')+'</div></div><span class="catdot '+ck+'" title="'+(CATL[ck]||'General')+'"></span><button class="ib3d ed" title="Edit" aria-label="Edit" onclick="GL.openDaily(\''+t.id+'\',\''+t.date+'\')"></button><button class="ib3d del" title="Delete" aria-label="Delete" onclick="GL.askDelDaily(\''+t.id+'\')"></button></div>';
   }
 
   function renderDaily(db){
@@ -2932,7 +2988,7 @@ var GL=(function(){
     if(!list.length){ $('glMonthlyList').innerHTML=emptyBox('No '+_gPeriod+' goals for this '+_gPeriod,'Hit + Add goal \u2014 set what to do this '+_gPeriod+'.'); return; }
     var h='', cards={};
     for(i=0;i<list.length;i++){ var m=list[i],p=STORE.monthlyPct(m);
-      h='<div class="card mon-card"><div class="mon-top"><span class="mon-title">'+esc(m.title)+'</span><span class="pill '+(m.status==='completed'?'ok':'')+'">'+(m.status==='completed'?'Done':'Pending')+'</span></div>'+(m.description?'<p class="sub" style="margin:6px 0 0">'+esc(m.description)+'</p>':'')+'<div class="task-meta" style="margin-top:10px"><span class="catdot '+(m.categoryKey||'general')+'"></span><span class="pill">'+esc(CATL[m.categoryKey]||'General')+'</span>'+(m.deadline?'<span class="pill">Due '+fmtDate(m.deadline)+'</span>':'')+'</div><div class="bar"><i style="width:'+p+'%"></i></div><div class="task-actions" style="margin-top:14px">'+(m.status!=='completed'?'<button class="btn mini primary" onclick="STORE.completeMonthly(\''+m.id+'\')">&#10003; Mark done</button>':'<button class="btn mini" onclick="STORE.setMonthlyProgress(\''+m.id+'\',0)">Undo</button>')+'<button class="btn mini ghost" onclick="GL.openMonthly(\''+m.id+'\')">Edit</button><button class="btn mini danger" onclick="GL.askDelMonthly(\''+m.id+'\')">Delete</button></div></div>'; cards[m.id]=h; }
+      h='<div class="card mon-card"><div class="mon-top"><span class="mon-title">'+esc(m.title)+'</span><span class="pill '+(m.status==='completed'?'ok':'')+'">'+(m.status==='completed'?'Done':'Pending')+'</span></div>'+(m.description?'<p class="sub" style="margin:6px 0 0">'+esc(m.description)+'</p>':'')+'<div class="task-meta" style="margin-top:10px"><span class="catdot '+(m.categoryKey||'general')+'"></span><span class="pill">'+esc(CATL[m.categoryKey]||'General')+'</span>'+(m.deadline?'<span class="pill">Due '+fmtDate(m.deadline)+'</span>':'')+'</div><div class="bar"><i style="width:'+p+'%"></i></div><div class="task-actions" style="margin-top:14px">'+(m.status!=='completed'?'<button class="btn mini primary" onclick="STORE.completeMonthly(\''+m.id+'\')">&#10003; Mark done</button>':'<button class="btn mini" onclick="STORE.setMonthlyProgress(\''+m.id+'\',0)">Undo</button>')+'<button class="ib3d ed" title="Edit" aria-label="Edit" onclick="GL.openMonthly(\''+m.id+'\')"></button><button class="ib3d del" title="Delete" aria-label="Delete" onclick="GL.askDelMonthly(\''+m.id+'\')"></button></div></div>'; cards[m.id]=h; }
     $('glMonthlyList').innerHTML=grouped(list,function(g){ return cards[g.id]; },true);
   }
   function statusLabel(s){ return s==='completed'?'Completed':(s==='in-progress'?'In progress':'Not started'); }
@@ -2955,7 +3011,7 @@ var GL=(function(){
 
   function renderNotes(db){
     var list=db.notes.slice().sort(function(a,b){return a.date<b.date?1:-1;});
-    $('glNoteList').innerHTML = list.length?list.map(function(n){ var m=n.monthlyId?STORE.find(db.monthlyGoals,n.monthlyId):null; return '<div class="note-card"><div class="note-text">'+esc(n.text)+'</div><div class="note-meta"><span class="pill">'+esc(CATL[n.categoryKey]||'General')+'</span> '+(m?'<span class="pill link">&#8599; '+esc(m.title)+'</span> ':'')+' '+fmtDate(n.date)+'</div><div class="task-actions"><button class="btn mini ghost" onclick="GL.openNote(\''+n.id+'\')">Edit</button><button class="btn mini danger" onclick="GL.askDelNote(\''+n.id+'\')">Delete</button></div></div>'; }).join(''):emptyBox('No notes yet','Tie a thought to a day, a category, or a monthly goal.');
+    $('glNoteList').innerHTML = list.length?list.map(function(n){ var m=n.monthlyId?STORE.find(db.monthlyGoals,n.monthlyId):null; return '<div class="note-card"><div class="note-text">'+esc(n.text)+'</div><div class="note-meta"><span class="pill">'+esc(CATL[n.categoryKey]||'General')+'</span> '+(m?'<span class="pill link">&#8599; '+esc(m.title)+'</span> ':'')+' '+fmtDate(n.date)+'</div><div class="task-actions"><button class="ib3d ed" title="Edit" aria-label="Edit" onclick="GL.openNote(\''+n.id+'\')"></button><button class="ib3d del" title="Delete" aria-label="Delete" onclick="GL.askDelNote(\''+n.id+'\')"></button></div></div>'; }).join(''):emptyBox('No notes yet','Tie a thought to a day, a category, or a monthly goal.');
   }
 
   function openDaily(id,date){ var db=STORE.read(),t=id?STORE.find(db.dailyGoals,id):null;
@@ -2990,7 +3046,7 @@ var GL=(function(){
     if(!db.habits.length){ hh=emptyBox('No habits yet','Add a repeated task you want to keep doing.'); }
     else if(!hs.length){ hh='<p class="sub" style="margin:0">No habits scheduled today.</p>'; }
     else{ for(i=0;i<hs.length;i++){ var hb=hs[i],done=STORE.habitDone(db,hb.id,t),st=habitStreak(db,hb);
-      hh+='<div class="task'+(done?' done':'')+'"><div class="chk'+(done?' on':'')+'" onclick="STORE.toggleHabit(\''+hb.id+'\',\''+t+'\','+(done?'false':'true')+')">'+(done?'&#10003;':'')+'</div><div class="task-main"><div class="task-title">'+esc(hb.title)+'</div><div class="task-meta"><span class="catdot '+hb.categoryKey+'"></span><span class="pill">'+(CATL[hb.categoryKey]||'General')+'</span><span class="pill">'+freqLabel(hb)+'</span>'+(st>0?'<span class="pill ok">&#128293; '+st+'d streak</span>':'')+'</div><div class="task-meta">'+last7Dots(db,hb)+'</div><div class="task-actions"><button class="btn mini ghost" onclick="GL.openHabit(\''+hb.id+'\')">Edit</button><button class="btn mini danger" onclick="GL.askDelHabit(\''+hb.id+'\')">Delete</button></div></div></div>'; } }
+      hh+='<div class="task'+(done?' done':'')+'"><div class="chk'+(done?' on':'')+'" onclick="STORE.toggleHabit(\''+hb.id+'\',\''+t+'\','+(done?'false':'true')+')">'+(done?'&#10003;':'')+'</div><div class="task-main"><div class="task-title">'+esc(hb.title)+'</div><div class="task-meta"><span class="catdot '+hb.categoryKey+'"></span><span class="pill">'+(CATL[hb.categoryKey]||'General')+'</span><span class="pill">'+freqLabel(hb)+'</span>'+(st>0?'<span class="pill ok">&#128293; '+st+'d streak</span>':'')+'</div><div class="task-meta">'+last7Dots(db,hb)+'</div><div class="task-actions"><button class="ib3d ed" title="Edit" aria-label="Edit" onclick="GL.openHabit(\''+hb.id+'\')"></button><button class="ib3d del" title="Delete" aria-label="Delete" onclick="GL.askDelHabit(\''+hb.id+'\')"></button></div></div></div>'; } }
     $('glHabits').innerHTML=hh;
     $('glReport').innerHTML=weeklyReport(db);
   }
@@ -3145,7 +3201,7 @@ var WL=(function(){
       if(m!==curM){ flush(); curM=m; var mt=mTot[m]; h+='<h2 class="sec-h txm-h" style="margin-top:'+(i?'22px':'6px')+'">'+monthLabel(m)+'<span class="txm-t">'+mt.n+' · <span class="in">+'+money(mt.i)+'</span><span class="out">−'+money(mt.o)+'</span></span></h2>'; }
       if(t.date!==curD){ flush(); curD=t.date; } day.push(t); }
     flush(); $('wlTxnList').innerHTML=h; }
-  function txnRow(t,db0){ db0=(db0&&typeof db0==='object'&&db0.wallet)?db0:null; var isIn=t.type==='income'; return '<div class="txn"><div class="txn-ic '+(isIn?'in':'out')+'">'+(isIn?'&#8599;':'&#8600;')+'</div><div class="txn-main"><div class="txn-top">'+(t.note?esc(t.note):(isIn?'Income':'Expense'))+'</div><div class="txn-meta">'+esc(CATL[t.categoryKey]||'General')+(function(){ var db=db0||STORE.read(), k=STORE.txBucket(db,t), n=bkName(db,k); return n?(' &middot; '+esc(n)):''; })()+(db0?(t.made?(' &middot; '+new Date(t.made).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).toUpperCase()):''):(' &middot; '+fmtDate(t.date)))+'</div></div><div class="txn-amt '+(isIn?'in':'out')+'">'+(isIn?'+':'-')+money(t.amount)+'</div><div class="row" style="gap:4px"><button class="btn icon mini ghost" onclick="WL.openTxn(\''+t.id+'\')" aria-label="Edit">&#9998;</button><button class="btn icon mini danger" onclick="WL.askDelTxn(\''+t.id+'\')" aria-label="Delete">&times;</button></div></div>'; }
+  function txnRow(t,db0){ db0=(db0&&typeof db0==='object'&&db0.wallet)?db0:null; var isIn=t.type==='income'; return '<div class="txn"><div class="txn-ic '+(isIn?'in':'out')+'">'+(isIn?'&#8599;':'&#8600;')+'</div><div class="txn-main"><div class="txn-top">'+(t.note?esc(t.note):(isIn?'Income':'Expense'))+'</div><div class="txn-meta">'+esc(CATL[t.categoryKey]||'General')+(function(){ var db=db0||STORE.read(), k=STORE.txBucket(db,t), n=bkName(db,k); return n?(' &middot; '+esc(n)):''; })()+(db0?(t.made?(' &middot; '+new Date(t.made).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).toUpperCase()):''):(' &middot; '+fmtDate(t.date)))+'</div></div><div class="txn-amt '+(isIn?'in':'out')+'">'+(isIn?'+':'-')+money(t.amount)+'</div><div class="row" style="gap:4px"><button class="ib3d ed" title="Edit" aria-label="Edit" onclick="WL.openTxn(\''+t.id+'\')" aria-label="Edit"></button><button class="ib3d del" title="Delete" aria-label="Delete" onclick="WL.askDelTxn(\''+t.id+'\')" aria-label="Delete"></button></div></div>'; }
 
   function wPick(v){ if(!v) return; _wMonth=v; _wAllOn=false; try{ localStorage.setItem('SAMM_TX_ALL','0'); }catch(e){} render(); }
   function wShift(n){ var p=_wMonth.split('-'); var d=new Date(parseInt(p[0],10),parseInt(p[1],10)-1+n,1); _wMonth=d.getFullYear()+'-'+(d.getMonth()+1<10?'0':'')+(d.getMonth()+1); _wAllOn=false; try{ localStorage.setItem('SAMM_TX_ALL','0'); }catch(e){} render(); }
@@ -3312,23 +3368,21 @@ var HM=(function(){
     var pend=[]; for(i=0;i<db.dailyGoals.length;i++){ if(db.dailyGoals[i].date===today && !db.dailyGoals[i].done) pend.push(db.dailyGoals[i]); }
     h+='<div class="grid cols2" style="margin-top:16px"><div class="card"><h2 class="sec-h" style="margin-top:0;font-size:16px">Today’s tasks<div class="spacer"></div><button class="btn mini ghost" onclick="APP.go(\'goals\',\'daily\')">Open</button></h2>';
     if(!pend.length){ h+='<p class="sub" style="margin:0">'+(tt?'All done 🎉':'No tasks today')+'</p>'; }
-    else { for(i=0;i<pend.length && i<5;i++){ var x=pend[i],ck=x.categoryKey||'general'; h+='<div class="row" style="gap:10px;margin-bottom:9px"><div class="chk" title="Complete" onclick="STORE.toggleDaily(\''+x.id+'\',true)"></div><span style="flex:1;font-size:14.5px">'+esc(x.title)+'</span><span class="catdot '+ck+'"></span></div>'; } }
+    else { for(i=0;i<pend.length && i<5;i++){ var x=pend[i],ck=x.categoryKey||'general'; h+='<div class="row hrow" style="gap:10px;margin-bottom:9px"><div class="chk" title="Complete" onclick="STORE.toggleDaily(\''+x.id+'\',true)"></div><span style="flex:1;font-size:14.5px">'+esc(x.title)+'</span><span class="catdot '+ck+'"></span></div>'; } }
     h+='</div>';
     h+='<div class="card"><h2 class="sec-h" style="margin-top:0;font-size:16px">Month goals<div class="spacer"></div><button class="btn mini ghost" onclick="APP.showApp(\'roadmap\')">Open</button></h2>';
     if(!mg.length){ h+='<p class="sub" style="margin:0">No goals this month</p>'; }
-    else { for(i=0;i<mg.length && i<4;i++){ var m=mg[i],p=STORE.monthlyPct(m); h+='<div style="margin-bottom:12px"><div class="row"><span style="flex:1;font-size:14px">'+esc(m.title)+'</span><span class="pill '+(m.status==='completed'?'ok':'')+'">'+(m.status==='completed'?'Done':'Pending')+'</span></div><div class="bar sm"><i style="width:'+p+'%"></i></div></div>'; } }
+    else { for(i=0;i<mg.length && i<4;i++){ var m=mg[i],p=STORE.monthlyPct(m); h+='<div class="hrow" style="margin-bottom:12px"><div class="row"><span style="flex:1;font-size:14px">'+esc(m.title)+'</span><span class="pill '+(m.status==='completed'?'ok':'')+'">'+(m.status==='completed'?'Done':'Pending')+'</span></div><div class="bar sm"><i style="width:'+p+'%"></i></div></div>'; } }
     h+='</div></div>';
     var up=[]; for(i=0;i<db.milestones.length;i++){ if(!db.milestones[i].done) up.push(db.milestones[i]); } up.sort(function(a,b){return (a.targetDate||'9999')>(b.targetDate||'9999')?1:-1;});
-    h+='<div class="grid cols3" style="margin-top:16px">';
-    h+='<div class="card"><h2 class="sec-h" style="margin-top:0;font-size:16px">Milestones</h2>';
-    if(!up.length){ h+='<p class="sub" style="margin:0">None upcoming</p>'; } else { for(i=0;i<up.length&&i<4;i++){ h+='<div class="row" style="margin-bottom:8px"><span class="catdot '+(up[i].categoryKey||'general')+'"></span><span style="flex:1;font-size:13.5px">'+esc(up[i].title)+'</span>'+(up[i].targetDate?'<span class="pill">'+fmtDate(up[i].targetDate)+'</span>':'')+'</div>'; } }
+    h+='<div class="grid cols2" style="margin-top:16px">';
+    h+='<div class="card"><h2 class="sec-h" style="margin-top:0;font-size:16px">Milestones<div class="spacer"></div><button class="btn mini ghost" onclick="APP.go(\'roadmap\',\'milestones\')">Open</button></h2>';
+    if(!up.length){ h+='<p class="sub" style="margin:0">None upcoming</p>'; } else { for(i=0;i<up.length&&i<4;i++){ h+='<div class="row hrow" style="margin-bottom:8px"><span class="catdot '+(up[i].categoryKey||'general')+'"></span><span style="flex:1;font-size:13.5px">'+esc(up[i].title)+'</span>'+(up[i].targetDate?'<span class="pill">'+fmtDate(up[i].targetDate)+'</span>':'')+'</div>'; } }
     h+='</div>';
     var tx=db.wallet.transactions.slice().sort(function(a,b){return a.date<b.date?1:-1;});
     h+='<div class="card"><h2 class="sec-h" style="margin-top:0;font-size:16px">Wallet<div class="spacer"></div><button class="btn mini ghost" onclick="APP.showApp(\'wallet\')">Open</button></h2>';
-    if(!tx.length){ h+='<p class="sub" style="margin:0">No transactions</p>'; } else { for(i=0;i<tx.length&&i<4;i++){ var tr=tx[i],isIn=tr.type==='income'; h+='<div class="row" style="margin-bottom:8px"><span style="flex:1;font-size:13.5px">'+esc(tr.note||(isIn?'Income':'Expense'))+'</span><span class="'+(isIn?'txn-amt in':'txn-amt out')+'" style="font-size:13.5px">'+(isIn?'+':'-')+money(tr.amount)+'</span></div>'; } }
+    if(!tx.length){ h+='<p class="sub" style="margin:0">No transactions</p>'; } else { for(i=0;i<tx.length&&i<4;i++){ var tr=tx[i],isIn=tr.type==='income'; h+='<div class="row hrow" style="margin-bottom:8px"><span style="flex:1;font-size:13.5px">'+esc(tr.note||(isIn?'Income':'Expense'))+'</span><span class="'+(isIn?'txn-amt in':'txn-amt out')+'" style="font-size:13.5px">'+(isIn?'+':'-')+money(tr.amount)+'</span></div>'; } }
     h+='</div>';
-    h+='<div class="card"><h2 class="sec-h" style="margin-top:0;font-size:16px">Alerts'+(unread?' <span class="pill out">'+unread+'</span>':'')+'<div class="spacer"></div><button class="btn mini ghost" onclick="APP.toggleNotifs()">Open</button></h2>';
-    var nl=db.notifications||[]; if(!nl.length){ h+='<p class="sub" style="margin:0">No notifications</p>'; } else { for(i=0;i<nl.length&&i<4;i++){ h+='<div class="row" style="margin-bottom:8px"><span style="flex:1;font-size:13.5px'+(nl[i].read?'':';font-weight:600')+'">'+esc(nl[i].title)+'</span></div>'; } }
     h+='</div></div>';
     h+=nightH;
     $('hmBody').innerHTML=h;
