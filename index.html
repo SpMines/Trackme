@@ -1516,14 +1516,63 @@ html[data-theme="light"] .card::before{opacity:.12;mix-blend-mode:multiply}
 .gbar{background:color-mix(in srgb,var(--line-2) 80%,transparent)!important;border-radius:8px 8px 3px 3px!important}
 .gbar>i,.hbar>span.v,.bar>i{background:linear-gradient(0deg,var(--acc),var(--acc-2))!important}
 .pill .catdot{background:var(--acc-2)!important}
+
+/* ===================== boot splash: logo draws itself, orbit rings, letters rise ===================== */
+#macBoot{pointer-events:none;background:var(--bg)!important;gap:14px!important;overflow:hidden;transition:opacity .55s ease,filter .55s ease,transform .55s ease!important}
+#macBoot.done{opacity:0;filter:blur(8px);transform:scale(1.06)}
+#macBoot .sp-glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 30%,transparent),transparent 65%);animation:spGlow 2.4s ease-in-out infinite;pointer-events:none}
+#macBoot::before{content:"";position:absolute;inset:0;background:radial-gradient(color-mix(in srgb,var(--text) 7%,transparent) 1px,transparent 1.2px) 0 0/22px 22px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000,transparent 60%);mask-image:radial-gradient(circle at 50% 45%,#000,transparent 60%)}
+.sp-stage{position:relative;width:170px;height:170px;display:grid;place-items:center}
+.sp-orbit{position:absolute;inset:0;border-radius:50%;border:2px solid transparent}
+.sp-orbit.o1{border-top-color:var(--acc-2);border-right-color:color-mix(in srgb,var(--acc-2) 30%,transparent);animation:spin 1.6s linear infinite}
+.sp-orbit.o2{inset:16px;border-bottom-color:var(--acc);border-left-color:color-mix(in srgb,var(--acc) 30%,transparent);animation:spin 2.4s linear infinite reverse}
+.sp-sat{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--acc-2);box-shadow:0 0 12px var(--acc-2)}
+.sp-sat.s1{animation:spSat 2s linear infinite}.sp-sat.s2{width:6px;height:6px;margin:-3px;background:#fff;animation:spSat 2.8s linear infinite reverse;animation-delay:-.6s}.sp-sat.s3{width:5px;height:5px;margin:-2.5px;background:var(--acc);animation:spSat 3.6s linear infinite;animation-delay:-1.4s}
+.sp-mark{position:relative;filter:drop-shadow(0 12px 28px color-mix(in srgb,var(--acc) 45%,transparent));animation:spPop .7s cubic-bezier(.2,.9,.3,1.4) both}
+.sp-box{fill:none;stroke:var(--acc-2);stroke-width:1.6;stroke-dasharray:100;stroke-dashoffset:100;animation:spDraw .6s ease-out .05s forwards}
+.sp-fill{opacity:0;animation:spFade .45s ease .5s forwards}
+.sp-s{fill:none;stroke:#fff;stroke-width:3.1;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:spDraw .7s cubic-bezier(.6,.1,.2,1) .6s forwards}
+.sp-arrow{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:spDraw .3s ease-out 1.15s forwards}
+.sp-dot{fill:#fff;opacity:0;transform-origin:12.2px 28.9px;animation:spDot .45s cubic-bezier(.2,.9,.3,1.6) 1.2s forwards}
+.sp-word{display:flex;gap:10px;font:800 26px/1 'Jost',system-ui,sans-serif;letter-spacing:.06em;color:var(--text)}
+.sp-word span{display:inline-block;opacity:0;transform:translateY(16px);animation:spRise .5s cubic-bezier(.2,.9,.3,1.3) forwards}
+.sp-word span:nth-child(1){animation-delay:.55s}.sp-word span:nth-child(2){animation-delay:.63s}.sp-word span:nth-child(3){animation-delay:.71s}.sp-word span:nth-child(4){animation-delay:.79s;color:var(--acc-2)}
+.sp-tag{font:700 11px 'Jost',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted,#9fb0cc);opacity:0;animation:spFade .5s ease .95s forwards}
+#macBoot .mb-bar{width:150px!important;height:3px!important;border-radius:3px;background:color-mix(in srgb,var(--line) 80%,transparent)!important;overflow:hidden;margin-top:8px}
+#macBoot .mb-bar i{background:linear-gradient(90deg,var(--acc),var(--acc-2),#fff,var(--acc-2))!important;background-size:200% 100%!important;animation:macBootBar 1.4s cubic-bezier(.4,0,.2,1) forwards,spShine 1s linear infinite!important}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spSat{from{transform:rotate(0) translateX(85px)}to{transform:rotate(360deg) translateX(85px)}}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+@keyframes spFade{to{opacity:1}}
+@keyframes spDot{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes spPop{0%{transform:scale(.6) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes spRise{to{opacity:1;transform:none}}
+@keyframes spGlow{0%,100%{transform:scale(.9);opacity:.75}50%{transform:scale(1.08);opacity:1}}
+@keyframes spShine{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){#macBoot *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 </head>
 <body>
-<script>try{document.documentElement.setAttribute('data-acc',localStorage.getItem('acc')||'blue');}catch(e){}</script>
-<div id="macBoot" aria-hidden="true"><img alt="" id="macBootImg"><div class="mb-bar"><i></i></div></div>
+<script>try{document.documentElement.setAttribute('data-acc',localStorage.getItem('acc')||'blue');var _t='dark';try{var _d=JSON.parse(localStorage.getItem('JOURNEY_DB_V1')||'{}');if(_d&&_d.profile&&_d.profile.theme==='light')_t='light';}catch(e){}document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
+<div id="macBoot" aria-hidden="true"><img alt="" id="macBootImg" style="display:none">
+  <div class="sp-glow"></div>
+  <div class="sp-stage">
+    <div class="sp-orbit o1"></div><div class="sp-orbit o2"></div>
+    <div class="sp-sat s1"></div><div class="sp-sat s2"></div><div class="sp-sat s3"></div>
+    <svg class="sp-mark" viewBox="0 0 40 40" width="92" height="92"><defs><linearGradient id="spG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--acc-2)"/><stop offset="1" stop-color="var(--acc)"/></linearGradient><linearGradient id="spH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+      <rect class="sp-box" x="1.5" y="1.5" width="37" height="37" rx="11" pathLength="100"/>
+      <rect class="sp-fill" x="1" y="1" width="38" height="38" rx="11" fill="url(#spG)"/><rect class="sp-fill" x="1" y="1" width="38" height="38" rx="11" fill="url(#spH)"/>
+      <path class="sp-s" pathLength="100" d="M27.5 12.5c-1.6-1.6-4-2.4-6.6-2.4-4 0-6.9 2-6.9 5.1 0 6.4 13.4 3.6 13.4 10.3 0 3.3-3.1 5.4-7.3 5.4-2.6 0-5-.8-6.6-2.3"/>
+      <path class="sp-arrow" pathLength="100" d="M23.6 9.6l4.4 2.6-2.3 4.5"/><circle class="sp-dot" cx="12.2" cy="28.9" r="1.9"/>
+    </svg>
+  </div>
+  <div class="sp-word" aria-hidden="true"><span>S</span><span>A</span><span>M</span><span>M</span></div>
+  <div class="sp-tag">Life OS · 2.0</div>
+  <div class="mb-bar"><i></i></div>
+</div>
 <div class="topbar">
   <div class="topbar-inner">
     <button class="iconbtn hamb" onclick="APP.openDrawer()" aria-label="Menu"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -5102,9 +5151,10 @@ var WIN=(function(){
   }
   function askWhy(id){ var db=STORE.read(), t=null, i; for(i=0;i<db.dailyGoals.length;i++){ if(db.dailyGoals[i].id===id){ t=db.dailyGoals[i]; break; } } if(!t) return; APP.closeModal(); if(window.CO) CO.quick('Why did you give me the task "'+t.title+'"? Show the evidence.'); }
   function boot(){ var b=$('macBoot'); if(!b) return; var li=document.querySelector('.logo-img'), bi=$('macBootImg'); if(li&&bi&&li.src) bi.src=li.src; else if(bi) bi.style.display='none';
-    var gone=false, fin=function(){ if(gone) return; gone=true; b.className='done'; setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); },500); };
-    if(document.readyState==='complete') setTimeout(fin,650); else window.addEventListener('load',function(){ setTimeout(fin,450); });
-    setTimeout(fin,2500); }
+    var t0=Date.now(), gone=false, fin=function(){ if(gone) return; var wait=1800-(Date.now()-t0); if(wait>0){ setTimeout(fin,wait); return; } gone=true; b.className='done'; setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); },650); };
+    try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) t0-=1200; }catch(e){}
+    if(document.readyState==='complete') setTimeout(fin,200); else window.addEventListener('load',function(){ setTimeout(fin,150); });
+    setTimeout(fin,3200); }
   return {show:show,close:close,zoom:zoom,toggle:toggle,add:add,render:render,boot:boot,why:why,askWhy:askWhy,isOpen:function(){ return isOpen; }};
 })();
 /* boot */
