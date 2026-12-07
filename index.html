@@ -1730,6 +1730,44 @@ html[data-theme="light"] #addFx .af-card{background:linear-gradient(150deg,color
   #app-home .card>.muted,#app-home .card .muted:only-child,#app-home .card>p.muted{font-style:italic;font-weight:500;letter-spacing:.01em;opacity:.8}
   #app-home .hrow b,#app-home .hrow [class*=amt],#app-home .card .neg,#app-home .card .pos{font-family:'Poppins',system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 }
+
+/* ===== Wallet breakdown ===== */
+.bk-open{display:flex;width:100%;justify-content:space-between;align-items:center;margin-top:14px;padding:14px 18px!important;border-radius:16px!important;border:none!important;color:#fff!important;font-weight:800!important;font-size:15px!important;
+  background:linear-gradient(120deg,var(--acc-2),var(--acc))!important;box-shadow:0 10px 24px -12px color-mix(in srgb,var(--acc) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.3)!important}
+.bk-open span{font-weight:600;font-size:12.5px;opacity:.9}
+.bk-per{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.bk-per::-webkit-scrollbar{display:none}
+.bk-per .chip{flex:none;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.bk-per .chip.on{border-color:transparent;color:#fff;background:linear-gradient(135deg,var(--acc-2),var(--acc));box-shadow:0 6px 14px -8px var(--acc)}
+.bk-cus{gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.bk-cus input{font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+.bk-typ{display:inline-flex;padding:4px;border-radius:12px;background:var(--card);border:1px solid var(--border);margin-bottom:12px}
+.bk-typ .seg{border:none;background:none;color:var(--muted);font-weight:700;font-size:13px;padding:7px 14px;border-radius:9px;cursor:pointer}.bk-typ .seg.on{background:linear-gradient(135deg,var(--acc-2),var(--acc));color:#fff}
+.bk-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bk-sum>div{padding:12px;border-radius:14px;border:1px solid var(--border);background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 14%,var(--card)),var(--card))}
+.bk-sum span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.bk-sum b{display:block;font-family:'Poppins',system-ui,sans-serif;font-size:17px;font-weight:800;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-lab{margin:10px 2px 0;font-size:12.5px;font-weight:700;color:var(--muted)}
+.bk-cats{padding:6px!important}
+.bk-cat,.bk-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;background:none;color:var(--text);padding:10px;border-radius:12px;font:inherit}
+.bk-cat{cursor:pointer}.bk-cat:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}.bk-cat.on{background:color-mix(in srgb,var(--acc) 18%,transparent);outline:1px solid color-mix(in srgb,var(--acc) 50%,transparent)}
+.bk-e{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:color-mix(in srgb,var(--acc) 16%,var(--card));border:1px solid var(--border)}
+.bk-n{flex:1;min-width:0;font-weight:800;font-size:14.5px}
+.bk-n small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-row .bk-n small{white-space:normal}
+.bk-bar{display:block;height:5px;border-radius:5px;background:color-mix(in srgb,var(--text,#fff) 8%,transparent);margin-top:6px;overflow:hidden}
+.bk-bar b{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#ff7a85,#e5394b)}.bk-bar b.in{background:linear-gradient(90deg,#4ade80,#16a34a)}
+.bk-a{flex:none;font-family:'Poppins',system-ui,sans-serif;font-weight:800;font-size:14.5px;font-variant-numeric:tabular-nums}
+.bk-a.in,.bk-sum .in{color:var(--good,#22c55e)}.bk-a.out,.bk-sum .out{color:var(--bad,#ef4444)}
+.bk-day{padding:10px 12px!important;margin-bottom:10px}.bk-day .txd-h{margin-bottom:2px}
+.bk-row{padding:8px 2px}.bk-row+.bk-row{border-top:1px dashed var(--border)}
+.bk-clr{font-size:12px!important}.sec-h>.btn.mini.ghost.bk-clr::after{content:none}
+
+/* night log: locked state */
+.nl-done{margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--acc) 30%,var(--border));background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 16%,var(--card)),var(--card))}
+.nl-dh{font-weight:800;font-size:13.5px;margin-bottom:6px}
+.nl-dv{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.nl-dv b{font-weight:800}
+.nl-dn{margin-top:6px;font-size:13px;color:var(--muted);font-style:italic}
+.nl-lock{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px dashed var(--border);font-size:13px;color:var(--muted)}.nl-lock b{color:var(--text)}
+.nl-for{font-size:12.5px;color:var(--muted);margin-bottom:2px}.nl-for b{color:var(--text)}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -1955,6 +1993,7 @@ html[data-theme="light"] #addFx .af-card{background:linear-gradient(150deg,color
       <div class="card"><div class="stat-big sm out" id="wlExp">0</div><div class="stat-lbl">Expense this month</div></div>
       <div class="card"><div class="stat-big sm" id="wlBal">0</div><div class="stat-lbl">Month balance</div></div>
     </div>
+    <button class="btn bk-open" onclick="WL.show('break')">📊 View breakdown <span>by category &amp; date ›</span></button>
     <div class="card" style="margin-top:16px"><div class="stat-lbl">All-time balance (every month)</div><div class="stat-big sm" id="wlAll" style="margin-top:4px">0</div></div>
     <h2 class="sec-h">Spending by category</h2>
     <div class="card" id="wlCats"></div>
@@ -1977,6 +2016,14 @@ html[data-theme="light"] #addFx .af-card{background:linear-gradient(150deg,color
     <h2 class="sec-h">Activity log</h2>
     <p class="sub" style="margin:-4px 0 12px">Every add, edit and delete in order, with the balance right after it.</p>
     <div id="wlLog"></div>
+  </section>
+  <section id="wl-break">
+    <h1 class="page-h">Breakdown</h1>
+    <p class="sub">Pick a time range — see income and expenses split by category, then day by day.</p>
+    <div class="bk-per" id="wbPer"></div>
+    <div class="bk-cus" id="wbCus" style="display:none"><input type="date" id="wbFrom"><span>to</span><input type="date" id="wbTo"><button class="btn primary mini" onclick="WL.bkCustom()">Apply</button></div>
+    <div class="bk-typ" id="wbTyp"></div>
+    <div id="wbBody"></div>
   </section>
   <section id="wl-budget">
     <h1 class="page-h">Budget</h1>
@@ -3160,7 +3207,7 @@ var GL=(function(){
    ============================================================ */
 var WL=(function(){
   var ID='wallet', active='overview', _wMonth=STORE.thisMonth();
-  var tabs=[{sec:'overview',ic:'💰',label:'Overview'},{sec:'txns',ic:'🧾',label:'Transactions'},{sec:'budget',ic:'📊',label:'Budget'}];
+  var tabs=[{sec:'overview',ic:'💰',label:'Overview'},{sec:'txns',ic:'🧾',label:'Transactions'},{sec:'break',ic:'🧮',label:'Breakdown'},{sec:'budget',ic:'📊',label:'Budget'}];
   var CATL={fashion:'Fashion',career:'Career',face:'Face',body:'Body',general:'General'};
   function $(id){ return document.getElementById(id); }
   var esc=APP.esc, fmtDate=APP.fmtDate;
@@ -3173,7 +3220,49 @@ var WL=(function(){
 
   function bkSelect(db,t){ var sel=t?(t.bucket||''):'', h='<select id="f_bk">'+opt('','Auto (from note)',sel)+opt('salary','\uD83D\uDCBC Salary (income)',sel); STORE.plan(db).buckets.forEach(function(b){ h+=opt(b.k,b.e+' '+b.n,sel); }); return h+'</select>'; }
   function show(sec){ active=sec; var s=document.querySelectorAll('#app-wallet section'),i; for(i=0;i<s.length;i++) s[i].className=s[i].id==='wl-'+sec?'active':''; APP.markTabs(sec); render(); }
-  function render(){ var db=STORE.read(); renderOverview(db); renderTxns(db); renderBudget(db); renderLog(db); }
+  function render(){ var db=STORE.read(); renderOverview(db); renderTxns(db); renderBreak(db); renderBudget(db); renderLog(db); }
+  /* ---- Breakdown: time range → category split → day by day ---- */
+  var _bk={per:'month',from:'',to:'',typ:'all',cat:''};
+  var BKP=[['month','This month'],['last','Last month'],['7','Last 7 days'],['30','Last 30 days'],['year','This year'],['all','All time'],['custom','Custom']];
+  function bkRange(db){ var T=STORE.today(), y=T.slice(0,4), m=T.slice(0,7), p=_bk.per, f, t=T, lab;
+    if(p==='month'){ f=m+'-01'; lab=monthLabel(m); }
+    else if(p==='last'){ var d=new Date(+y,+T.slice(5,7)-2,1), lm=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); f=lm+'-01'; t=STORE.addDays((m+'-01'),-1); lab=monthLabel(lm); }
+    else if(p==='7'){ f=STORE.addDays(T,-6); lab='Last 7 days'; } else if(p==='30'){ f=STORE.addDays(T,-29); lab='Last 30 days'; }
+    else if(p==='year'){ f=y+'-01-01'; lab='Year '+y; }
+    else if(p==='custom'&&_bk.from&&_bk.to){ f=_bk.from<_bk.to?_bk.from:_bk.to; t=_bk.from<_bk.to?_bk.to:_bk.from; lab=fmtDate(f)+' – '+fmtDate(t); }
+    else { f='0000-01-01'; t='9999-12-31'; lab='All time'; }
+    return {from:f,to:t,label:lab}; }
+  function bkCatOf(db,x,BK){ var k=STORE.txBucket(db,x)||'', b=BK[k];
+    if(x.type==='income') return k==='salary'?{k:'i:salary',n:'Salary',e:'💼'}:(b?{k:'i:'+k,n:b.n,e:b.e||'💰'}:{k:'i:other',n:'Other income',e:'💰'});
+    return b?{k:'e:'+k,n:b.n,e:b.e||'📦'}:{k:'e:'+(k||'other'),n:k?(k.charAt(0).toUpperCase()+k.slice(1)):'Other',e:'📦'}; }
+  function renderBreak(db){ var box=$('wbBody'); if(!box) return; var R=bkRange(db), BK={}; STORE.plan(db).buckets.forEach(function(b){ BK[b.k]=b; });
+    $('wbPer').innerHTML=BKP.map(function(x){ return '<button class="chip'+(_bk.per===x[0]?' on':'')+'" onclick="WL.bkPer(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('');
+    $('wbCus').style.display=_bk.per==='custom'?'flex':'none'; if(_bk.per==='custom'){ if(!$('wbFrom').value) $('wbFrom').value=_bk.from||STORE.addDays(STORE.today(),-13); if(!$('wbTo').value) $('wbTo').value=_bk.to||STORE.today(); }
+    $('wbTyp').innerHTML=[['all','Both'],['expense','Expenses'],['income','Income']].map(function(x){ return '<button class="seg'+(_bk.typ===x[0]?' on':'')+'" onclick="WL.bkTyp(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('');
+    if(_bk.per==='custom'&&!(_bk.from&&_bk.to)){ box.innerHTML=emptyBox('Pick two dates','Choose From and To, then tap Apply.'); return; }
+    var tx=(db.wallet.transactions||[]).filter(function(x){ return x&&+x.amount>0&&x.date>=R.from&&x.date<=R.to&&(_bk.typ==='all'||x.type===_bk.typ); });
+    var inc=0, out=0, C={}; tx.forEach(function(x){ var a=+x.amount, c=bkCatOf(db,x,BK); x._c=c; if(x.type==='income') inc+=a; else out+=a; if(!C[c.k]) C[c.k]={k:c.k,n:c.n,e:c.e,io:x.type,amt:0,cnt:0}; C[c.k].amt+=a; C[c.k].cnt++; });
+    if(_bk.cat&&!C[_bk.cat]) _bk.cat='';
+    var h='<div class="bk-sum"><div><span>Income</span><b class="in">+'+money(inc)+'</b></div><div><span>Expenses</span><b class="out">−'+money(out)+'</b></div><div><span>Net</span><b class="'+(inc-out<0?'out':'in')+'">'+money(inc-out)+'</b></div></div>';
+    h+='<div class="bk-lab">'+esc(R.label)+' · '+tx.length+' entr'+(tx.length===1?'y':'ies')+'</div>';
+    if(!tx.length){ box.innerHTML=h+emptyBox('Nothing in this range','Try a bigger range or All time.'); return; }
+    function catList(io,tot,title){ var L=Object.keys(C).map(function(k){ return C[k]; }).filter(function(c){ return c.io===io; }).sort(function(a,b){ return b.amt-a.amt; }); if(!L.length) return '';
+      return '<h2 class="sec-h">'+title+'<div class="spacer"></div><span class="pill '+(io==='income'?'in':'out')+'">'+(io==='income'?'+':'−')+money(tot)+'</span></h2><div class="card bk-cats">'+L.map(function(c){ var pc=tot?Math.round(c.amt/tot*100):0;
+        return '<button class="bk-cat'+(_bk.cat===c.k?' on':'')+'" onclick="WL.bkCat(\''+c.k+'\')"><span class="bk-e">'+c.e+'</span><span class="bk-n">'+esc(c.n)+'<small>'+c.cnt+' entr'+(c.cnt===1?'y':'ies')+' · '+pc+'%</small><i class="bk-bar"><b class="'+(io==='income'?'in':'out')+'" style="width:'+Math.max(3,pc)+'%"></b></i></span><span class="bk-a '+(io==='income'?'in':'out')+'">'+money(c.amt)+'</span></button>'; }).join('')+'</div>'; }
+    if(_bk.typ!=='income') h+=catList('expense',out,'Expenses by category');
+    if(_bk.typ!=='expense') h+=catList('income',inc,'Income by category');
+    var dt=tx.filter(function(x){ return !_bk.cat||x._c.k===_bk.cat; }).sort(function(a,b){ return a.date<b.date?1:(a.date>b.date?-1:((b.made||0)-(a.made||0))); });
+    h+='<h2 class="sec-h">Day by day'+(_bk.cat?('<div class="spacer"></div><button class="btn mini ghost bk-clr" onclick="WL.bkCat(\'\')">'+esc(C[_bk.cat].e+' '+C[_bk.cat].n)+' ✕</button>'):'')+'</h2>';
+    var days={}, order=[]; dt.forEach(function(x){ if(!days[x.date]){ days[x.date]=[]; order.push(x.date); } days[x.date].push(x); });
+    order.forEach(function(d){ var L=days[d], di=0, dO=0, G={}, go=[]; L.forEach(function(x){ var a=+x.amount; if(x.type==='income') di+=a; else dO+=a; var k=x._c.k; if(!G[k]){ G[k]={c:x._c,io:x.type,amt:0,it:[]}; go.push(k); } G[k].amt+=a; G[k].it.push(x); });
+      go.sort(function(a,b){ return (G[a].io===G[b].io?0:(G[a].io==='income'?-1:1))||(G[b].amt-G[a].amt); });
+      h+='<div class="card bk-day"><div class="txd-h"><span class="txd-d">'+esc(dayHead(d))+'</span><span class="txd-t">'+(di?('<span class="in">+'+money(di)+'</span>'):'')+(dO?('<span class="out">−'+money(dO)+'</span>'):'')+'</span></div>'
+        +go.map(function(k){ var g=G[k], isIn=g.io==='income'; return '<div class="bk-row"><span class="bk-e">'+g.c.e+'</span><span class="bk-n">'+esc(g.c.n)+'<small>'+g.it.map(function(x){ return esc(x.note||(isIn?'Income':'Expense'))+(g.it.length>1?(' '+money(+x.amount)):''); }).join(' · ')+'</small></span><span class="bk-a '+(isIn?'in':'out')+'">'+(isIn?'+':'−')+money(g.amt)+'</span></div>'; }).join('')+'</div>'; });
+    tx.forEach(function(x){ delete x._c; }); box.innerHTML=h; }
+  function bkPer(p){ _bk.per=p; _bk.cat=''; renderBreak(STORE.read()); }
+  function bkTyp(t){ _bk.typ=t; _bk.cat=''; renderBreak(STORE.read()); }
+  function bkCat(k){ _bk.cat=(_bk.cat===k?'':k); renderBreak(STORE.read()); }
+  function bkCustom(){ var f=$('wbFrom').value, t=$('wbTo').value; if(!f||!t){ APP.toast('Pick both dates',true); return; } _bk.from=f; _bk.to=t; _bk.cat=''; renderBreak(STORE.read()); }
   /* ---------- nightly expense check (from 9 PM, re-asks on every open until submitted, each day for 2 days) ---------- */
   var nightShown={};
   function hhmm(){ var d=new Date(); return d.getHours()*60+d.getMinutes(); }
@@ -3284,7 +3373,7 @@ var WL=(function(){
 
   try{ nightBoot(); }catch(e){}
   APP.register({id:ID,def:'overview',tabs:tabs,show:show,render:render});
-  return {wAll:wAll,show:show,render:render,wPick:wPick,wShift:wShift,openTxn:openTxn,saveTxn:saveTxn,askDelTxn:askDelTxn,bgSal:bgSal,bgPct:bgPct,bgDel:bgDel,bgAdd:bgAdd,bgAddGo:bgAddGo,bgLock:bgLock,bgRules:bgRules,claim:claim,rewardHtml:rewardHtml,bgAsk:bgAsk,bkName:bkName,nightCheck:nightCheck,nightPending:nightPending,nfMore:nfMore,nfSubmit:nfSubmit,nfNone:nfNone,nightOpen:nightOpen};
+  return {bkPer:bkPer,bkTyp:bkTyp,bkCat:bkCat,bkCustom:bkCustom,wAll:wAll,show:show,render:render,wPick:wPick,wShift:wShift,openTxn:openTxn,saveTxn:saveTxn,askDelTxn:askDelTxn,bgSal:bgSal,bgPct:bgPct,bgDel:bgDel,bgAdd:bgAdd,bgAddGo:bgAddGo,bgLock:bgLock,bgRules:bgRules,claim:claim,rewardHtml:rewardHtml,bgAsk:bgAsk,bkName:bkName,nightCheck:nightCheck,nightPending:nightPending,nfMore:nfMore,nfSubmit:nfSubmit,nfNone:nfNone,nightOpen:nightOpen};
 })();
 
 var TJ=(function(){
@@ -3419,16 +3508,22 @@ var HM=(function(){
     var mavg=mg.length?Math.round(msum/mg.length):0;
     var wal=STORE.walletTotals(db);
     var streak=dayStreak(db), unread=STORE.unreadCount(db);
-    var dl=db.daylog[today]||{}, mm2='', mv=(_mood!=null?_mood:dl.mood); for(i=1;i<=5;i++) mm2+='<button class="moodb'+(mv===i?' on':'')+'" onclick="HM.mood('+i+')">'+i+'</button>';
+    var NK=nightKey(), dl=db.daylog[NK.date]||{}, mm2='', mv=(_mood!=null?_mood:dl.mood); for(i=1;i<=5;i++) mm2+='<button class="moodb'+(mv===i?' on':'')+'" onclick="HM.mood('+i+')">'+i+'</button>';
     var MOODS=['😞','😕','😐','🙂','😄'], MOODN=['Bad','Low','Okay','Good','Great'];
     for(i=1,mm2='';i<=5;i++) mm2+='<button class="moodb'+(mv===i?' on':'')+'" onclick="HM.mood('+i+')" title="'+MOODN[i-1]+'" aria-label="Mood '+MOODN[i-1]+'">'+MOODS[i-1]+'</button>';
     var nl=[], sSum=0, sN=0, mSum=0, mN=0, best=null, k2; for(k2=6;k2>=0;k2--){ var dd=addDays(today,-k2), lg=db.daylog[dd]||{}, sl=parseFloat(lg.sleep), md=+lg.mood||0; if(sl>0){ sSum+=sl; sN++; } if(md){ mSum+=md; mN++; } if(md&&(!best||md>best.m)) best={m:md,d:dd}; nl.push({d:dd,s:sl>0?sl:0,m:md,n:lg.note||''}); }
     var bars=nl.map(function(x){ var p=x.d.split('-'), wd=['S','M','T','W','T','F','S'][new Date(+p[0],+p[1]-1,+p[2]).getDay()]; return '<div class="nl-col'+(x.d===today?' today':'')+'" title="'+fmtDate(x.d)+(x.s?(' · '+x.s+'h sleep'):'')+(x.m?(' · '+MOODN[x.m-1]):'')+(x.n?(' · '+esc(x.n)):'')+'"><span class="nl-m">'+(x.m?MOODS[x.m-1]:'·')+'</span><div class="nl-bar"><i style="height:'+Math.min(100,Math.round(x.s/10*100))+'%"></i></div><span class="nl-h">'+(x.s?x.s:'–')+'</span><span class="nl-d">'+wd+'</span></div>'; }).join('');
-    var saved=dl.sleep!=null||dl.mood||dl.note, hr=new Date().getHours();
-    var nightH='<div class="card nightlog'+(!saved&&hr>=20?' due':'')+'" style="margin-top:16px"><h2 class="sec-h" style="margin-top:0;font-size:16px">🌙 Night log<div class="spacer"></div><span class="pill">'+(saved?'✅ Saved tonight':(hr>=20?'Fill tonight':'Fill after 8 PM'))+'</span></h2>'
-      +'<p class="sub" style="margin:-4px 0 12px">30 seconds every night — how you slept and felt. Saved by date so you can see your week (and SAMM uses it).</p>'
+    var saved=dl.sleep!=null||!!dl.mood||!!dl.note, open=NK.open&&!saved, hr=new Date().getHours();
+    var MO=['😞','😕','😐','🙂','😄'], lastD=null, lastL=null; if(saved){ lastD=NK.date; lastL=dl; } else { var kk=Object.keys(db.daylog||{}).filter(function(k){ var e=db.daylog[k]; return e&&(e.sleep!=null||e.mood||e.note); }).sort(); if(kk.length){ lastD=kk[kk.length-1]; lastL=db.daylog[lastD]; } }
+    var pill=saved?'🔒 Logged tonight':(open?(hr>=20||hr<6?'Fill tonight':'Open now'):'Opens 6 PM');
+    var doneBox=lastL?('<div class="nl-done"><div class="nl-dh">'+(saved?'✅ Tonight’s log is saved':'Last log · '+esc(fmtDate(lastD)))+'</div><div class="nl-dv"><span>🛌 <b>'+(lastL.sleep!=null?lastL.sleep+'h':'—')+'</b></span><span>'+(lastL.mood?MO[lastL.mood-1]+' <b>'+MOODN[lastL.mood-1]+'</b>':'Mood —')+'</span></div>'+(lastL.note?'<div class="nl-dn">“'+esc(lastL.note)+'”</div>':'')+'</div>'):'';
+    var lockTxt=saved?('Next log opens <b>tomorrow at 6 PM</b>.'):('Night log opens <b>today at 6 PM</b> — fill it before you sleep.');
+    var form=open?('<div class="nl-form"><div class="nl-for">For the night of <b>'+esc(fmtDate(NK.date))+'</b> · you can save once</div><div class="row" style="justify-content:space-between;gap:10px"><span class="sub" style="margin:0">🛌 Sleep last night (hrs)</span><input id="hmSleep" type="number" step="0.5" min="0" max="14" inputmode="decimal" class="nnum" value="" placeholder="7"></div><div class="row" style="justify-content:space-between;gap:10px"><span class="sub" style="margin:0">Mood today</span><div class="moodrow" id="hmMood">'+mm2+'</div></div><textarea id="hmNote" class="nnote" placeholder="One line — what actually happened today."></textarea><button class="btn primary mini" onclick="HM.saveNight()">Save tonight</button></div>')
+      :(doneBox+'<div class="nl-lock">🔒 '+lockTxt+'</div>');
+    var nightH='<div class="card nightlog'+(open&&(hr>=20||hr<6)?' due':'')+'" style="margin-top:16px"><h2 class="sec-h" style="margin-top:0;font-size:16px">🌙 Night log<div class="spacer"></div><span class="pill">'+pill+'</span></h2>'
+      +'<p class="sub" style="margin:-4px 0 12px">30 seconds every night — how you slept and felt. One log per night: it opens at 6 PM and locks once saved.</p>'
       +'<div class="nl-week">'+bars+'</div><div class="nl-sum"><span>🛌 Avg sleep <b>'+(sN?(Math.round(sSum/sN*10)/10)+'h':'—')+'</b></span><span>Avg mood <b>'+(mN?MOODS[Math.round(mSum/mN)-1]+' '+MOODN[Math.round(mSum/mN)-1]:'—')+'</b></span><span>Logged <b>'+nl.filter(function(x){ return x.s||x.m; }).length+'/7</b> nights</span></div>'
-      +'<div class="nl-form"><div class="row" style="justify-content:space-between;gap:10px"><span class="sub" style="margin:0">🛌 Sleep last night (hrs)</span><input id="hmSleep" type="number" step="0.5" min="0" max="14" inputmode="decimal" class="nnum" value="'+(dl.sleep!=null?dl.sleep:'')+'" placeholder="7"></div><div class="row" style="justify-content:space-between;gap:10px"><span class="sub" style="margin:0">Mood today</span><div class="moodrow" id="hmMood">'+mm2+'</div></div><textarea id="hmNote" class="nnote" placeholder="One line — what actually happened today.">'+esc(dl.note||'')+'</textarea><button class="btn primary mini" onclick="HM.saveNight()">'+(saved?'Update tonight':'Save tonight')+'</button></div></div>';
+      +form+'</div>';
     var h='';
     h+=heroStats(db,tpct,td,tt,mavg,mdone,mg.length,wal,streak);
     var gdays=7,gseries=[],gmax=1,gj,gq;
@@ -3459,9 +3554,15 @@ var HM=(function(){
     $('hmBody').innerHTML=h;
   }
   function mood(m){ _mood=m; var bx=$('hmMood'); if(!bx)return; var bs=bx.getElementsByTagName('button'),i; for(i=0;i<bs.length;i++) bs[i].className='moodb'+((i+1)===m?' on':''); }
-  function saveNight(){ var s=$('hmSleep').value, n=$('hmNote').value, db=STORE.read(), dl=db.daylog[STORE.today()]||{}; STORE.saveDayLog(STORE.today(),{sleep:s,mood:(_mood!=null?_mood:dl.mood),note:n}); _mood=null; APP.toast('🌙 Night log saved'); try{ render(); }catch(e){} }
+  /* one night log per night: opens 6 PM, stays open past midnight until 6 AM (counts for the evening before), locks once saved */
+  function nightKey(){ var d=new Date(), hr=d.getHours(), T=STORE.today(); if(hr<6) return {date:STORE.addDays(T,-1),open:true}; return {date:T,open:hr>=18}; }
+  function saveNight(){ var NK=nightKey(), db=STORE.read(), dl=db.daylog[NK.date]||{}; if(!NK.open){ APP.toast('Night log opens at 6 PM',true); try{ render(); }catch(e){} return; }
+    if(dl.sleep!=null||dl.mood||dl.note){ APP.toast('Tonight is already logged — next log opens tomorrow 6 PM',true); try{ render(); }catch(e){} return; }
+    var sv=$('hmSleep')?$('hmSleep').value:'', n=$('hmNote')?$('hmNote').value.trim():'', md=(_mood!=null?_mood:null);
+    if(sv===''&&!md&&!n){ APP.toast('Add sleep hours, a mood or a line first',true); return; }
+    STORE.saveDayLog(NK.date,{sleep:sv,mood:md,note:n}); _mood=null; APP.toast('🌙 Night log saved — next one opens tomorrow 6 PM'); try{ render(); }catch(e){} }
   APP.register({id:ID,def:'main',tabs:tabs,show:show,render:render});
-  return {show:show,render:render,mood:mood,saveNight:saveNight};
+  return {show:show,render:render,mood:mood,saveNight:saveNight,nightKey:nightKey};
 })();
 
 
