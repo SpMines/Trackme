@@ -3401,7 +3401,7 @@ var HM=(function(){
     return '<div class="hstats" role="group" aria-label="Today at a glance">'
       +'<div class="hs hs-a"><div class="hs-rw">'+ring(tpct,tpct+'<small>%</small>')+'</div><div class="hs-tx"><span class="hs-l">Today done</span><span class="hs-s">'+td+' / '+tt+' tasks</span></div></div>'
       +'<div class="hs hs-b"><div class="hs-rw">'+ring(mavg,mavg+'<small>%</small>')+'</div><div class="hs-tx"><span class="hs-l">Month goals</span><span class="hs-s">'+mdone+' / '+mgn+' done</span></div></div>'
-      +'<div class="hs hs-c"><span class="hs-l">Month balance</span><div class="hs-big'+(wal.balance<0?' neg':'')+'">'+money(wal.balance)+'</div><div class="hs-io"><span class="in">\u2191 '+money(wal.income)+'</span><span class="out">\u2193 '+money(wal.expense)+'</span></div><i class="hs-bar"><b style="width:'+(io?Math.round(wal.income/io*100):50)+'%"></b></i></div>'
+      +'<div class="hs hs-c"><span class="hs-l">Total balance</span><div class="hs-big'+(wal.balance<0?' neg':'')+'">'+money(wal.balance)+'</div><div class="hs-io"><span class="in">\u2191 '+money(wal.income)+'</span><span class="out">\u2193 '+money(wal.expense)+'</span></div><i class="hs-bar"><b style="width:'+(io?Math.round(wal.income/io*100):50)+'%"></b></i></div>'
       +'<div class="hs hs-d"><span class="hs-l">Day streak</span><div class="hs-big"><span class="hs-fire'+(streak>0?' lit':'')+'">\uD83D\uDD25</span>'+streak+'<small>'+(streak===1?'day':'days')+'</small></div><div class="hs-dots" aria-label="last 7 days">'+dots+'</div></div>'
       +'</div>'; }
   function statCard(big,lbl,sub){ return '<div class="card"><div class="stat-big sm">'+big+'</div><div class="stat-lbl">'+lbl+'</div>'+(sub?'<div class="stat-lbl" style="margin-top:2px">'+sub+'</div>':'')+'</div>'; }
@@ -3417,7 +3417,7 @@ var HM=(function(){
     var mk=STORE.thisMonth(),mg=[],mdone=0,msum=0;
     for(i=0;i<db.monthlyGoals.length;i++){ var g=db.monthlyGoals[i]; if((g.period||'month')==='month'&&(g.periodKey||g.month)===mk){ mg.push(g); msum+=STORE.monthlyPct(g); if(g.status==='completed') mdone++; } }
     var mavg=mg.length?Math.round(msum/mg.length):0;
-    var wal=STORE.walletTotals(db,mk);
+    var wal=STORE.walletTotals(db);
     var streak=dayStreak(db), unread=STORE.unreadCount(db);
     var dl=db.daylog[today]||{}, mm2='', mv=(_mood!=null?_mood:dl.mood); for(i=1;i<=5;i++) mm2+='<button class="moodb'+(mv===i?' on':'')+'" onclick="HM.mood('+i+')">'+i+'</button>';
     var MOODS=['😞','😕','😐','🙂','😄'], MOODN=['Bad','Low','Okay','Good','Great'];
