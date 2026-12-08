@@ -2060,6 +2060,7 @@ html[data-acc][data-acc] #botPanel{--accent:var(--acc);--accent-soft:var(--acc-g
 
 .tj-hero{position:relative}
 .tj-hb{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:560px){.tj-hb{flex-wrap:nowrap;width:100%}.tj-hb .btn{flex:1;padding:10px 8px!important;font-size:13px!important;white-space:nowrap}}
 .tj-rep{border:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent)!important;color:var(--text)!important;font-weight:800!important;padding:10px 16px!important;border-radius:14px!important;background:color-mix(in srgb,var(--acc) 12%,var(--card))!important}
 .tj-rp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
 .tj-rpo{position:relative;display:block;cursor:pointer}.tj-rpo input{position:absolute;opacity:0}
@@ -2129,36 +2130,32 @@ html.bot-off #botFab,html.bot-off #botPanel,html.bot-off .botfab{display:none!im
 .ses-bar em{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:var(--text);border-radius:2px}
 .ses-ax{display:flex;justify-content:space-between;margin:2px 0 0 100px;font-size:9.5px;color:var(--muted);font-weight:600}
 .ses-ft{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.6}.ses-ft b{color:var(--text)}
+.ses-top{cursor:pointer}.ses-tg{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--acc-2)}
+.ses.mini{padding:10px 14px}.ses.mini .ses-ft{margin-top:2px}
 
 /* strategy boxes — bumpy, hand-made look */
-.tj-boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:14px}
-.tj-box{position:relative;padding:14px 12px 12px;border:1.5px solid color-mix(in srgb,var(--acc) 45%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 18%,var(--card)),var(--card) 75%);
-  box-shadow:3px 4px 0 color-mix(in srgb,var(--acc) 30%,transparent),0 12px 24px -18px var(--acc);transition:transform .2s}
-.tj-box.b0{border-radius:22px 9px 18px 12px/12px 20px 9px 24px;transform:rotate(-1.2deg)}
-.tj-box.b1{border-radius:10px 24px 12px 20px/22px 10px 24px 12px;transform:rotate(.9deg)}
-.tj-box.b2{border-radius:18px 14px 26px 8px/10px 24px 14px 20px;transform:rotate(-.6deg)}
-.tj-box.b3{border-radius:26px 10px 14px 22px/14px 26px 10px 18px;transform:rotate(1.3deg)}
-.tj-box.b4{border-radius:12px 20px 22px 10px/24px 12px 18px 10px;transform:rotate(-1deg)}
-.tj-box.b5{border-radius:20px 12px 10px 26px/10px 18px 26px 14px;transform:rotate(.5deg)}
-.tj-box:hover,.tj-box:focus-within{transform:rotate(0) translateY(-2px)}
-.tj-bn{position:absolute;top:-10px;left:-8px;width:26px;height:26px;border-radius:9px 12px 8px 13px;display:grid;place-items:center;font-family:'Jost',system-ui,sans-serif;font-weight:900;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--acc-2),var(--acc));box-shadow:0 4px 10px -4px var(--acc)}
+.tj-boxes{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:10px;padding:12px 4px 8px 10px;margin:0 -4px 10px;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:stretch}.tj-boxes::-webkit-scrollbar{display:none}
+.tj-box{position:relative;flex:none;width:138px;scroll-snap-align:start;padding:10px 10px 8px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--acc) 40%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 16%,var(--card)),var(--card) 75%);
+  box-shadow:0 8px 18px -14px var(--acc);transition:transform .2s}
+.tj-box:hover,.tj-box:focus-within{transform:translateY(-2px)}
+.tj-bn{position:absolute;top:-9px;left:-6px;width:22px;height:22px;border-radius:9px 12px 8px 13px;display:grid;place-items:center;font-family:'Jost',system-ui,sans-serif;font-weight:900;font-size:11.5px;color:#fff;background:linear-gradient(135deg,var(--acc-2),var(--acc));box-shadow:0 4px 10px -4px var(--acc)}
 .tj-bh{width:100%;box-sizing:border-box;border:none;background:transparent;color:var(--acc-2);font-family:'Jost',system-ui,sans-serif;font-weight:900;font-size:19px;padding:2px 22px 2px 2px;border-radius:8px}
 .tj-bt{width:100%;box-sizing:border-box;border:none;background:transparent;color:var(--text);font:600 14px/1.45 inherit;font-size:16px;resize:none;padding:2px;border-radius:8px;min-height:44px}
 .tj-bh:focus,.tj-bt:focus{outline:none;background:color-mix(in srgb,var(--acc) 10%,transparent)}
-.tj-bx{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:none;background:rgba(244,63,94,.16);color:#fb7185;font-size:12px;cursor:pointer}
-.tj-box.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:96px;border-style:dashed;cursor:pointer;color:var(--acc-2);font-size:26px;font-weight:300;border-radius:16px 24px 14px 22px/22px 12px 24px 14px;transform:rotate(.8deg)}
+.tj-bx{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(244,63,94,.16);color:#fb7185;font-size:12px;cursor:pointer}
+.tj-box.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:96px;min-height:70px;border-style:dashed;cursor:pointer;color:var(--acc-2);font-size:22px;font-weight:300}
 .tj-box.add span{font-size:13px;font-weight:800}
 .tj-sline{margin-top:14px}
-.tj-slh{display:flex;justify-content:space-between;align-items:center;font-family:'Jost',system-ui,sans-serif;font-weight:800;font-size:16px;margin-bottom:12px}
+.tj-slh{display:flex;justify-content:space-between;align-items:center;font-family:'Jost',system-ui,sans-serif;font-weight:800;font-size:15px;margin-bottom:4px}
 .tj-slh button{border:none;background:none;color:var(--acc-2);font-weight:800;font-size:13px;cursor:pointer}
-.tj-boxes.ro{display:flex;overflow-x:auto;gap:14px;padding:12px 6px 10px;margin:0 -6px;scroll-snap-type:x mandatory;scrollbar-width:none}.tj-boxes.ro::-webkit-scrollbar{display:none}
-.tj-boxes.ro .tj-box{flex:none;width:150px;scroll-snap-align:start}
-.tj-boxes.ro b{display:block;font-family:'Jost',system-ui,sans-serif;font-weight:900;font-size:18px;color:var(--acc-2)}
-.tj-boxes.ro p{margin:4px 0 0;font-size:12.5px;line-height:1.4;font-weight:600}
+.tj-boxes.ro{margin-bottom:0}
+.tj-boxes.ro .tj-box{width:118px}
+.tj-boxes.ro b{display:block;font-family:'Jost',system-ui,sans-serif;font-weight:900;font-size:14.5px;color:var(--acc-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tj-boxes.ro p{margin:3px 0 0;font-size:11.5px;line-height:1.35;font-weight:600;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 #tjRules .tj-box input.tj-bh,#tjRules .tj-box textarea.tj-bt{background:transparent!important;border:none!important;box-shadow:none!important;min-height:0!important;margin:0!important;font-family:'Jost',system-ui,sans-serif!important}
-#tjRules .tj-box input.tj-bh{font-weight:900!important;font-size:19px!important;color:var(--acc-2)!important;padding:2px 24px 2px 2px!important;height:auto!important}
-#tjRules .tj-box textarea.tj-bt{font-weight:600!important;font-size:15px!important;line-height:1.4!important;color:var(--text)!important;padding:2px!important;field-sizing:content;min-height:64px!important}
+#tjRules .tj-box input.tj-bh{font-weight:900!important;font-size:15px!important;color:var(--acc-2)!important;padding:2px 24px 2px 2px!important;height:auto!important}
+#tjRules .tj-box textarea.tj-bt{font-weight:600!important;font-size:13px!important;line-height:1.35!important;color:var(--text)!important;padding:2px!important;field-sizing:content;min-height:52px!important}
 #tjRules .tj-box input.tj-bh:focus,#tjRules .tj-box textarea.tj-bt:focus{background:color-mix(in srgb,var(--acc) 10%,transparent)!important}
 
 /* recent trades + breakdown */
@@ -2367,10 +2364,9 @@ html.bot-off #botFab,html.bot-off #botPanel,html.bot-off .botfab{display:none!im
 <!-- ========================= WALLET APP ========================= -->
 <div class="app-view" id="app-trade">
   <section id="tj-journal" class="active">
-    <div class="tj-head"><div><h1 class="page-h">Trading journal</h1><p class="sub">Every trade on a calendar — SL, TP, R:R, your checklist and the chart screenshot.</p></div><div class="tj-hb"><button class="btn tj-rep" onclick="TJ.report()">⬇ Report PDF</button><button class="btn tj-new" onclick="TJ.openTrade(null)">＋ New trade</button></div></div>
-    <div id="tjTop"></div>
+    <div class="tj-head"><div><h1 class="page-h">Trading journal</h1></div><div class="tj-hb"><button class="btn tj-rep" onclick="TJ.breakOpen()">📊 Breakdown</button><button class="btn tj-rep" onclick="TJ.report()">⬇ Report PDF</button><button class="btn tj-new" onclick="TJ.openTrade(null)">＋ New trade</button></div></div>
     <div id="tjRecent"></div>
-    <div id="tjBreak"></div>
+    <div id="tjTop"></div>
     <div id="tjPre"></div>
     <div id="tjCal"></div>
     <div id="tjList"></div>
@@ -3863,9 +3859,9 @@ var TJ=(function(){
     var mt=trades.filter(function(t){ return String(t.date).slice(0,7)===tjMon; });
     if(!tjSel||tjSel.slice(0,7)!==tjMon){ var ds=mt.map(function(t){ return t.date; }).sort(); tjSel=(tjMon===T.slice(0,7))?T:(ds.length?ds[ds.length-1]:tjMon+'-01'); }
     // banners
-    var MD=STORE.tradeMode(c); h+='<div class="tj-mode '+(MD||'real')+'" onclick="APP.go(\'settings\',\'main\')" title="Change in Settings">'+(MD==='practice'?'\uD83E\uDDEA Practice mode':'\uD83D\uDCB0 Real mode')+' <span>\u00b7 new trades are logged as '+(MD==='practice'?'practice':'real')+' \u2014 change in Settings</span></div>';
-    if(dl>0&&!MD) h+='<div class="tj-note">📅 Official journal starts <b>'+fmtDate(c.start)+'</b> — '+dl+' days left. Earlier trades count as practice.</div>';
-    var s=STORE.tradeStats(db); if(s.guard) h+='<div class="tj-note bad">🛑 '+esc(s.guard)+'</div>'; if(s.tilt) h+='<div class="tj-note warn">⚠️ '+esc(s.tilt)+'</div>';
+    var MD=STORE.tradeMode(c); h+='<div class="tj-mode '+(MD||'real')+'" onclick="APP.go(\'settings\',\'main\')" title="Change in Settings">'+(MD==='practice'?'\uD83E\uDDEA Practice mode':'\uD83D\uDCB0 Real mode')+'</div>';
+    if(dl>0&&!MD) h+='<div class="tj-note">📅 Journal starts <b>'+fmtDate(c.start)+'</b> · '+dl+' days left</div>';
+    var s=STORE.tradeStats(db); if(s.guard&&!c.account) h+='<div class="tj-note bad">🛑 '+esc(s.guard)+'</div>'; if(s.tilt) h+='<div class="tj-note warn">⚠️ '+esc(s.tilt)+'</div>';
     // month hero
     var net=0, w=0, l=0, cl=0, rr=0, rrn=0; mt.forEach(function(t){ var k=STORE.tradeCalc(t,c); if(k.rr){ rr+=k.rr; rrn++; } if(t.status==='closed'){ cl++; net+=k.pnl||0; if(k.pnl>0&&Math.abs(k.R)>=0.1) w++; else if(k.pnl<0&&Math.abs(k.R)>=0.1) l++; } });
     var wr=(w+l)?Math.round(w/(w+l)*100):null, C=2*Math.PI*26, mp=STORE.monthParts?0:0; var mlab=new Date(+tjMon.slice(0,4),+tjMon.slice(5,7)-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'});
@@ -3873,7 +3869,7 @@ var TJ=(function(){
       +'<div class="tj-kpis"><div class="tj-net '+(net<0?'dn':'up')+'"><span>Net P&amp;L</span><b>'+money(c,net,1)+'</b></div>'
       +'<div class="tj-wr"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" class="tj-wr0"/><circle cx="32" cy="32" r="26" class="tj-wr1" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-(wr||0)/100)).toFixed(1)+'"/></svg><b>'+(wr==null?'—':wr+'%')+'</b><span>Win rate</span></div>'
       +'<div class="tj-mini"><span><b>'+mt.length+'</b> trade'+(mt.length===1?'':'s')+'</span><span><b class="in">'+w+'</b> W · <b class="out">'+l+'</b> L</span><span>avg R:R <b>'+(rrn?'1:'+n2(rr/rrn):'—')+'</b></span></div></div></div>';
-    var pre=(window.SESS?SESS.html():'')+planCard(db,c)+'<div class="tj-sline"><div class="tj-slh">\uD83E\uDDED My strategy<button onclick="TJ.show(\'rules\')">Edit \u203A</button></div><div class="tj-boxes ro">'+STORE.steps(db).map(function(x,i){ return '<div class="tj-box b'+(i%6)+'"><span class="tj-bn">'+(i+1)+'</span><b>'+esc(x.h||'')+'</b><p>'+esc(x.t||'')+'</p></div>'; }).join('')+'</div></div>';
+    var pre=(window.SESS?SESS.html():'')+planCard(db,c)+'<div class="tj-sline"><div class="tj-slh">\uD83E\uDDED My strategy<button onclick="TJ.show(\'rules\')">Edit \u203A</button></div><div class="tj-boxes ro">'+STORE.steps(db).map(function(x,i){ return '<div class="tj-box" title="'+esc(x.t||'')+'"><span class="tj-bn">'+(i+1)+'</span><b>'+esc(x.h||'')+'</b><p>'+esc(x.t||'')+'</p></div>'; }).join('')+'</div></div>';
     $('tjPre').innerHTML=pre; renderRecent(db,c); renderBreak(db,c);
     $('tjTop').innerHTML=h;
     // calendar
@@ -3887,7 +3883,7 @@ var TJ=(function(){
       g+='<button class="'+cls+'"'+st+' onclick="TJ.day(\''+ds+'\')"><i>'+dd+'</i>'+(D?('<em>'+(D.pnl?(D.pnl>0?'+':'−')+n2(Math.abs(D.pnl)).replace(/\.\d+$/,''):(D.open?'open':'0'))+'</em><u>'+Array(Math.min(4,D.n)+1).join('•')+'</u>'):'')+'</button>'; }
     g+='</div></div>'; $('tjCal').innerHTML=g;
     // day list
-    var dayT=trades.filter(function(t){ return t.date===tjSel; }).sort(function(a,b){ return (a.time||'')<(b.time||'')?-1:1; }), dP=0; dayT.forEach(function(t){ var k=STORE.tradeCalc(t,c); if(t.status==='closed') dP+=k.pnl||0; });
+    var dayT=trades.filter(function(t){ return t.date===tjSel; }).sort(function(a,b){ var x=(a.time||'')+String(a.made||0).padStart(15,'0'), y=(b.time||'')+String(b.made||0).padStart(15,'0'); return x<y?1:(x>y?-1:0); }), dP=0; dayT.forEach(function(t){ var k=STORE.tradeCalc(t,c); if(t.status==='closed') dP+=k.pnl||0; });
     var lh='<div class="tj-dayh"><b>'+esc(fmtDate(tjSel))+(tjSel===T?' · Today':'')+'</b>'+(dayT.length?('<span class="'+(dP<0?'out':'in')+'">'+money(c,dP,1)+'</span>'):'')+'</div>';
     lh+=dayT.length?dayT.map(function(t){ return row(t,c); }).join(''):'<div class="tj-empty">📭 No trades on this day.<br><button class="btn mini primary" onclick="TJ.openTrade(null,\''+tjSel+'\')">＋ Log a trade for '+esc(fmtDate(tjSel))+'</button></div>';
     el.innerHTML=lh; if(window.SHOTS) SHOTS.paint(el); }
@@ -3915,9 +3911,9 @@ var TJ=(function(){
     if(!c.account) return '<div class="tj-plan"><div class="tj-ph">🎯 Next trade plan</div><p class="sub" style="margin:4px 0 10px">Enter your capital once — SAMM then works out the risk and target for every next trade (6–7% risk, 14–16% target) and updates it after each win or loss.</p><div class="tj-capin"><input type="number" inputmode="decimal" id="tj_cap" placeholder="e.g. 100"><button class="btn primary mini" onclick="TJ.capSave()">Save capital</button></div></div>';
     var dots=''; for(var i=0;i<P.weekGoal;i++) dots+='<i class="'+(i<P.weekWins?'on':'')+'"></i>';
     return '<div class="tj-plan'+(P.stop?' stop':'')+'"><div class="tj-ph">🎯 Next trade plan<button class="tj-capb" onclick="TJ.capEdit()" title="Change capital">✎</button></div>'
-      +'<div class="tj-cap"><span>Capital now</span><b>'+cur(c,P.cap)+'</b><small>start '+cur(c,P.base)+(P.pnl?(' · '+(P.pnl>0?'+':'')+cur(c,P.pnl)+' since'):'')+'</small></div>'
-      +'<div class="tj-pg"><div class="tj-pr risk"><span>Risk (SL)</span><b>'+cur(c,P.risk)+'</b><small>'+P.riskPct+'% · range '+cur(c,P.rLo)+'–'+cur(c,P.rHi)+'</small></div><div class="tj-pr gain"><span>Target (TP)</span><b>'+cur(c,P.tp)+'</b><small>'+P.tpPct+'% · range '+cur(c,P.tLo)+'–'+cur(c,P.tHi)+'</small></div></div>'
-      +'<div class="tj-lotl">At <b>'+P.lot+' lot</b>: SL max <b>'+n2(P.slPts)+' pts</b> · TP ≈ <b>'+n2(P.tpPts)+' pts</b> · move SL to entry only at 1:1</div>'
+      +'<div class="tj-cap"><span>Capital now</span><b>'+cur(c,P.cap)+'</b><small>'+(P.pnl?((P.pnl>0?'+':'')+cur(c,P.pnl)):'')+'</small></div>'
+      +'<div class="tj-pg"><div class="tj-pr risk"><span>Risk (SL)</span><b>'+cur(c,P.risk)+'</b><small>'+P.riskPct+'%</small></div><div class="tj-pr gain"><span>Target (TP)</span><b>'+cur(c,P.tp)+'</b><small>'+P.tpPct+'%</small></div></div>'
+      +'<div class="tj-lotl"><b>'+P.lot+' lot</b> · SL '+n2(P.slPts)+' pts · TP '+n2(P.tpPts)+' pts</div>'
       +'<div class="tj-rules"><span>Today <b>'+P.today+'/'+P.maxDay+'</b> trades</span><span class="tj-wk">Week wins <b>'+P.weekWins+'/'+P.weekGoal+'</b> '+dots+'</span></div>'
       +(P.stop?'<div class="tj-stop">🛑 '+esc(P.stop)+'</div>':(P.goalHit?'<div class="tj-goal">🏆 Weekly goal hit — protect it. Only A+ setups now.</div>':''))+'</div>'; }
   function capSave(){ var v=parseFloat((($('tj_cap')||{}).value||'')); if(!(v>0)){ APP.toast('Enter your capital',true); return; } STORE.setTradeCfg({account:v}); APP.closeModal&&APP.closeModal(); APP.toast('Capital saved — '+v); render(); }
@@ -3927,7 +3923,7 @@ var TJ=(function(){
     var tpPts=P.tp/(lot*CT), tp=d==='sell'?e-tpPts:e+tpPts; $('tj_tp').value=Math.round(tp*100)/100; if(!(sl>0)){ var sp=P.risk/(lot*CT); $('tj_sl').value=Math.round((d==='sell'?e+sp:e-sp)*100)/100; } calc(); APP.toast('TP set to target — '+cur(c,P.tp)); }
 
   /* ---- recent trades, newest first, grouped by date ---- */
-  var recN=12, bkP='30';
+  var recN=5, bkP='30';
   function renderRecent(db,c){ var el=$('tjRecent'); if(!el) return; var all=(db.trades||[]).slice().sort(function(a,b){ var x=(a.date||'')+(a.time||'')+String(a.made||0).padStart(15,'0'), y=(b.date||'')+(b.time||'')+String(b.made||0).padStart(15,'0'); return x<y?1:(x>y?-1:0); });
     if(!all.length){ el.innerHTML=''; return; } var L=all.slice(0,recN), G={}, ord=[];
     L.forEach(function(t){ if(!G[t.date]){ G[t.date]=[]; ord.push(t.date); } G[t.date].push(t); });
@@ -3937,7 +3933,7 @@ var TJ=(function(){
         +G[d].map(function(t){ var k=STORE.tradeCalc(t,c), r=resOf(t,k); return '<button class="tj-rl '+r+'" onclick="TJ.day(\''+d+'\')"><span class="tj-dir sm '+(t.dir==='sell'?'sell':'buy')+'">'+(t.dir==='sell'?'Sell':'Buy')+'</span><span class="tj-rlt"><b>'+esc(t.pair)+'</b> '+(t.time?esc(t.time)+' · ':'')+t.entry+(t.exit!==''&&t.exit!=null?' → '+t.exit:'')+(STORE.isPractice(t,c)?' <i>practice</i>':'')+'</span><span class="tj-rlr">'+(k.rr?'1:'+n2(k.rr):'')+'</span><span class="tj-rlp '+r+'">'+(t.status==='closed'?money(c,k.pnl,1):'Open')+'</span></button>'; }).join('')+'</div>'; });
     if(all.length>recN) h+='<button class="tj-more" onclick="TJ.recMore()">Show more ('+(all.length-recN)+')</button>';
     el.innerHTML=h+'</div>'; }
-  function recMore(){ recN+=20; renderRecent(STORE.read(),STORE.tcfg(STORE.read())); }
+  function recMore(){ recN+=10; renderRecent(STORE.read(),STORE.tcfg(STORE.read())); }
   /* ---- breakdown: what works — side, session, weekday, checklist, mode ---- */
   function sesOf(t){ try{ if(!window.SESS||!t.time) return 'Unknown time'; var I=SESS.activeAt(new Date(t.date+'T'+t.time+':00+05:30')); if(!I.open) return 'Market closed'; var k=I.keys; if(k.indexOf('lon')>-1&&k.indexOf('ny')>-1) return 'London + NY'; if(k.indexOf('ny')>-1) return 'New York'; if(k.indexOf('lon')>-1) return 'London'; if(k.indexOf('asia')>-1) return 'Asia'; if(k.indexOf('syd')>-1) return 'Sydney'; return 'Off-hours'; }catch(e){ return 'Unknown time'; } }
   function renderBreak(db,c){ var el=$('tjBreak'); if(!el) return; var T=STORE.today(), from=bkP==='7'?STORE.addDays(T,-6):(bkP==='30'?STORE.addDays(T,-29):'0000');
@@ -3951,6 +3947,7 @@ var TJ=(function(){
     else D.forEach(function(g){ if(!g.rows.length) return; h+='<div class="tj-bkg"><div class="tj-bkn">'+g.name+'</div>'+g.rows.map(function(r){ var x=r.d, wr=(x.w+x.l)?Math.round(x.w/(x.w+x.l)*100):null, wpc=mx?Math.max(3,Math.abs(x.p)/mx*100):0;
       return '<div class="tj-bkr"><span class="tj-bkl">'+esc(r.g)+'<small>'+x.n+' trade'+(x.n>1?'s':'')+(wr!=null?' · '+wr+'% win':'')+'</small></span><span class="tj-bkb"><i class="'+(x.p<0?'out':'in')+'" style="width:'+wpc.toFixed(1)+'%"></i></span><span class="tj-bkv '+(x.p<0?'out':'in')+'">'+money(c,x.p,1)+'</span></div>'; }).join('')+'</div>'; });
     el.innerHTML=h+'</div>'; }
+  function breakOpen(){ APP.openOverlay('<div id="tjBreak"></div><div class="modal-actions"><button class="btn ghost" onclick="APP.closeModal()">Close</button></div>'); var db=STORE.read(), c=STORE.tcfg(db); renderBreak(db,c); var el=$('tjBreak'); if(el&&!el.innerHTML) el.innerHTML='<div class="tj-bk"><div class="tj-rech">📊 Breakdown</div><div class="tj-empty">No closed trades yet.</div></div>'; }
   function bkPer(p){ bkP=p; var db=STORE.read(); renderBreak(db,STORE.tcfg(db)); }
   function mon(d){ var y=+tjMon.slice(0,4), m=+tjMon.slice(5,7)-1+d; var x=new Date(y,m,1); tjMon=x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2); tjSel=null; renderJournal(STORE.read()); }
   function day(ds){ tjSel=ds; renderJournal(STORE.read()); var L=$('tjList'); if(L&&L.scrollIntoView) try{ L.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
@@ -4028,7 +4025,7 @@ var TJ=(function(){
     h+='<div class="row"><div class="spacer"></div><button class="btn primary mini" onclick="CO.quick(\'Trade review karo — mera journal dekh ke dost ki tarah batao kya sahi kar raha hu aur kya galat\')">🤝 Ask SAMM for a review</button></div>'; el.innerHTML=h; }
   function togPr(v){ showPr=!!v; render(); }
   function renderRules(db){ var el=$('tjRules'); if(!el) return; var c=STORE.tcfg(db), sameCk=STORE.checks().map(function(x){ return x[0]; }).join()===STORE.STRAT.map(function(x){ return x[0]; }).join();
-    el.innerHTML='<div class="card tj-strat"><h2 class="sec-h" style="margin-top:0">\uD83E\uDDED My strategy<div class="spacer"></div><button class="btn mini primary" onclick="TJ.stepAdd()">\uFF0B Add step</button></h2><p class="sub" style="margin:0 0 10px">Tap a box to edit it. \u2715 removes it.</p><div class="tj-boxes">'+STORE.steps(db).map(function(x,i){ return '<div class="tj-box b'+(i%6)+'"><span class="tj-bn">'+(i+1)+'</span><input class="tj-bh" value="'+esc(x.h||'')+'" maxlength="14" placeholder="Step" aria-label="Step '+(i+1)+' title" onchange="TJ.stepEdit('+i+',\'h\',this.value)"><textarea class="tj-bt" rows="2" maxlength="160" placeholder="What to check" aria-label="Step '+(i+1)+' text" onchange="TJ.stepEdit('+i+',\'t\',this.value)">'+esc(x.t||'')+'</textarea><button class="tj-bx" onclick="TJ.stepDel('+i+')" aria-label="Remove step '+(i+1)+'">\u2715</button></div>'; }).join('')+'<button class="tj-box add" onclick="TJ.stepAdd()">\uFF0B<span>Add step</span></button></div>'
+    el.innerHTML='<div class="card tj-strat"><h2 class="sec-h" style="margin-top:0">\uD83E\uDDED My strategy<div class="spacer"></div><button class="btn mini primary" onclick="TJ.stepAdd()">\uFF0B Add step</button></h2><div class="tj-boxes">'+STORE.steps(db).map(function(x,i){ return '<div class="tj-box"><span class="tj-bn">'+(i+1)+'</span><input class="tj-bh" value="'+esc(x.h||'')+'" maxlength="14" placeholder="Step" aria-label="Step '+(i+1)+' title" onchange="TJ.stepEdit('+i+',\'h\',this.value)"><textarea class="tj-bt" rows="2" maxlength="160" placeholder="What to check" aria-label="Step '+(i+1)+' text" onchange="TJ.stepEdit('+i+',\'t\',this.value)">'+esc(x.t||'')+'</textarea><button class="tj-bx" onclick="TJ.stepDel('+i+')" aria-label="Remove step '+(i+1)+'">\u2715</button></div>'; }).join('')+'<button class="tj-box add" onclick="TJ.stepAdd()">\uFF0B<span>Add step</span></button></div>'
       +'<div class="row" style="gap:10px;flex-wrap:wrap"><div class="field" style="flex:1;min-width:120px"><label>Risk per trade %</label><input type="number" step="0.1" id="tr_risk2" value="'+c.riskPct+'"></div><div class="field" style="flex:1;min-width:120px"><label>Target per trade %</label><input type="number" step="0.5" id="tr_tp2" value="'+c.tpPct+'"></div></div>'
       +'<div class="row" style="gap:10px;flex-wrap:wrap"><div class="field" style="flex:1;min-width:120px"><label>Trades a day (max)</label><input type="number" id="tr_max2" value="'+c.maxDay+'"></div><div class="field" style="flex:1;min-width:120px"><label>Win goal a week</label><input type="number" id="tr_wk2" value="'+c.weekWins+'"></div></div>'
       +'<p class="sub tj-real" style="margin:0 0 10px">⚠️ Be real: '+c.riskPct+'% risk means 2 losses in a day = −'+(Math.round(c.riskPct*2*10)/10)+'%, and 4 in a row ≈ −'+Math.round((1-Math.pow(1-c.riskPct/100,4))*100)+'%. The 2-trade limit and stop-after-2-losses are what keep this survivable — don’t break them.</p>'
@@ -4061,7 +4058,7 @@ var TJ=(function(){
   function ckMove(k,d){ STORE.moveCheck(k,d); render(); }
   function ckReset(){ STORE.resetChecks(); render(); APP.toast('Checklist reset to default'); }
   function levSet(v){ v=parseFloat(v); if(v>0) STORE.setTradeCfg({lev:v}); calc(); }
-  return {recMore:recMore,bkPer:bkPer,stepAdd:stepAdd,stepEdit:stepEdit,stepDel:stepDel,stratSave:stratSave,stratCk:stratCk,capSave:capSave,capEdit:capEdit,planFill:planFill,modeSet:modeSet,report:report,reportGo:reportGo,mon:mon,day:day,dirSet:dirSet,quick:quick,shotAdd:shotAdd,shotRm:shotRm,levSet:levSet,ckAdd:ckAdd,ckDel:ckDel,ckEdit:ckEdit,ckMove:ckMove,ckReset:ckReset,show:show,render:render,openTrade:openTrade,saveTrade:saveTrade,calc:calc,closeTrade:closeTrade,closeGo:closeGo,delTrade:delTrade,togPr:togPr,saveRules:saveRules};
+  return {recMore:recMore,bkPer:bkPer,breakOpen:breakOpen,stepAdd:stepAdd,stepEdit:stepEdit,stepDel:stepDel,stratSave:stratSave,stratCk:stratCk,capSave:capSave,capEdit:capEdit,planFill:planFill,modeSet:modeSet,report:report,reportGo:reportGo,mon:mon,day:day,dirSet:dirSet,quick:quick,shotAdd:shotAdd,shotRm:shotRm,levSet:levSet,ckAdd:ckAdd,ckDel:ckDel,ckEdit:ckEdit,ckMove:ckMove,ckReset:ckReset,show:show,render:render,openTrade:openTrade,saveTrade:saveTrade,calc:calc,closeTrade:closeTrade,closeGo:closeGo,delTrade:delTrade,togPr:togPr,saveRules:saveRules};
 })();
 
 var HM=(function(){
@@ -6220,14 +6217,17 @@ var SESS=(function(){
   /* 24h IST strip: which sessions run when, today */
   function strip(d){ d=d||new Date(); var p=parts(d,'Asia/Kolkata'), start=new Date(d.getTime()-p.m*6e4), rows=L.map(function(s){ var seg=[], cur=null, i; for(i=0;i<=288;i++){ var x=new Date(start.getTime()+i*5*6e4), o=i<288&&on(s,x)&&marketOpen(x); if(o&&cur==null) cur=i; if(!o&&cur!=null){ seg.push([cur/288,i/288]); cur=null; } } return {s:s,seg:seg}; });
     return {rows:rows,now:p.m/1440}; }
-  function html(){ var I=info(), S=strip(), h='<div class="ses'+(I.hot?' hot':'')+(I.open?'':' closed')+'" id="sesBox"><div class="ses-top"><span class="ses-dot"></span><b>'+I.label+'</b>'+(I.kz?'<span class="ses-kz">⚡ '+I.kz+'</span>':'')+'</div><div class="ses-note">'+I.note+'</div>';
+  var full=false; function toggle(){ full=!full; paint(); }
+  function html(){ var I=info(), S=strip(), h='<div class="ses'+(I.hot?' hot':'')+(I.open?'':' closed')+(full?'':' mini')+'" id="sesBox"><div class="ses-top" onclick="SESS.toggle()"><span class="ses-dot"></span><b>'+I.label+'</b>'+(I.kz?'<span class="ses-kz">⚡ '+I.kz+'</span>':'')+'<span class="ses-tg">'+(full?'Hide ▴':'Times ▾')+'</span></div>';
+    if(!full){ var e0=I.ends.filter(function(e){ return e.in; })[0]; return h+'<div class="ses-ft">'+(e0?e0.n+' closes in <b>'+e0.in+'</b>':(I.next?I.next.n+' opens in <b>'+I.next.in+'</b>':''))+'</div></div>'; }
+    h+='<div class="ses-note">'+I.note+'</div>';
     h+='<div class="ses-strip">'+S.rows.map(function(r){ var live=I.active.indexOf(r.s)>-1; return '<div class="ses-row'+(live?' on':'')+'"><span class="ses-n">'+r.s.e+' '+r.s.n+'</span><span class="ses-bar">'+r.seg.map(function(g){ return '<i style="left:'+(g[0]*100).toFixed(2)+'%;width:'+((g[1]-g[0])*100).toFixed(2)+'%"></i>'; }).join('')+'<em style="left:'+(S.now*100).toFixed(2)+'%"></em></span></div>'; }).join('')+'<div class="ses-ax"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div></div>';
     var f=[]; I.ends.forEach(function(e){ if(e.in) f.push(e.n+' closes in <b>'+e.in+'</b> ('+e.at+')'); }); if(I.next) f.push(I.next.e+' '+I.next.n+' opens in <b>'+I.next.in+'</b> ('+I.next.at+')');
     return h+(f.length?'<div class="ses-ft">'+f.join(' · ')+'</div>':'')+'</div>'; }
   function paint(){ var b=document.getElementById('sesBox'); if(!b||document.hidden) return; var t=document.createElement('div'); t.innerHTML=html(); b.parentNode.replaceChild(t.firstChild,b); }
   setInterval(paint,30000); document.addEventListener('visibilitychange',paint);
   function activeAt(d){ var mo=marketOpen(d); return {open:mo,keys:mo?L.filter(function(s){ return on(s,d); }).map(function(s){ return s.k; }):[]}; }
-  return {info:info,activeAt:activeAt,strip:strip,html:html,paint:paint,LIST:L};
+  return {info:info,activeAt:activeAt,strip:strip,html:html,paint:paint,toggle:toggle,LIST:L};
 })();
 </script>
 <script>
