@@ -2160,6 +2160,29 @@ html.bot-off #botFab,html.bot-off #botPanel,html.bot-off .botfab{display:none!im
 #tjRules .tj-box input.tj-bh{font-weight:900!important;font-size:19px!important;color:var(--acc-2)!important;padding:2px 24px 2px 2px!important;height:auto!important}
 #tjRules .tj-box textarea.tj-bt{font-weight:600!important;font-size:15px!important;line-height:1.4!important;color:var(--text)!important;padding:2px!important;field-sizing:content;min-height:64px!important}
 #tjRules .tj-box input.tj-bh:focus,#tjRules .tj-box textarea.tj-bt:focus{background:color-mix(in srgb,var(--acc) 10%,transparent)!important}
+
+/* recent trades + breakdown */
+.tj-rec,.tj-bk{margin-top:14px;padding:14px;border-radius:20px;border:1px solid rgba(127,127,127,.18);background:var(--card)}
+.tj-rech{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:'Jost',system-ui,sans-serif;font-weight:800;font-size:17px;margin-bottom:8px}
+.tj-rech>span{font-family:inherit;font-size:12px;font-weight:700;color:var(--muted)}
+.tj-rd{margin-top:8px}
+.tj-rdh{display:flex;align-items:baseline;gap:8px;width:100%;padding:6px 2px;border:none;background:none;color:var(--text);cursor:pointer;font:inherit;border-bottom:1px dashed rgba(127,127,127,.25)}
+.tj-rdh b{font-family:'Jost',system-ui,sans-serif;font-weight:800;font-size:14.5px}.tj-rdm{flex:1;text-align:left;font-size:12px;color:var(--muted);font-weight:600}
+.tj-rdp{font-family:'Jost',system-ui,sans-serif;font-weight:900;font-size:15px}.tj-rdp.in,.tj-rlp.win{color:#4ade80}.tj-rdp.out,.tj-rlp.loss{color:#fb7185}.tj-rlp.be{color:var(--p6)}.tj-rlp.open{color:var(--acc-2)}
+.tj-rl{display:flex;align-items:center;gap:8px;width:100%;padding:8px 4px;border:none;background:none;color:var(--text);cursor:pointer;font:inherit;text-align:left;border-radius:10px}
+.tj-rl:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.tj-dir.sm{padding:4px 7px;font-size:10px;border-radius:8px}
+.tj-rlt{flex:1;min-width:0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tj-rlt b{color:var(--text);font-weight:800}.tj-rlt i{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:6px;border:1px dashed rgba(127,127,127,.4)}
+.tj-rlr{flex:none;font-size:11.5px;font-weight:700;color:var(--muted)}
+.tj-rlp{flex:none;min-width:62px;text-align:right;font-family:'Jost',system-ui,sans-serif;font-weight:900;font-size:14px}
+.tj-more{display:block;width:100%;margin-top:8px;padding:10px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--acc) 45%,transparent);background:none;color:var(--acc-2);font-weight:800;cursor:pointer}
+.tj-bkp{display:inline-flex;padding:3px;border-radius:10px;background:rgba(127,127,127,.12)}
+.tj-bkp button{border:none;background:none;color:var(--muted);font-weight:800;font-size:12px;padding:5px 9px;border-radius:7px;cursor:pointer}.tj-bkp button.on{color:#fff;background:linear-gradient(135deg,var(--acc-2),var(--acc))}
+.tj-bkg{margin-top:10px}.tj-bkn{font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:4px}
+.tj-bkr{display:flex;align-items:center;gap:10px;padding:5px 0}
+.tj-bkl{flex:none;width:118px;font-weight:800;font-size:13px}.tj-bkl small{display:block;font-weight:600;font-size:11px;color:var(--muted)}
+.tj-bkb{flex:1;height:8px;border-radius:6px;background:rgba(127,127,127,.12);overflow:hidden}.tj-bkb i{display:block;height:100%;border-radius:6px}.tj-bkb i.in{background:linear-gradient(90deg,#22c55e,#4ade80)}.tj-bkb i.out{background:linear-gradient(90deg,#f43f5e,#fb7185)}
+.tj-bkv{flex:none;min-width:66px;text-align:right;font-family:'Jost',system-ui,sans-serif;font-weight:900;font-size:14px}.tj-bkv.in{color:#4ade80}.tj-bkv.out{color:#fb7185}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -2346,6 +2369,9 @@ html.bot-off #botFab,html.bot-off #botPanel,html.bot-off .botfab{display:none!im
   <section id="tj-journal" class="active">
     <div class="tj-head"><div><h1 class="page-h">Trading journal</h1><p class="sub">Every trade on a calendar — SL, TP, R:R, your checklist and the chart screenshot.</p></div><div class="tj-hb"><button class="btn tj-rep" onclick="TJ.report()">⬇ Report PDF</button><button class="btn tj-new" onclick="TJ.openTrade(null)">＋ New trade</button></div></div>
     <div id="tjTop"></div>
+    <div id="tjRecent"></div>
+    <div id="tjBreak"></div>
+    <div id="tjPre"></div>
     <div id="tjCal"></div>
     <div id="tjList"></div>
   </section>
@@ -3847,7 +3873,8 @@ var TJ=(function(){
       +'<div class="tj-kpis"><div class="tj-net '+(net<0?'dn':'up')+'"><span>Net P&amp;L</span><b>'+money(c,net,1)+'</b></div>'
       +'<div class="tj-wr"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" class="tj-wr0"/><circle cx="32" cy="32" r="26" class="tj-wr1" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-(wr||0)/100)).toFixed(1)+'"/></svg><b>'+(wr==null?'—':wr+'%')+'</b><span>Win rate</span></div>'
       +'<div class="tj-mini"><span><b>'+mt.length+'</b> trade'+(mt.length===1?'':'s')+'</span><span><b class="in">'+w+'</b> W · <b class="out">'+l+'</b> L</span><span>avg R:R <b>'+(rrn?'1:'+n2(rr/rrn):'—')+'</b></span></div></div></div>';
-    h+=(window.SESS?SESS.html():'')+planCard(db,c)+'<div class="tj-sline"><div class="tj-slh">\uD83E\uDDED My strategy<button onclick="TJ.show(\'rules\')">Edit \u203A</button></div><div class="tj-boxes ro">'+STORE.steps(db).map(function(x,i){ return '<div class="tj-box b'+(i%6)+'"><span class="tj-bn">'+(i+1)+'</span><b>'+esc(x.h||'')+'</b><p>'+esc(x.t||'')+'</p></div>'; }).join('')+'</div></div>';
+    var pre=(window.SESS?SESS.html():'')+planCard(db,c)+'<div class="tj-sline"><div class="tj-slh">\uD83E\uDDED My strategy<button onclick="TJ.show(\'rules\')">Edit \u203A</button></div><div class="tj-boxes ro">'+STORE.steps(db).map(function(x,i){ return '<div class="tj-box b'+(i%6)+'"><span class="tj-bn">'+(i+1)+'</span><b>'+esc(x.h||'')+'</b><p>'+esc(x.t||'')+'</p></div>'; }).join('')+'</div></div>';
+    $('tjPre').innerHTML=pre; renderRecent(db,c); renderBreak(db,c);
     $('tjTop').innerHTML=h;
     // calendar
     var y=+tjMon.slice(0,4), m=+tjMon.slice(5,7)-1, first=new Date(y,m,1), nd=new Date(y,m+1,0).getDate(), lead=(first.getDay()+6)%7, byD={};
@@ -3898,6 +3925,33 @@ var TJ=(function(){
   function planFill(){ var e=parseFloat((($('tj_e')||{}).value)), sl=parseFloat((($('tj_sl')||{}).value)), d=(($('tj_dir')||{}).value)||'buy'; if(!(e>0)){ APP.toast('Enter the entry first',true); return; } var P=STORE.tradePlan(), c=STORE.tcfg(STORE.read());
     var prm=(($('tj_mode')||{}).value)==='practice', CT=STORE.ctOf(c,prm), lot=parseFloat((($('tj_lot')||{}).value))||STORE.lotOf(c,prm), sd=sl>0?Math.abs(e-sl):0; if(sd>0){ var lt=Math.floor(P.risk/(sd*CT)*100)/100; if(lt>=0.01) lot=lt; }
     var tpPts=P.tp/(lot*CT), tp=d==='sell'?e-tpPts:e+tpPts; $('tj_tp').value=Math.round(tp*100)/100; if(!(sl>0)){ var sp=P.risk/(lot*CT); $('tj_sl').value=Math.round((d==='sell'?e+sp:e-sp)*100)/100; } calc(); APP.toast('TP set to target — '+cur(c,P.tp)); }
+
+  /* ---- recent trades, newest first, grouped by date ---- */
+  var recN=12, bkP='30';
+  function renderRecent(db,c){ var el=$('tjRecent'); if(!el) return; var all=(db.trades||[]).slice().sort(function(a,b){ var x=(a.date||'')+(a.time||'')+String(a.made||0).padStart(15,'0'), y=(b.date||'')+(b.time||'')+String(b.made||0).padStart(15,'0'); return x<y?1:(x>y?-1:0); });
+    if(!all.length){ el.innerHTML=''; return; } var L=all.slice(0,recN), G={}, ord=[];
+    L.forEach(function(t){ if(!G[t.date]){ G[t.date]=[]; ord.push(t.date); } G[t.date].push(t); });
+    var T=STORE.today(), Y=STORE.addDays(T,-1), h='<div class="tj-rec"><div class="tj-rech">🕒 Recent trades<span>'+all.length+' total</span></div>';
+    ord.forEach(function(d){ var A=all.filter(function(t){ return t.date===d; }), w=0, l=0, pn=0; A.forEach(function(t){ var k=STORE.tradeCalc(t,c); if(t.status==='closed'){ pn+=k.pnl||0; if(Math.abs(k.R)>=0.1){ if(k.pnl>0) w++; else l++; } } });
+      h+='<div class="tj-rd"><button class="tj-rdh" onclick="TJ.day(\''+d+'\')"><b>'+(d===T?'Today':(d===Y?'Yesterday':esc(fmtDate(d))))+'</b><span class="tj-rdm">'+A.length+' trade'+(A.length>1?'s':'')+(w+l?(' · '+w+'W '+l+'L'):'')+'</span><span class="tj-rdp '+(pn<0?'out':'in')+'">'+(A.some(function(t){ return t.status==='closed'; })?money(c,pn,1):'open')+'</span></button>'
+        +G[d].map(function(t){ var k=STORE.tradeCalc(t,c), r=resOf(t,k); return '<button class="tj-rl '+r+'" onclick="TJ.day(\''+d+'\')"><span class="tj-dir sm '+(t.dir==='sell'?'sell':'buy')+'">'+(t.dir==='sell'?'Sell':'Buy')+'</span><span class="tj-rlt"><b>'+esc(t.pair)+'</b> '+(t.time?esc(t.time)+' · ':'')+t.entry+(t.exit!==''&&t.exit!=null?' → '+t.exit:'')+(STORE.isPractice(t,c)?' <i>practice</i>':'')+'</span><span class="tj-rlr">'+(k.rr?'1:'+n2(k.rr):'')+'</span><span class="tj-rlp '+r+'">'+(t.status==='closed'?money(c,k.pnl,1):'Open')+'</span></button>'; }).join('')+'</div>'; });
+    if(all.length>recN) h+='<button class="tj-more" onclick="TJ.recMore()">Show more ('+(all.length-recN)+')</button>';
+    el.innerHTML=h+'</div>'; }
+  function recMore(){ recN+=20; renderRecent(STORE.read(),STORE.tcfg(STORE.read())); }
+  /* ---- breakdown: what works — side, session, weekday, checklist, mode ---- */
+  function sesOf(t){ try{ if(!window.SESS||!t.time) return 'Unknown time'; var I=SESS.activeAt(new Date(t.date+'T'+t.time+':00+05:30')); if(!I.open) return 'Market closed'; var k=I.keys; if(k.indexOf('lon')>-1&&k.indexOf('ny')>-1) return 'London + NY'; if(k.indexOf('ny')>-1) return 'New York'; if(k.indexOf('lon')>-1) return 'London'; if(k.indexOf('asia')>-1) return 'Asia'; if(k.indexOf('syd')>-1) return 'Sydney'; return 'Off-hours'; }catch(e){ return 'Unknown time'; } }
+  function renderBreak(db,c){ var el=$('tjBreak'); if(!el) return; var T=STORE.today(), from=bkP==='7'?STORE.addDays(T,-6):(bkP==='30'?STORE.addDays(T,-29):'0000');
+    var cl=(db.trades||[]).filter(function(t){ return t.status==='closed'&&t.date>=from&&t.date<=T; }); if(!(db.trades||[]).some(function(t){ return t.status==='closed'; })){ el.innerHTML=''; return; }
+    var CL=STORE.checks(), WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    function grp(name,fn){ var G={}, o=[]; cl.forEach(function(t){ var k=STORE.tradeCalc(t,c), g=fn(t,k); if(!G[g]){ G[g]={n:0,w:0,l:0,p:0}; o.push(g); } var x=G[g]; x.n++; x.p+=k.pnl||0; if(Math.abs(k.R)>=0.1){ if(k.pnl>0) x.w++; else x.l++; } }); return {name:name,rows:o.map(function(g){ return {g:g,d:G[g]}; }).sort(function(a,b){ return b.d.p-a.d.p; })}; }
+    var D=[grp('Side',function(t){ return t.dir==='sell'?'Sell':'Buy'; }),grp('Session',function(t){ return sesOf(t); }),grp('Checklist',function(t,k){ return k.ckN>=k.ckT?'All rules ticked':(k.ckN>=k.ckT-2?'Missed 1–2 rules':'Missed 3+ rules'); }),grp('Day',function(t){ var x=new Date(t.date+'T12:00:00'); return WD[x.getDay()]; }),grp('Mode',function(t){ return STORE.isPractice(t,c)?'Practice':'Real'; })];
+    var mx=0; D.forEach(function(g){ g.rows.forEach(function(r){ mx=Math.max(mx,Math.abs(r.d.p)); }); });
+    var h='<div class="tj-bk"><div class="tj-rech">📊 Breakdown<span class="tj-bkp">'+[['7','7D'],['30','30D'],['all','All']].map(function(x){ return '<button class="'+(bkP===x[0]?'on':'')+'" onclick="TJ.bkPer(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</span></div>';
+    if(!cl.length) h+='<div class="tj-empty" style="line-height:1.5">No closed trades in this range.</div>';
+    else D.forEach(function(g){ if(!g.rows.length) return; h+='<div class="tj-bkg"><div class="tj-bkn">'+g.name+'</div>'+g.rows.map(function(r){ var x=r.d, wr=(x.w+x.l)?Math.round(x.w/(x.w+x.l)*100):null, wpc=mx?Math.max(3,Math.abs(x.p)/mx*100):0;
+      return '<div class="tj-bkr"><span class="tj-bkl">'+esc(r.g)+'<small>'+x.n+' trade'+(x.n>1?'s':'')+(wr!=null?' · '+wr+'% win':'')+'</small></span><span class="tj-bkb"><i class="'+(x.p<0?'out':'in')+'" style="width:'+wpc.toFixed(1)+'%"></i></span><span class="tj-bkv '+(x.p<0?'out':'in')+'">'+money(c,x.p,1)+'</span></div>'; }).join('')+'</div>'; });
+    el.innerHTML=h+'</div>'; }
+  function bkPer(p){ bkP=p; var db=STORE.read(); renderBreak(db,STORE.tcfg(db)); }
   function mon(d){ var y=+tjMon.slice(0,4), m=+tjMon.slice(5,7)-1+d; var x=new Date(y,m,1); tjMon=x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2); tjSel=null; renderJournal(STORE.read()); }
   function day(ds){ tjSel=ds; renderJournal(STORE.read()); var L=$('tjList'); if(L&&L.scrollIntoView) try{ L.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
   function row(t,c){ var k=STORE.tradeCalc(t,c), r=resOf(t,k), pr=STORE.isPractice(t,c), CL=STORE.checks(), ck=t.check||{}, LK=STORE.locked&&STORE.locked(t);
@@ -4007,7 +4061,7 @@ var TJ=(function(){
   function ckMove(k,d){ STORE.moveCheck(k,d); render(); }
   function ckReset(){ STORE.resetChecks(); render(); APP.toast('Checklist reset to default'); }
   function levSet(v){ v=parseFloat(v); if(v>0) STORE.setTradeCfg({lev:v}); calc(); }
-  return {stepAdd:stepAdd,stepEdit:stepEdit,stepDel:stepDel,stratSave:stratSave,stratCk:stratCk,capSave:capSave,capEdit:capEdit,planFill:planFill,modeSet:modeSet,report:report,reportGo:reportGo,mon:mon,day:day,dirSet:dirSet,quick:quick,shotAdd:shotAdd,shotRm:shotRm,levSet:levSet,ckAdd:ckAdd,ckDel:ckDel,ckEdit:ckEdit,ckMove:ckMove,ckReset:ckReset,show:show,render:render,openTrade:openTrade,saveTrade:saveTrade,calc:calc,closeTrade:closeTrade,closeGo:closeGo,delTrade:delTrade,togPr:togPr,saveRules:saveRules};
+  return {recMore:recMore,bkPer:bkPer,stepAdd:stepAdd,stepEdit:stepEdit,stepDel:stepDel,stratSave:stratSave,stratCk:stratCk,capSave:capSave,capEdit:capEdit,planFill:planFill,modeSet:modeSet,report:report,reportGo:reportGo,mon:mon,day:day,dirSet:dirSet,quick:quick,shotAdd:shotAdd,shotRm:shotRm,levSet:levSet,ckAdd:ckAdd,ckDel:ckDel,ckEdit:ckEdit,ckMove:ckMove,ckReset:ckReset,show:show,render:render,openTrade:openTrade,saveTrade:saveTrade,calc:calc,closeTrade:closeTrade,closeGo:closeGo,delTrade:delTrade,togPr:togPr,saveRules:saveRules};
 })();
 
 var HM=(function(){
@@ -6172,7 +6226,8 @@ var SESS=(function(){
     return h+(f.length?'<div class="ses-ft">'+f.join(' · ')+'</div>':'')+'</div>'; }
   function paint(){ var b=document.getElementById('sesBox'); if(!b||document.hidden) return; var t=document.createElement('div'); t.innerHTML=html(); b.parentNode.replaceChild(t.firstChild,b); }
   setInterval(paint,30000); document.addEventListener('visibilitychange',paint);
-  return {info:info,strip:strip,html:html,paint:paint,LIST:L};
+  function activeAt(d){ var mo=marketOpen(d); return {open:mo,keys:mo?L.filter(function(s){ return on(s,d); }).map(function(s){ return s.k; }):[]}; }
+  return {info:info,activeAt:activeAt,strip:strip,html:html,paint:paint,LIST:L};
 })();
 </script>
 <script>
