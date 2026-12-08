@@ -2065,6 +2065,29 @@ html[data-acc][data-acc] #botPanel{--accent:var(--acc);--accent-soft:var(--acc-g
 .tj-rpo{position:relative;display:block;cursor:pointer}.tj-rpo input{position:absolute;opacity:0}
 .tj-rpo span{display:block;padding:11px 12px;border-radius:12px;border:1.5px solid rgba(127,127,127,.25);font-weight:700;font-size:13.5px;text-align:center}
 .tj-rpo input:checked+span{border-color:transparent;color:#fff;background:linear-gradient(135deg,var(--acc-2),var(--acc));box-shadow:0 6px 14px -6px var(--acc)}
+/* settings extras */
+html.bot-off #botFab,html.bot-off #botPanel,html.bot-off .botfab{display:none!important}
+.set-x{margin-bottom:18px}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.set-sw{position:relative;flex:none;width:52px;height:30px;cursor:pointer}.set-sw input{position:absolute;opacity:0;width:0;height:0}
+.set-sw span{position:absolute;inset:0;border-radius:30px;background:rgba(127,127,127,.3);transition:background .2s}
+.set-sw span::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .2s}
+.set-sw input:checked+span{background:linear-gradient(135deg,var(--acc-2),var(--acc))}.set-sw input:checked+span::after{transform:translateX(22px)}
+.set-cats{display:flex;flex-direction:column;gap:8px}
+.set-cat{display:flex;align-items:center;gap:8px;padding:6px;border-radius:14px;border:1px solid rgba(127,127,127,.18);background:color-mix(in srgb,var(--acc) 6%,transparent)}
+.set-cat input{font-size:16px;border:1px solid transparent;background:transparent;color:var(--text);border-radius:10px;padding:8px}
+.set-cat input:focus{border-color:var(--acc);outline:none;background:var(--card)}
+.set-e{width:46px;text-align:center;flex:none}.set-n{flex:1;min-width:0;font-weight:700}
+.set-p{flex:none;font-size:12px;font-weight:700;color:var(--muted);min-width:34px;text-align:right}
+.tj-mseg .r.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--acc-2),var(--acc))}
+.tj-mseg .p.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--p3),var(--p4))}
+.tj-mseg button{font-size:13.5px!important;letter-spacing:.02em!important;padding:10px!important}
+.tj-mode{margin-top:10px;padding:9px 14px;border-radius:14px;font-weight:800;font-size:13px;cursor:pointer;border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.tj-mode.practice{border-style:dashed}
+.tj-mode span{font-weight:600;color:var(--muted);font-size:12px}
+.tj-rph{font-weight:800;font-size:13px;margin:2px 0 6px}
+.tj-rp3{grid-template-columns:repeat(3,1fr)!important}
+.tj-rp3 .tj-rpo span{white-space:nowrap;padding:11px 6px;font-size:13px}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -2338,6 +2361,9 @@ html[data-acc][data-acc] #botPanel{--accent:var(--acc);--accent-soft:var(--acc-g
       <div class="field"><label>Theme</label><select id="stTheme"><option value="light">Light</option><option value="dark">Dark</option></select></div>
       <button class="btn primary" onclick="APP.saveSettings()">Save settings</button>
     </div>
+    <div class="card set-x" id="setBot"></div>
+    <div class="card set-x" id="setTrade"></div>
+    <div class="card set-x" id="setCats"></div>
     <div class="card">
       <h2 class="sec-h" style="margin-top:0">Backup &amp; restore</h2>
       <p class="sub" style="margin-bottom:16px">One backup covers all three apps. Local only, <b>not</b> cloud sync.</p>
@@ -2881,11 +2907,14 @@ var STORE=(function(){
     c.autoLot=L.lot; if(L.fee>-L.lot*400&&L.fee<L.lot*400){ var pl=L.fee/L.lot; c.feePerLot=(c.feePerLot>0)?Math.round((c.feePerLot*0.6+pl*0.4)*100)/100:Math.round(Math.max(0,pl)*100)/100; }
     return {lot:L.lot,fee:L.fee,fixed:fixed}; }
   var _tl=null; function lastLearn(){ return _tl; }
-  function addTrade(d){ var id=genId('trd'); _tl=null; commit(function(db){ tcfg(db); if(!isArr(db.trades)) db.trades=[]; db.trades.push({id:id,date:d.date||today(),time:d.time||'',pair:String(d.pair||'XAUUSD').toUpperCase(),dir:d.dir==='sell'?'sell':'buy',entry:parseFloat(d.entry)||0,sl:parseFloat(d.sl)||0,tp:parseFloat(d.tp)||0,lot:parseFloat(d.lot)||0,check:d.check||{},emotion:d.emotion||'',reason:d.reason||'',exit:(d.exit===''||d.exit==null)?'':parseFloat(d.exit),pnlReal:(d.pnlReal===''||d.pnlReal==null||!isFinite(parseFloat(d.pnlReal)))?'':parseFloat(d.pnlReal),shots:isArr(d.shots)?d.shots.slice(0,6):[],mistake:d.mistake||'',lesson:d.lesson||'',status:(d.exit===''||d.exit==null)?'open':'closed',made:Date.now()}); var tt=db.trades[db.trades.length-1]; _tl=tradeLearn(db,tt); }); return id; }
+  function addTrade(d){ var id=genId('trd'); _tl=null; commit(function(db){ tcfg(db); if(!isArr(db.trades)) db.trades=[]; var mc=tcfg(db), md=(d.mode==='practice'||d.mode==='real')?d.mode:tradeMode(mc); db.trades.push({id:id,mode:md||undefined,date:d.date||today(),time:d.time||'',pair:String(d.pair||'XAUUSD').toUpperCase(),dir:d.dir==='sell'?'sell':'buy',entry:parseFloat(d.entry)||0,sl:parseFloat(d.sl)||0,tp:parseFloat(d.tp)||0,lot:parseFloat(d.lot)||0,check:d.check||{},emotion:d.emotion||'',reason:d.reason||'',exit:(d.exit===''||d.exit==null)?'':parseFloat(d.exit),pnlReal:(d.pnlReal===''||d.pnlReal==null||!isFinite(parseFloat(d.pnlReal)))?'':parseFloat(d.pnlReal),shots:isArr(d.shots)?d.shots.slice(0,6):[],mistake:d.mistake||'',lesson:d.lesson||'',status:(d.exit===''||d.exit==null)?'open':'closed',made:Date.now()}); var tt=db.trades[db.trades.length-1]; _tl=tradeLearn(db,tt); }); return id; }
   function updateTrade(id,patch){ _tl=null; commit(function(db){ var t=find(db.trades||[],id); if(t){ for(var k in patch) t[k]=patch[k]; if(t.pnlReal!==''&&t.pnlReal!=null&&!isFinite(parseFloat(t.pnlReal))) t.pnlReal=''; if(t.pnlReal!==''&&t.pnlReal!=null) t.pnlReal=parseFloat(t.pnlReal); t.status=(t.exit===''||t.exit==null)?'open':'closed'; if(t.status==='closed') _tl=tradeLearn(db,t); } }); }
   function setTradeCfg(p){ commit(function(db){ var c=tcfg(db); for(var k in p) if(p[k]!==undefined&&p[k]!==null&&p[k]!=='') c[k]=p[k]; tcfg(db); }); }
   function deleteTrade(id){ commit(function(db){ var i=idx(db.trades||[],id); if(i>-1) db.trades.splice(i,1); }); }
-  function tradeStats(db,opt){ opt=opt||{}; var c=tcfg(db), T=(db.trades||[]).filter(function(t){ return (opt.practice||t.date>=c.start)&&(!opt.from||t.date>=opt.from)&&(!opt.to||t.date<=opt.to); }), s={n:T.length,closed:0,open:0,wins:0,losses:0,be:0,pnl:0,gw:0,gl:0,sumR:0,best:null,worst:null,fol:0,folW:0,folN:0,brkW:0,brkN:0,emo:{},mis:{},streak:0,streakType:''};
+  /* a trade is practice if it was logged in Practice mode (or, for old trades, dated before the journal start) */
+  function isPractice(t,c){ c=c||tcfg(read()); return t&&t.mode?t.mode==='practice':(String(t&&t.date||'')<c.start); }
+  function tradeMode(c){ return c&&(c.mode==='practice'||c.mode==='real')?c.mode:''; }
+  function tradeStats(db,opt){ opt=opt||{}; var c=tcfg(db), T=(db.trades||[]).filter(function(t){ return (opt.practice||!isPractice(t,c))&&(!opt.from||t.date>=opt.from)&&(!opt.to||t.date<=opt.to); }), s={n:T.length,closed:0,open:0,wins:0,losses:0,be:0,pnl:0,gw:0,gl:0,sumR:0,best:null,worst:null,fol:0,folW:0,folN:0,brkW:0,brkN:0,emo:{},mis:{},streak:0,streakType:''};
     T.slice().sort(function(a,b){ return (a.date+a.time)<(b.date+b.time)?-1:1; }).forEach(function(t){ var k=tradeCalc(t,c); if(k.ruleOk) s.fol++; if(t.status!=='closed'){ s.open++; return; } s.closed++; s.pnl+=k.pnl; s.sumR+=k.R; var res=Math.abs(k.R)<0.1?'be':(k.pnl>0?'win':'loss'); s[res==='win'?'wins':(res==='loss'?'losses':'be')]++; if(k.pnl>0) s.gw+=k.pnl; else s.gl+=-k.pnl;
       if(!s.best||k.R>s.best.R) s.best={R:k.R,date:t.date}; if(!s.worst||k.R<s.worst.R) s.worst={R:k.R,date:t.date};
       if(k.ruleOk){ s.folN++; if(res==='win') s.folW++; } else { s.brkN++; if(res==='win') s.brkW++; }
@@ -2965,7 +2994,7 @@ var STORE=(function(){
     addDaily:addDaily,bulkDaily:bulkDaily,setSpendLimit:setSpendLimit,toggleDaily:toggleDaily,updateDaily:updateDaily,deleteDaily:deleteDaily,
     addMonthly:addMonthly,updateMonthly:updateMonthly,setMonthlyProgress:setMonthlyProgress,completeMonthly:completeMonthly,deleteMonthly:deleteMonthly,
     addNote:addNote,updateNote:updateNote,deleteNote:deleteNote,
-    setProfile:setProfile,exportObj:exportObj,validImport:validImport,doImport:doImport,replaceAll:replaceAll,saveDayLog:saveDayLog,tradeLot:tLot,tradeLearnLast:lastLearn,lotFromPnl:lotFromPnl,locked:locked,lockReset:lockReset,lockHits:lockHits,addCoachMsg:addCoachMsg,clearCoach:clearCoach,sc:sc,scText:scText,coachRemember:coachRemember,patchCoachLink:patchCoachLink,coachForget:coachForget,coachMemDel:coachMemDel,coachMemSet:coachMemSet,isSecret:isSecret,
+    setProfile:setProfile,exportObj:exportObj,validImport:validImport,doImport:doImport,replaceAll:replaceAll,saveDayLog:saveDayLog,isPractice:isPractice,tradeMode:tradeMode,tradeLot:tLot,tradeLearnLast:lastLearn,lotFromPnl:lotFromPnl,locked:locked,lockReset:lockReset,lockHits:lockHits,addCoachMsg:addCoachMsg,clearCoach:clearCoach,sc:sc,scText:scText,coachRemember:coachRemember,patchCoachLink:patchCoachLink,coachForget:coachForget,coachMemDel:coachMemDel,coachMemSet:coachMemSet,isSecret:isSecret,
     TCK:TCK,checks:checks,addCheck:addCheck,delCheck:delCheck,editCheck:editCheck,moveCheck:moveCheck,resetChecks:resetChecks,tcfg:tcfg,setTradeCfg:setTradeCfg,tradeCalc:tradeCalc,addTrade:addTrade,updateTrade:updateTrade,deleteTrade:deleteTrade,tradeStats:tradeStats,walletLog:walletLog,balanceTrail:balanceTrail,logRestore:logRestore,wbal:wbal,addAlias:addAlias,addDays:addDays,plan:plan,setPlan:setPlan,budgetState:budgetState,bucketOf:bucketOf,bucketKey:bucketKey,txBucket:txBucket,claimReward:claimReward,addTxn:addTxn,updateTxn:updateTxn,deleteTxn:deleteTxn,walletTotals:walletTotals,rewardState:rewardState,perfRange:perfRange,vague:vague,punishFor:punishFor,weekStart:weekStart,
     addHabit:addHabit,updateHabit:updateHabit,deleteHabit:deleteHabit,habitDone:habitDone,toggleHabit:toggleHabit,
     notify:notify,markAllRead:markAllRead,markRead:markRead,archiveNotif:archiveNotif,deleteNotif:deleteNotif,unreadCount:unreadCount,respondApproval:respondApproval,rollover:rollover,
@@ -3070,7 +3099,7 @@ var APP=(function(){
   function renderCurrent(){ if(cur && MODS[cur] && MODS[cur].render) MODS[cur].render(); }
 
   /* ---- shared settings ---- */
-  function fillSettings(){ var db=STORE.read(); $('stName').value=db.profile.name||''; $('stTheme').value=db.profile.theme||'light'; memRender(); pwaPaint(); siriPaint(); coachPaint(); if(window.VX&&VX.paintWake) VX.paintWake(); }
+  function fillSettings(){ var db=STORE.read(); try{ if(window.SETX) SETX.render(); }catch(e){} $('stName').value=db.profile.name||''; $('stTheme').value=db.profile.theme||'light'; memRender(); pwaPaint(); siriPaint(); coachPaint(); if(window.VX&&VX.paintWake) VX.paintWake(); }
   /* ---- coach rules ---- */
   function coachCfg(){ var st=STORE.read().settings||{}; return st.coach||{punish:true,remind:true}; }
   function coachPaint(){ var c=coachCfg(), a=$('cfPunish'), b=$('cfRemind'); if(a) a.checked=c.punish!==false; if(b) b.checked=c.remind!==false; }
@@ -3708,7 +3737,8 @@ var TJ=(function(){
     var mt=trades.filter(function(t){ return String(t.date).slice(0,7)===tjMon; });
     if(!tjSel||tjSel.slice(0,7)!==tjMon){ var ds=mt.map(function(t){ return t.date; }).sort(); tjSel=(tjMon===T.slice(0,7))?T:(ds.length?ds[ds.length-1]:tjMon+'-01'); }
     // banners
-    if(dl>0) h+='<div class="tj-note">📅 Official journal starts <b>'+fmtDate(c.start)+'</b> — '+dl+' days left. Earlier trades count as practice.</div>';
+    var MD=STORE.tradeMode(c); h+='<div class="tj-mode '+(MD||'real')+'" onclick="APP.go(\'settings\',\'main\')" title="Change in Settings">'+(MD==='practice'?'\uD83E\uDDEA Practice mode':'\uD83D\uDCB0 Real mode')+' <span>\u00b7 new trades are logged as '+(MD==='practice'?'practice':'real')+' \u2014 change in Settings</span></div>';
+    if(dl>0&&!MD) h+='<div class="tj-note">📅 Official journal starts <b>'+fmtDate(c.start)+'</b> — '+dl+' days left. Earlier trades count as practice.</div>';
     var s=STORE.tradeStats(db); if(s.guard) h+='<div class="tj-note bad">🛑 '+esc(s.guard)+'</div>'; if(s.tilt) h+='<div class="tj-note warn">⚠️ '+esc(s.tilt)+'</div>';
     // month hero
     var net=0, w=0, l=0, cl=0, rr=0, rrn=0; mt.forEach(function(t){ var k=STORE.tradeCalc(t,c); if(k.rr){ rr+=k.rr; rrn++; } if(t.status==='closed'){ cl++; net+=k.pnl||0; if(k.pnl>0&&Math.abs(k.R)>=0.1) w++; else if(k.pnl<0&&Math.abs(k.R)>=0.1) l++; } });
@@ -3741,18 +3771,19 @@ var TJ=(function(){
       +'<div class="tj-rp">'+O.map(function(o,i){ return '<label class="tj-rpo"><input type="radio" name="tjrp" value="'+o[0]+'" data-f="'+o[2]+'" data-t="'+o[3]+'" data-l="'+esc(o[1])+'"'+(i===0?' checked':'')+'><span>'+esc(o[1])+'</span></label>'; }).join('')
       +'<label class="tj-rpo"><input type="radio" name="tjrp" value="c"><span>Custom</span></label></div>'
       +'<div class="tj-f3" id="tjrpC" style="grid-template-columns:1fr 1fr;display:none"><div class="field"><label>From</label><input type="date" id="tjrpF" value="'+mk+'-01"></div><div class="field"><label>To</label><input type="date" id="tjrpT" value="'+T+'"></div></div>'
+      +'<div class="tj-rph">Which trades?</div><div class="tj-rp tj-rp3">'+[['real','\uD83D\uDCB0 Real'],['practice','\uD83E\uDDEA Practice'],['both','Both']].map(function(o){ var df=STORE.tradeMode(STORE.tcfg(STORE.read()))||'both'; return '<label class="tj-rpo"><input type="radio" name="tjrm" value="'+o[0]+'"'+(o[0]===df?' checked':'')+'><span>'+o[1]+'</span></label>'; }).join('')+'</div>'
       +'<label class="tck" style="margin:6px 0 14px"><input type="checkbox" id="tjrpS" checked><span class="tck-box" aria-hidden="true"></span><span class="tck-t">Include chart screenshots</span></label>'
       +'<div class="modal-actions"><button class="btn ghost" onclick="APP.closeModal()">Cancel</button><button class="btn primary" id="tjrpGo" onclick="TJ.reportGo()">⬇ Create PDF</button></div>');
     Array.prototype.forEach.call(document.querySelectorAll('input[name=tjrp]'),function(r){ r.onchange=function(){ var c=$('tjrpC'); if(c) c.style.display=r.value==='c'&&r.checked?'grid':'none'; }; }); }
   function reportGo(){ var r=document.querySelector('input[name=tjrp]:checked'); if(!r) return; var p;
     if(r.value==='c'){ var f=($('tjrpF')||{}).value, t=($('tjrpT')||{}).value; if(!f||!t){ APP.toast('Pick both dates',true); return; } if(f>t){ var x=f; f=t; t=x; } p={from:f,to:t,label:fmtDate(f)+' – '+fmtDate(t)}; }
     else p={from:r.getAttribute('data-f'),to:r.getAttribute('data-t'),label:r.getAttribute('data-l')};
-    var b=$('tjrpGo'); if(b){ b.disabled=true; b.textContent='Building…'; } var shots=!!(($('tjrpS')||{}).checked);
+    var mm=document.querySelector('input[name=tjrm]:checked'); p.mode=mm?mm.value:'both'; var b=$('tjrpGo'); if(b){ b.disabled=true; b.textContent='Building…'; } var shots=!!(($('tjrpS')||{}).checked);
     CO.tradeBuild(p,{shots:shots}).then(function(res){ APP.closeModal(); return CO.pdfShare(res,'Trading report · '+p.label).then(function(how){ APP.toast(how==='shared'?'📤 Report shared':(how==='cancelled'?'Share cancelled':'📄 Report downloaded — '+res.n+' trades')); }); },
       function(e){ if(b){ b.disabled=false; b.textContent='⬇ Create PDF'; } APP.toast(/no trades/.test(e&&e.message||'')?'No trades in '+p.label:('PDF failed — '+((e&&e.message)||'error')+'. Check internet and try again'),true); }); }
   function mon(d){ var y=+tjMon.slice(0,4), m=+tjMon.slice(5,7)-1+d; var x=new Date(y,m,1); tjMon=x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2); tjSel=null; renderJournal(STORE.read()); }
   function day(ds){ tjSel=ds; renderJournal(STORE.read()); var L=$('tjList'); if(L&&L.scrollIntoView) try{ L.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
-  function row(t,c){ var k=STORE.tradeCalc(t,c), r=resOf(t,k), pr=t.date<c.start, CL=STORE.checks(), ck=t.check||{}, LK=STORE.locked&&STORE.locked(t);
+  function row(t,c){ var k=STORE.tradeCalc(t,c), r=resOf(t,k), pr=STORE.isPractice(t,c), CL=STORE.checks(), ck=t.check||{}, LK=STORE.locked&&STORE.locked(t);
     var pn=t.status==='closed'?('<div class="tj-pnl '+r+'"><b>'+money(c,k.pnl,1)+'</b><span>'+(k.R>=0?'+':'')+n2(k.R)+'R'+(k.est?' · est.':'')+'</span></div>'):'<div class="tj-pnl open"><b>Open</b><span>Running</span></div>';
     var shots=(t.shots||[]).map(function(id){ return '<button class="tj-shot" onclick="SHOTS.view(\''+id+'\')"><img data-shot="'+id+'" alt="Screenshot"></button>'; }).join('');
     return '<div class="tj-card '+r+'"><div class="tj-top"><span class="tj-dir '+(t.dir==='sell'?'sell':'buy')+'">'+(t.dir==='sell'?'Sell':'Buy')+'</span><div class="tj-ttl"><b>'+esc(t.pair)+'</b><span>'+(t.time?esc(t.time)+' · ':'')+'@ '+t.entry+(pr?' · practice':'')+'</span></div>'+pn+'</div>'
@@ -3767,9 +3798,10 @@ var TJ=(function(){
   function shotRm(id){ _fs=_fs.filter(function(x){ return x!==id; }); shotThumbs(); }
   function openTrade(id,date){ var db=STORE.read(), c=STORE.tcfg(db), t=id?STORE.find(db.trades||[],id):null, ck=(t&&t.check)||{}, now=new Date();
     if(t&&STORE.locked&&STORE.locked(t)){ APP.toast('🔒 Locked — past days can’t be edited or deleted',true); return; }
-    _fs=(t&&t.shots||[]).slice(); var dir=t?t.dir:'buy', lotH=c.autoLot>0?c.autoLot:0.01;
+    _fs=(t&&t.shots||[]).slice(); var mo=t?(STORE.isPractice(t,c)?'practice':'real'):(STORE.tradeMode(c)||((date||STORE.today())<c.start?'practice':'real')); var dir=t?t.dir:'buy', lotH=c.autoLot>0?c.autoLot:0.01;
     var h='<h3 class="tj-fh">'+(t?'Edit trade':'New trade')+'</h3>'
       +'<div class="tj-seg" id="tj_dirseg"><button type="button" class="b'+(dir==='buy'?' on':'')+'" onclick="TJ.dirSet(\'buy\')">▲ Buy</button><button type="button" class="s'+(dir==='sell'?' on':'')+'" onclick="TJ.dirSet(\'sell\')">▼ Sell</button></div><input type="hidden" id="tj_dir" value="'+dir+'">'
+      +'<div class="tj-seg tj-mseg" id="tj_modeseg"><button type="button" class="r'+(mo==='real'?' on':'')+'" onclick="TJ.modeSet(\'real\')">\uD83D\uDCB0 Real</button><button type="button" class="p'+(mo==='practice'?' on':'')+'" onclick="TJ.modeSet(\'practice\')">\uD83E\uDDEA Practice</button></div><input type="hidden" id="tj_mode" value="'+mo+'">'
       +'<div class="tj-f3"><div class="field"><label>Pair</label><input id="tj_p" value="'+esc(t?t.pair:'XAUUSD')+'"></div><div class="field"><label>Date</label><input type="date" id="tj_d" value="'+esc(t?t.date:(date||STORE.today()))+'"></div><div class="field"><label>Time</label><input type="time" id="tj_t" value="'+esc(t?t.time:(('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2)))+'"></div></div>'
       +'<div class="tj-f3 px"><div class="field"><label>Entry *</label><input type="number" step="any" inputmode="decimal" id="tj_e" value="'+(t?t.entry:'')+'" oninput="TJ.calc()"></div><div class="field sl"><label>Stop loss *</label><input type="number" step="any" inputmode="decimal" id="tj_sl" value="'+(t?t.sl:'')+'" oninput="TJ.calc()"></div><div class="field tp"><label>Take profit</label><input type="number" step="any" inputmode="decimal" id="tj_tp" value="'+(t&&t.tp?t.tp:'')+'" oninput="TJ.calc()"></div></div>'
       +'<div class="tj-chips" id="tj_calc"></div>'
@@ -3782,10 +3814,11 @@ var TJ=(function(){
       +'<div class="field"><label>Mistake</label><input id="tj_m" value="'+esc(t&&t.mistake||'')+'"></div><div class="field"><label>Lesson</label><input id="tj_l" value="'+esc(t&&t.lesson||'')+'"></div>'
       +'<div class="modal-actions"><button class="btn ghost" onclick="APP.closeModal()">Cancel</button><button class="btn primary" onclick="TJ.saveTrade('+(id?'\''+id+'\'':'null')+')">Save</button></div>';
     APP.openOverlay(h); shotThumbs(); calc(); }
+  function modeSet(m){ var h=$('tj_mode'); if(h) h.value=m; var s=$('tj_modeseg'); if(s){ s.children[0].classList.toggle('on',m==='real'); s.children[1].classList.toggle('on',m==='practice'); } }
   function dirSet(d){ var h=$('tj_dir'); if(h) h.value=d; var s=$('tj_dirseg'); if(s){ s.children[0].classList.toggle('on',d==='buy'); s.children[1].classList.toggle('on',d==='sell'); } calc(); }
   function quick(w){ var e=$('tj_e'),x=$('tj_x'); if(!x||!e) return; x.value=w==='tp'?(($('tj_tp')||{}).value||''):(w==='sl'?(($('tj_sl')||{}).value||''):e.value); calc(); }
   function form(){ var ck={}; STORE.checks().forEach(function(k){ var e=$('tj_ck_'+k[0]); ck[k[0]]=!!(e&&e.checked); }); var g=function(id){ return (($(id)||{}).value||''); };
-    return {date:g('tj_d'),time:g('tj_t'),pair:g('tj_p')||'XAUUSD',dir:g('tj_dir')||'buy',entry:g('tj_e'),sl:g('tj_sl'),tp:g('tj_tp'),lot:g('tj_lot'),exit:g('tj_x'),pnlReal:g('tj_pr'),check:ck,emotion:g('tj_em'),reason:g('tj_r').trim(),mistake:g('tj_m').trim(),lesson:g('tj_l').trim(),shots:_fs.slice()}; }
+    return {mode:g('tj_mode')||'real',date:g('tj_d'),time:g('tj_t'),pair:g('tj_p')||'XAUUSD',dir:g('tj_dir')||'buy',entry:g('tj_e'),sl:g('tj_sl'),tp:g('tj_tp'),lot:g('tj_lot'),exit:g('tj_x'),pnlReal:g('tj_pr'),check:ck,emotion:g('tj_em'),reason:g('tj_r').trim(),mistake:g('tj_m').trim(),lesson:g('tj_l').trim(),shots:_fs.slice()}; }
   function calc(){ var box=$('tj_calc'); if(!box) return; var db=STORE.read(), c=STORE.tcfg(db), f=form(), k=STORE.tradeCalc(f,c);
     box.innerHTML='<span class="tj-ch sl"><i>SL distance</i><b>'+(k.slD?n2(k.slD):'—')+'</b><small>Pts</small></span><span class="tj-ch tp"><i>TP distance</i><b>'+(k.tpD?n2(k.tpD):'—')+'</b><small>Pts</small></span><span class="tj-ch rr'+(k.rr&&k.rr<c.minRR?' low':'')+'"><i>R:R</i><b>'+(k.rr?'1:'+n2(k.rr):'—')+'</b></span>'+(k.slWrong?'<span class="tj-warn">⚠ SL is on the wrong side of the entry</span>':'');
     var nC=STORE.checks().length, cn=$('tj_ckn'); if(cn) cn.textContent=k.ckN+'/'+nC+' ticked';
@@ -3842,7 +3875,7 @@ var TJ=(function(){
   function ckMove(k,d){ STORE.moveCheck(k,d); render(); }
   function ckReset(){ STORE.resetChecks(); render(); APP.toast('Checklist reset to default'); }
   function levSet(v){ v=parseFloat(v); if(v>0) STORE.setTradeCfg({lev:v}); calc(); }
-  return {report:report,reportGo:reportGo,mon:mon,day:day,dirSet:dirSet,quick:quick,shotAdd:shotAdd,shotRm:shotRm,levSet:levSet,ckAdd:ckAdd,ckDel:ckDel,ckEdit:ckEdit,ckMove:ckMove,ckReset:ckReset,show:show,render:render,openTrade:openTrade,saveTrade:saveTrade,calc:calc,closeTrade:closeTrade,closeGo:closeGo,delTrade:delTrade,togPr:togPr,saveRules:saveRules};
+  return {modeSet:modeSet,report:report,reportGo:reportGo,mon:mon,day:day,dirSet:dirSet,quick:quick,shotAdd:shotAdd,shotRm:shotRm,levSet:levSet,ckAdd:ckAdd,ckDel:ckDel,ckEdit:ckEdit,ckMove:ckMove,ckReset:ckReset,show:show,render:render,openTrade:openTrade,saveTrade:saveTrade,calc:calc,closeTrade:closeTrade,closeGo:closeGo,delTrade:delTrade,togPr:togPr,saveRules:saveRules};
 })();
 
 var HM=(function(){
@@ -5331,7 +5364,7 @@ var CO=(function(){
 
   /* ---------- Trading report PDF: KPIs, equity curve, checklist adherence, every trade, screenshots ---------- */
   function accRGB(){ var v=''; try{ v=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim(); }catch(e){} var m=/^#?([0-9a-f]{6})$/i.exec(v); if(!m) return [59,130,246]; var n=parseInt(m[1],16); return [n>>16&255,n>>8&255,n&255]; }
-  function tradeData(p){ var db=STORE.read(), c=STORE.tcfg(db), CL=STORE.checks(db), T=(db.trades||[]).filter(function(t){ return t.date>=p.from&&t.date<=p.to; }).sort(function(a,b){ return (a.date+(a.time||''))<(b.date+(b.time||''))?-1:1; });
+  function tradeData(p){ var db=STORE.read(), c=STORE.tcfg(db), CL=STORE.checks(db), T=(db.trades||[]).filter(function(t){ if(!(t.date>=p.from&&t.date<=p.to)) return false; if(p.mode==='real') return !STORE.isPractice(t,c); if(p.mode==='practice') return STORE.isPractice(t,c); return true; }).sort(function(a,b){ return (a.date+(a.time||''))<(b.date+(b.time||''))?-1:1; });
     var o={c:c,CL:CL,rows:[],n:T.length,closed:0,w:0,l:0,be:0,net:0,gw:0,gl:0,rr:0,rrn:0,fol:0,best:null,worst:null,eq:[],ck:CL.map(function(k){ return {k:k[0],n:k[1],t:0,tw:0,tc:0}; }),mist:[],shots:[]};
     var cum=0; T.forEach(function(t){ var k=STORE.tradeCalc(t,c), closed=t.status==='closed', res=!closed?'Open':(Math.abs(k.R)<0.1?'BE':(k.pnl>0?'Win':'Loss'));
       if(k.rr){ o.rr+=k.rr; o.rrn++; } if(k.ruleOk) o.fol++;
@@ -5354,7 +5387,7 @@ var CO=(function(){
     doc.setFillColor(14,16,26); doc.rect(0,0,W,46,'F'); doc.setFillColor(ACC[0],ACC[1],ACC[2]); doc.rect(0,46,W,1.4,'F');
     doc.setFont('JostM','normal'); doc.setFontSize(9); doc.setTextColor(Math.min(255,ACC[0]+90),Math.min(255,ACC[1]+90),Math.min(255,ACC[2]+90)); doc.setCharSpace(1.2); doc.text('Samm  ·  Trading report',M,15); doc.setCharSpace(0);
     doc.setFont('Jost','bold'); doc.setFontSize(23); doc.setTextColor(255,255,255); doc.text('Trading Performance',M,28);
-    doc.setFont('Jost','normal'); doc.setFontSize(10.5); doc.setTextColor(205,205,215); doc.text(pdfTxt(p.label)+'   ·   '+D.n+' trade'+(D.n===1?'':'s')+'   ·   '+D.closed+' closed',M,37);
+    doc.setFont('Jost','normal'); doc.setFontSize(10.5); doc.setTextColor(205,205,215); doc.text(pdfTxt(p.label)+'   ·   '+(p.mode==='real'?'Real trades':(p.mode==='practice'?'Practice trades':'Real + practice'))+'   ·   '+D.n+' trade'+(D.n===1?'':'s')+'   ·   '+D.closed+' closed',M,37);
     doc.setFontSize(8.5); doc.setTextColor(160,160,175); doc.text('Prepared for '+pdfTxt(name),W-M,15,{align:'right'}); doc.text('Generated '+new Date().toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}),W-M,21,{align:'right'});
     // KPI cards 3x2
     var wr=(D.w+D.l)?Math.round(D.w/(D.w+D.l)*100):null, pf=D.gl?D.gw/D.gl:(D.gw?Infinity:null);
@@ -5384,7 +5417,7 @@ var CO=(function(){
     if(y>H-50){ doc.addPage(); y=20; } y=h2('All trades',y);
     AT({startY:y,margin:{left:M,right:M,bottom:18},theme:'grid',styles:base,headStyles:head,alternateRowStyles:{fillColor:SOFT},showHead:'everyPage',
       head:[['Date','Pair','Side','Entry','SL','TP','Exit','SL pts','TP pts','R:R','Check','Result','P&L']],
-      body:D.rows.map(function(r){ var t=r.t, k=r.k; return [dOf(t.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'})+(t.time?'\n'+t.time:''),pdfTxt(t.pair),t.dir==='sell'?'Sell':'Buy',String(t.entry),String(t.sl),t.tp?String(t.tp):'—',t.exit!==''&&t.exit!=null?String(t.exit):'—',n2(k.slD),k.tpD?n2(k.tpD):'—',k.rr?'1:'+n2(k.rr):'—',k.ckN+'/'+k.ckT,r.res,r.res==='Open'?'—':m$(k.pnl,1)+(k.est?'*':'')]; }),
+      body:D.rows.map(function(r){ var t=r.t, k=r.k; return [dOf(t.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'})+(t.time?'\n'+t.time:''),pdfTxt(t.pair)+(p.mode==='both'&&STORE.isPractice(t,c)?'\n(practice)':''),t.dir==='sell'?'Sell':'Buy',String(t.entry),String(t.sl),t.tp?String(t.tp):'—',t.exit!==''&&t.exit!=null?String(t.exit):'—',n2(k.slD),k.tpD?n2(k.tpD):'—',k.rr?'1:'+n2(k.rr):'—',k.ckN+'/'+k.ckT,r.res,r.res==='Open'?'—':m$(k.pnl,1)+(k.est?'*':'')]; }),
       columnStyles:{0:{cellWidth:19},1:{cellWidth:16},2:{cellWidth:10},3:{halign:'right'},4:{halign:'right'},5:{halign:'right'},6:{halign:'right'},7:{halign:'right'},8:{halign:'right'},9:{halign:'center'},10:{halign:'center'},11:{halign:'center'},12:{halign:'right',fontStyle:'bold',cellWidth:21}},
       didParseCell:function(h){ if(h.section!=='body') return; var r=D.rows[h.row.index]; if(h.column.index===12||h.column.index===11){ h.cell.styles.textColor=r.res==='Win'?GREEN:(r.res==='Loss'?RED:DIM); } if(h.column.index===2) h.cell.styles.textColor=r.t.dir==='sell'?RED:GREEN; }});
     y=lastY()+5; if(D.rows.some(function(r){ return r.k.est; })){ doc.setFont('Jost','normal'); doc.setFontSize(7.5); doc.setTextColor(DIM[0],DIM[1],DIM[2]); doc.text('* estimated from the learned lot ('+(c.autoLot||0.01)+') and broker costs — no real P&L typed for that trade.',M,y+2); y+=6; }
@@ -5403,7 +5436,7 @@ var CO=(function(){
         col++; if(col>1){ col=0; y+=Math.max(ih,40)+10; } });
     }
     var pc=doc.getNumberOfPages(), i2; for(i2=1;i2<=pc;i2++){ doc.setPage(i2); doc.setDrawColor(LINE[0],LINE[1],LINE[2]); doc.setLineWidth(0.3); doc.line(M,H-12,W-M,H-12); doc.setFont('Jost','normal'); doc.setFontSize(8); doc.setTextColor(DIM[0],DIM[1],DIM[2]); doc.text('Samm · Trading report · '+pdfTxt(p.label),M,H-7); doc.text('Page '+i2+' of '+pc,W-M,H-7,{align:'right'}); }
-    return {doc:doc,n:D.n,name:'SAMM-Trading-'+p.from+'_to_'+p.to+'.pdf'}; }); }
+    return {doc:doc,n:D.n,name:'SAMM-Trading-'+(p.mode&&p.mode!=='both'?p.mode+'-':'')+p.from+'_to_'+p.to+'.pdf'}; }); }
   /* save + open the share sheet when the phone allows it (WhatsApp, Telegram, Mail…) */
   function pdfShare(r,title){ var blob; try{ blob=r.doc.output('blob'); }catch(e){ try{ r.doc.save(r.name); }catch(e2){} return Promise.resolve('saved'); }
     var file=null; try{ file=new File([blob],r.name,{type:'application/pdf'}); }catch(e){}
@@ -6128,6 +6161,31 @@ var STORY=(function(){
     live=setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },3700); }
   document.addEventListener('samm:done',function(e){ show(e&&e.detail); });
   window.DONEFX={show:show};
+})();
+</script>
+<script>
+/* Settings extras: wallet categories, bot show/hide, trading Real/Practice */
+var SETX=(function(){ function $(i){ return document.getElementById(i); } var esc=function(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  function botHidden(db){ return !!((db||STORE.read()).profile||{}).botHidden; }
+  function applyBot(){ var h=botHidden(); document.documentElement.classList.toggle('bot-off',h); if(h){ var bp=document.getElementById('botPanel'); if(bp&&bp.classList.contains('open')) try{ CO.toggle(false); }catch(e){ bp.classList.remove('open'); } } }
+  function render(){ var db=STORE.read(), c=STORE.tcfg(db), md=STORE.tradeMode(c)||'real', bh=botHidden(db), P=STORE.plan(db);
+    if($('setBot')) $('setBot').innerHTML='<h2 class="sec-h" style="margin-top:0">🤖 Samm bot</h2><div class="set-row"><div><b>Show the bot button</b><p class="sub" style="margin:2px 0 0">'+(bh?'Hidden — the floating orb and chat are off on every device.':'Visible — tap the floating orb to chat.')+'</p></div><label class="set-sw"><input type="checkbox" '+(bh?'':'checked')+' onchange="SETX.bot(!this.checked)"><span></span></label></div>';
+    if($('setTrade')) $('setTrade').innerHTML='<h2 class="sec-h" style="margin-top:0">📈 Trading mode</h2><p class="sub" style="margin:0 0 10px">New trades are saved in this mode. Reports can show Real, Practice or Both.</p><div class="tj-seg tj-mseg"><button type="button" class="r'+(md==='real'?' on':'')+'" onclick="SETX.mode(\'real\')">💰 Real</button><button type="button" class="p'+(md==='practice'?' on':'')+'" onclick="SETX.mode(\'practice\')">🧪 Practice</button></div>';
+    if($('setCats')) $('setCats').innerHTML='<h2 class="sec-h" style="margin-top:0">💰 Wallet categories<div class="spacer"></div><button class="btn mini primary" onclick="SETX.catAdd()">＋ Add</button></h2><p class="sub" style="margin:0 0 10px">Used for expenses, the budget split and the Breakdown. Rename by typing; the % is set in Wallet → Budget.</p>'
+      +'<div class="set-cats">'+P.buckets.map(function(b,i){ return '<div class="set-cat"><input class="set-e" value="'+esc(b.e||'📦')+'" maxlength="4" aria-label="Emoji" onchange="SETX.catEdit('+i+',\'e\',this.value)"><input class="set-n" value="'+esc(b.n)+'" maxlength="30" aria-label="Category name" onchange="SETX.catEdit('+i+',\'n\',this.value)"><span class="set-p">'+(parseFloat(b.pct)||0)+'%</span><button class="ib3d del" title="Delete" aria-label="Delete '+esc(b.n)+'" onclick="SETX.catDel('+i+')"></button></div>'; }).join('')+'</div>'; }
+  function bot(hide){ STORE.setProfile({botHidden:!!hide}); applyBot(); render(); APP.toast(hide?'Bot hidden':'Bot is back'); }
+  function mode(m){ STORE.setTradeCfg({mode:m}); render(); try{ TJ.render(); }catch(e){} APP.toast(m==='practice'?'🧪 Practice mode — new trades won’t count in real stats':'💰 Real mode'); }
+  function catAdd(){ APP.openOverlay('<h3>Add category</h3><div class="field"><label>Name *</label><input id="sxN" placeholder="e.g. Bike EMI, Family, Gym" maxlength="30"></div><div class="field"><label>Emoji</label><input id="sxE" value="📦" maxlength="4"></div><div class="field"><label>% of salary (budget)</label><input type="number" id="sxP" min="0" max="100" value="0" inputmode="decimal"></div><div class="modal-actions"><button class="btn ghost" onclick="APP.closeModal()">Cancel</button><button class="btn primary" onclick="SETX.catAddGo()">Add</button></div>'); }
+  function catAddGo(){ var n=(($('sxN')||{}).value||'').replace(/^\s+|\s+$/g,''), e=(($('sxE')||{}).value||'📦').trim()||'📦', pc=parseFloat(($('sxP')||{}).value)||0; if(!n){ APP.toast('Enter a name',true); return; }
+    var P=STORE.plan(STORE.read()); if(P.buckets.some(function(b){ return String(b.n).toLowerCase()===n.toLowerCase(); })){ APP.toast('“'+n+'” already exists',true); return; }
+    STORE.setPlan(function(p){ var k=n.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||('b'+Date.now().toString(36)); while(p.buckets.some(function(b){ return b.k===k; })) k+='2'; p.buckets.push({k:k,n:n.charAt(0).toUpperCase()+n.slice(1),e:e,pct:Math.max(0,Math.min(100,pc))}); p.set=false; });
+    APP.closeModal(); render(); APP.toast('Category added — '+n); }
+  function catEdit(i,f,v){ v=String(v||'').replace(/^\s+|\s+$/g,''); if(!v){ render(); return; } STORE.setPlan(function(p){ var b=p.buckets[i]; if(b) b[f]=f==='n'?v.charAt(0).toUpperCase()+v.slice(1):v; }); APP.toast('Saved'); }
+  function catDel(i){ var P=STORE.plan(STORE.read()), b=P.buckets[i]; if(!b) return; if(P.buckets.length<2){ APP.toast('Keep at least one category',true); return; }
+    APP.confirmBox('Delete category “'+b.n+'”? Past expenses stay, shown as “Other”.',function(){ STORE.setPlan(function(p){ p.buckets.splice(i,1); p.set=false; }); render(); APP.toast('Deleted'); }); }
+  STORE.onChange(function(){ applyBot(); var s=document.getElementById('app-settings'); if(s&&s.classList.contains('active')) render(); });
+  applyBot();
+  return {render:render,bot:bot,mode:mode,catAdd:catAdd,catAddGo:catAddGo,catEdit:catEdit,catDel:catDel,applyBot:applyBot};
 })();
 </script>
 </body>
